@@ -596,7 +596,7 @@
  ],
  "contatos": [
   {
-   "_atualizado": "2026-09-20T17:18:40.172410Z",
+   "_atualizado": "2026-11-16T12:31:18.886603Z",
    "id": "ct-email",
    "ordem": 1,
    "publicado": true,
@@ -843,7 +843,7 @@
  ],
  "projetos": [
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2025",
    "ativo": false,
    "categoria": "corporativo",
@@ -856,7 +856,7 @@
    "imagem": "fotos/projetos/acessoaudicom.webp",
    "impacto_en": "Digitizes front-desk visitor records and keeps an exportable CSV history, running entirely in the browser with no server. Discontinued, but still functional as a demo.",
    "impacto_pt": "Digitaliza o registro de visitantes na portaria e mantém o histórico exportável em CSV, rodando inteiramente no navegador, sem servidor. Descontinuado, mas funcional como demonstração.",
-   "ordem": 32,
+   "ordem": 37,
    "origem": "empresa",
    "papel_en": "Sole developer, responsible for the sign-in front end, QR code generation and the serial integration with the turnstile hardware",
    "papel_pt": "Desenvolvedor único, responsável pelo front-end de cadastro, pela geração dos QR Codes e pela integração serial com o hardware da catraca",
@@ -879,7 +879,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -916,7 +916,7 @@
    "impacto_pt": "A Alpa Solutions opera sob a marca Valoria com um sistema próprio, modelado sobre o processo dela em vez de um CRM genérico.",
    "nota_demo_en": "Screens use fictitious data, captured by running the system in demo mode.",
    "nota_demo_pt": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
-   "ordem": 14,
+   "ordem": 12,
    "origem": "cliente",
    "papel_en": "Sole developer, responsible for the interface, the application logic and delivery to the client",
    "papel_pt": "Desenvolvedor único do projeto, responsável pela interface, pela lógica da aplicação e pela entrega ao cliente",
@@ -939,7 +939,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2025",
    "ativo": false,
    "categoria": "corporativo",
@@ -952,7 +952,7 @@
    "imagem": "fotos/projetos/appaudicom.webp",
    "impacto_en": "Customers reach everything from the home screen, with no app store involved.",
    "impacto_pt": "O cliente acessa tudo do provedor pela tela inicial do celular, sem loja de aplicativos.",
-   "ordem": 29,
+   "ordem": 34,
    "origem": "empresa",
    "papel_en": "App developer",
    "papel_pt": "Desenvolvedor do app",
@@ -974,7 +974,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "arquitetura": [
     {
@@ -1122,7 +1122,7 @@
    ],
    "nota_demo_en": "Screens use fictitious data, captured by running the system in demo mode.",
    "nota_demo_pt": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
-   "ordem": 3,
+   "ordem": 2,
    "origem": "empresa",
    "papel_en": "Full stack developer, responsible for architecture, data modeling and security rules",
    "papel_pt": "Desenvolvedor full stack, responsável pela arquitetura, modelagem de dados e regras de segurança",
@@ -1149,7 +1149,7 @@
    "vitrine": true
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "corporativo",
@@ -1162,7 +1162,7 @@
    "imagem": "fotos/projetos/audicomreuniao.webp",
    "impacto_en": "Visitors walk into the room with the Wi-Fi details and the day's information already on screen.",
    "impacto_pt": "Visitantes chegam à sala com o Wi-Fi e as informações do dia já na tela, sem precisar pedir.",
-   "ordem": 24,
+   "ordem": 29,
    "origem": "empresa",
    "papel_en": "Design and front-end development",
    "papel_pt": "Design e desenvolvimento front-end",
@@ -1183,7 +1183,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2025",
    "ativo": false,
    "categoria": "corporativo",
@@ -1196,7 +1196,7 @@
    "imagem": "fotos/projetos/audicomtecnologia.webp",
    "impacto_en": "The company got its own product showcase, updated by the team without touching code.",
    "impacto_pt": "A empresa ganhou vitrine própria dos produtos, atualizada pela equipe sem mexer em código.",
-   "ordem": 15,
+   "ordem": 20,
    "origem": "empresa",
    "papel_en": "Built the whole project: site, catalog and admin panel",
    "papel_pt": "Desenvolvedor do projeto inteiro: site, catálogo e painel",
@@ -1218,7 +1218,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2025",
    "ativo": false,
    "categoria": "corporativo",
@@ -1231,7 +1231,7 @@
    "imagem": "fotos/projetos/audicomtelecom.webp",
    "impacto_en": "Live at audicomtelecom.com.br as the operator's official channel for presenting itself to customers and prospects.",
    "impacto_pt": "Site no ar em audicomtelecom.com.br, usado como canal oficial de apresentação da operadora a clientes e prospects.",
-   "ordem": 16,
+   "ordem": 21,
    "origem": "empresa",
    "papel_en": "Developer responsible for the front end and content structure",
    "papel_pt": "Desenvolvedor responsável pelo front-end e pela estrutura de conteúdo",
@@ -1252,7 +1252,64 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
+   "ano": "2026",
+   "ativo": false,
+   "categoria": "open-source",
+   "descricao_en": "A C collector built on eBPF stays in the kernel all the time, using about 5 MB of memory, and attributes traffic to the right program: menu apps, Flatpaks, Steam games, rclone mounts and systemd services. The local web interface only runs while its window is open and shows a live chart per app, the app → service → organization flow and the history stored in SQLite, plus an applet on the Cinnamon panel.",
+   "descricao_pt": "Um coletor em C com eBPF fica no kernel o tempo todo, usando uns 5 MB de memória, e atribui o tráfego ao programa certo: apps do menu, Flatpak, jogos da Steam, montagens do rclone e serviços do systemd. A interface web local só roda com a janela aberta e mostra o gráfico ao vivo por app, o fluxo app → serviço → organização e o histórico guardado em SQLite, com um applet na barra do Cinnamon.",
+   "destaque": false,
+   "id": "banda",
+   "imagem": "fotos/projetos/banda.webp",
+   "impacto_en": "Answers, with history, who is using the computer's internet and which servers they talk to, without keeping a heavy dashboard open.",
+   "impacto_pt": "Responde, com histórico, quem está usando a internet do computador e para quais servidores, sem deixar um painel pesado aberto.",
+   "metricas": [
+    {
+     "rotulo_en": "between live readings",
+     "rotulo_pt": "entre as leituras ao vivo",
+     "valor": "2 s",
+     "valor_en": "2 s"
+    },
+    {
+     "rotulo_en": "of memory for the kernel collector",
+     "rotulo_pt": "de memória do coletor no kernel",
+     "valor": "≈ 5 MB",
+     "valor_en": "≈ 5 MB"
+    },
+    {
+     "rotulo_en": "of per-minute history, and hourly with no limit",
+     "rotulo_pt": "de histórico por minuto, e por hora sem prazo",
+     "valor": "30 dias",
+     "valor_en": "30 days"
+    }
+   ],
+   "ordem": 19,
+   "origem": "pessoal",
+   "papel_en": "Own project: eBPF collector in C, Python server, interface, applet and installer.",
+   "papel_pt": "Projeto próprio: coletor eBPF em C, servidor em Python, interface, applet e instalador.",
+   "periodo_en": "Nov 2026",
+   "periodo_pt": "nov 2026",
+   "privado": false,
+   "publicado": true,
+   "repo": "https://github.com/Davicjc/banda-monitor",
+   "situacao": "no_ar",
+   "stack": [
+    "C",
+    "eBPF (libbpf)",
+    "Python",
+    "SQLite",
+    "JavaScript",
+    "systemd"
+   ],
+   "tagline_en": "A per-app network monitor for Linux: how much each program downloads and uploads, and where to",
+   "tagline_pt": "Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde",
+   "tipo_botao": "pagina",
+   "titulo_en": "Banda",
+   "titulo_pt": "Banda",
+   "vitrine": false
+  },
+  {
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -1265,7 +1322,7 @@
    "imagem": "fotos/projetos/barbearia.webp",
    "impacto_en": "Gives the business its own storefront on the web, with hosting and maintenance cost close to zero.",
    "impacto_pt": "Dá ao negócio uma vitrine própria na web, com custo de hospedagem e manutenção próximo de zero.",
-   "ordem": 23,
+   "ordem": 28,
    "origem": "cliente",
    "papel_en": "Front-end developer responsible for layout, markup and client delivery",
    "papel_pt": "Desenvolvedor front-end responsável por layout, marcação e entrega ao cliente",
@@ -1287,7 +1344,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -1300,7 +1357,7 @@
    "imagem": "",
    "impacto_en": "",
    "impacto_pt": "",
-   "ordem": 34,
+   "ordem": 39,
    "origem": "cliente",
    "papel_en": "Design and development",
    "papel_pt": "Design e desenvolvimento",
@@ -1321,7 +1378,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -1334,7 +1391,7 @@
    "imagem": "fotos/projetos/capile.webp",
    "impacto_en": "Replaces manual order-taking with self-service and gives the owner sales visibility without running a server.",
    "impacto_pt": "Substitui a anotação manual de pedidos por autoatendimento e dá ao dono visibilidade de vendas sem exigir servidor.",
-   "ordem": 22,
+   "ordem": 27,
    "origem": "cliente",
    "papel_en": "Sole developer: interface, LocalStorage data model and admin panel",
    "papel_pt": "Desenvolvedor único: interface, modelo de dados em LocalStorage e painel administrativo",
@@ -1357,7 +1414,156 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
+   "ano": "2026",
+   "arquitetura": [
+    {
+     "camada_en": "Interface",
+     "camada_pt": "Interface",
+     "itens": [
+      "React",
+      "Vite",
+      "Espectro em canvas"
+     ],
+     "itens_en": [
+      "React",
+      "Vite",
+      "Canvas spectrum"
+     ]
+    },
+    {
+     "camada_en": "App",
+     "camada_pt": "App",
+     "itens": [
+      "Tauri 2",
+      "Rust",
+      "Bandeja do sistema"
+     ],
+     "itens_en": [
+      "Tauri 2",
+      "Rust",
+      "System tray"
+     ]
+    },
+    {
+     "camada_en": "Audio",
+     "camada_pt": "Áudio",
+     "itens": [
+      "DSP em Rust",
+      "PulseAudio e PipeWire"
+     ],
+     "itens_en": [
+      "DSP in Rust",
+      "PulseAudio and PipeWire"
+     ]
+    },
+    {
+     "camada_en": "Delivery",
+     "camada_pt": "Entrega",
+     "itens": [
+      "GitHub Actions",
+      "AppImage e .deb",
+      "Site no Cloudflare Pages"
+     ],
+     "itens_en": [
+      "GitHub Actions",
+      "AppImage and .deb",
+      "Site on Cloudflare Pages"
+     ]
+    }
+   ],
+   "ativo": true,
+   "caso": true,
+   "categoria": "open-source",
+   "contexto_en": "On Linux, equalizing the whole system's sound usually means wiring filters by hand. Apps that do it have to live alongside the audio server: one mistake and the window freezes on launch, the sound comes out doubled with an echo, or it vanishes when the headphones change.",
+   "contexto_pt": "No Linux, equalizar o som do sistema inteiro costuma exigir montar filtros à mão. Os apps que fazem isso precisam conviver com o servidor de áudio: um erro e a interface trava na abertura, o som sai dobrado com eco ou some quando o fone muda.",
+   "decisoes": [
+    {
+     "texto_en": "On every push, GitHub Actions starts a real PipeWire and a real PulseAudio with fake outputs and checks that sound arrives exactly once, with no echo, after switching and unplugging headphones, opening a second copy, restarting the service or freezing the server.",
+     "texto_pt": "A cada push, o GitHub Actions sobe um PipeWire e um PulseAudio reais, com saídas falsas, e confere que o som chega uma vez só, sem eco, depois de trocar e tirar o fone, abrir uma segunda cópia, reiniciar o serviço ou travar o servidor.",
+     "titulo_en": "Tests against real audio servers",
+     "titulo_pt": "Testes contra servidores de áudio de verdade"
+    },
+    {
+     "texto_en": "The equalizer graph uses the same formula, Q and sample rate as the processor's filters, so the drawing is the real response, not an illustration.",
+     "texto_pt": "O gráfico do equalizador usa a mesma fórmula, o mesmo Q e a mesma taxa dos filtros do processador, então o desenho é a resposta real, não uma ilustração.",
+     "titulo_en": "The curve on screen is what you hear",
+     "titulo_pt": "A curva na tela é a que você ouve"
+    },
+    {
+     "texto_en": "In the AppImage, the app downloads the new GitHub release, checks the published SHA-256 and only then swaps the file and relaunches. It's the only thing that goes online, and it can be turned off.",
+     "texto_pt": "No AppImage, o app baixa a release nova do GitHub, confere o SHA-256 publicado e só então troca o arquivo e reabre. É a única coisa que acessa a internet, e dá para desligar.",
+     "titulo_en": "Updates that verify the file",
+     "titulo_pt": "Atualização que confere o arquivo"
+    },
+    {
+     "texto_en": "A tray item (or a signal, for a keyboard shortcut) recreates the device and resets the filters: it fixes crackling, stuck or missing sound without rebooting.",
+     "texto_pt": "Um item na bandeja (ou um sinal, para pôr num atalho) recria o dispositivo e zera os filtros: resolve som estalando, travado ou sumido sem reiniciar o computador.",
+     "titulo_en": "Restart audio without closing anything",
+     "titulo_pt": "Reiniciar o áudio sem fechar nada"
+    }
+   ],
+   "demo": "https://tune.cjc.pics/",
+   "descricao_en": "A desktop app that creates its own audio output, makes it the default and processes everything programs play: a 10-band equalizer drawn as a graph, fidelity, ambience, dynamic boost, 3D surround and HyperBass. It works on PipeWire and PulseAudio, lives in the tray, follows the headphones you plug in and updates itself from GitHub after checking the file's SHA-256. It started from FXSound for Linux (MIT code) and became an app of its own, with a new interface.",
+   "descricao_pt": "App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT) e virou um app próprio, com interface nova.",
+   "destaque": false,
+   "id": "cjctune",
+   "imagem": "fotos/projetos/cjctune.webp",
+   "impacto_en": "A system-wide equalizer for Linux you can leave on all day: the problems that usually hit this kind of app are tested against real audio servers before any release ships.",
+   "impacto_pt": "Um equalizador para o Linux inteiro que dá para deixar ligado o dia todo: os problemas que mais aparecem nesse tipo de app são testados em servidores de áudio reais antes de qualquer versão sair.",
+   "metricas": [
+    {
+     "rotulo_en": "end-to-end checks on every push",
+     "rotulo_pt": "verificações de ponta a ponta a cada push",
+     "valor": "47",
+     "valor_en": "47"
+    },
+    {
+     "rotulo_en": "audio servers tested: PipeWire and PulseAudio",
+     "rotulo_pt": "servidores de áudio testados: PipeWire e PulseAudio",
+     "valor": "2",
+     "valor_en": "2"
+    },
+    {
+     "rotulo_en": "equalizer bands and 5 effects",
+     "rotulo_pt": "bandas de equalização e 5 efeitos",
+     "valor": "10",
+     "valor_en": "10"
+    },
+    {
+     "rotulo_en": "languages in the window and the tray",
+     "rotulo_pt": "idiomas na janela e na bandeja",
+     "valor": "4",
+     "valor_en": "4"
+    }
+   ],
+   "ordem": 4,
+   "origem": "pessoal",
+   "papel_en": "Author of the app, built on the MIT code of FXSound for Linux: new interface, graph equalizer, in-app updates, audio service restart, fixes, packaging and website.",
+   "papel_pt": "Autor do app, a partir do código MIT do FXSound for Linux: interface nova, equalizador em gráfico, atualização pelo app, reinício do serviço de áudio, correções, empacotamento e site.",
+   "periodo_en": "Nov 2026 — present",
+   "periodo_pt": "nov 2026 — hoje",
+   "privado": false,
+   "publicado": true,
+   "repo": "https://github.com/Davicjc/cjc-tune",
+   "situacao": "no_ar",
+   "stack": [
+    "Rust",
+    "Tauri 2",
+    "React",
+    "PipeWire",
+    "PulseAudio",
+    "GitHub Actions"
+   ],
+   "tagline_en": "A system-wide equalizer and effects for Linux, with a Mac-like interface",
+   "tagline_pt": "Equalizador e efeitos para todo o som do Linux, com cara de app de Mac",
+   "tipo_botao": "pagina",
+   "titulo_en": "CJC Tune",
+   "titulo_pt": "CJC Tune",
+   "vitrine": false
+  },
+  {
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": true,
    "categoria": "cliente",
@@ -1370,7 +1576,7 @@
    "imagem": "fotos/projetos/cooperbant.webp",
    "impacto_en": "The credit union replaces a legacy site and panel with a modern platform it owns, and no longer needs a developer to update content.",
    "impacto_pt": "A cooperativa deixa um site e painel legados por uma plataforma moderna, com contas em nome dela e sem depender de desenvolvedor para atualizar conteúdo.",
-   "ordem": 9,
+   "ordem": 13,
    "origem": "cliente",
    "papel_en": "Lead developer: proposal, architecture, front end, admin panel and migration from the legacy site",
    "papel_pt": "Desenvolvedor responsável: proposta, arquitetura, front-end, painel e migração do site antigo",
@@ -1394,7 +1600,62 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
+   "ano": "2026",
+   "ativo": true,
+   "categoria": "open-source",
+   "descricao_en": "Each AI shows up on the Cinnamon panel as a double ring: the short window (5 hours or a day) inside and the long one (week or month) outside, with the percentages and when each limit resets. It reads the session each tool already has, with no new login, never refreshes or stores a token, and needs nothing beyond the Python standard library. Interface in Portuguese, English and Spanish.",
+   "descricao_pt": "Cada IA aparece na barra do Cinnamon como um anel duplo: a janela curta (5 horas ou dia) por dentro e a longa (semana ou mês) por fora, com os percentuais e a hora em que cada limite volta. Lê a sessão que cada ferramenta já tem, sem login novo, nunca renova nem grava token e não depende de nada além do Python padrão. Interface em português, inglês e espanhol.",
+   "destaque": false,
+   "id": "cotabar",
+   "imagem": "fotos/projetos/cotabar.webp",
+   "impacto_en": "A glance at the panel says whether to keep going, switch tools or wait for the reset, instead of finding out mid-task.",
+   "impacto_pt": "Olhando a barra dá para saber se vale continuar, trocar de ferramenta ou esperar o limite voltar, em vez de descobrir no meio da tarefa.",
+   "metricas": [
+    {
+     "rotulo_en": "AI tools on one panel",
+     "rotulo_pt": "ferramentas de IA na mesma barra",
+     "valor": "4",
+     "valor_en": "4"
+    },
+    {
+     "rotulo_en": "dependencies beyond the Python standard library",
+     "rotulo_pt": "dependências além do Python padrão",
+     "valor": "0",
+     "valor_en": "0"
+    },
+    {
+     "rotulo_en": "languages",
+     "rotulo_pt": "idiomas",
+     "valor": "3",
+     "valor_en": "3"
+    }
+   ],
+   "ordem": 17,
+   "origem": "pessoal",
+   "papel_en": "Own project: Python collector, Cinnamon applet, tests, docs in three languages and an English article on dev.to.",
+   "papel_pt": "Projeto próprio: coletor em Python, applet do Cinnamon, testes, documentação em três idiomas e artigo em inglês no dev.to.",
+   "periodo_en": "Nov 2026 — present",
+   "periodo_pt": "nov 2026 — hoje",
+   "privado": false,
+   "publicado": true,
+   "repo": "https://github.com/Davicjc/cotabar",
+   "situacao": "no_ar",
+   "stack": [
+    "Python",
+    "JavaScript",
+    "Cinnamon (GJS)",
+    "GitHub Actions"
+   ],
+   "tagline_en": "A Linux Mint applet showing how much is left of your Claude Code, Codex, Antigravity and Copilot limits",
+   "tagline_pt": "Applet do Linux Mint que mostra quanto resta dos limites do Claude Code, Codex, Antigravity e Copilot",
+   "tipo_botao": "pagina",
+   "titulo_en": "CotaBar",
+   "titulo_pt": "CotaBar",
+   "vitrine": false
+  },
+  {
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2025",
    "ativo": false,
    "categoria": "cliente",
@@ -1407,7 +1668,7 @@
    "imagem": "fotos/projetos/ddwilber.webp",
    "impacto_en": "The client publicly stated that the site was decisive in his promotion to store supervisor at Xiaomi Brazil.",
    "impacto_pt": "O próprio cliente declarou publicamente que o site foi decisivo para sua promoção a supervisor de loja na Xiaomi Brasil.",
-   "ordem": 20,
+   "ordem": 25,
    "origem": "cliente",
    "papel_en": "Sole developer, from client content gathering through deployment",
    "papel_pt": "Desenvolvedor único, do levantamento de conteúdo com o cliente ao deploy",
@@ -1430,7 +1691,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "open-source",
@@ -1442,7 +1703,7 @@
    "imagem": "fotos/projetos/desenhobase64.webp",
    "impacto_en": "Signatures and drawings travel as lightweight text instead of images, and the original strokes can be reloaded into the canvas for editing.",
    "impacto_pt": "Assinaturas e desenhos trafegam como texto leve em vez de imagem, e o traço original volta ao canvas para edição.",
-   "ordem": 31,
+   "ordem": 36,
    "origem": "pessoal",
    "papel_en": "Library author and maintainer — API design, stroke capture engine and demo page",
    "papel_pt": "Autor e mantenedor da biblioteca — desenho da API, motor de captura de traços e página de demonstração",
@@ -1464,7 +1725,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T20:11:08.100067Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": true,
    "categoria": "cliente",
@@ -1477,7 +1738,7 @@
    "imagem": "fotos/projetos/diariodoverdao.webp",
    "impacto_en": "The club gets a place of its own to tell its story, with every fact backed by a source.",
    "impacto_pt": "O clube ganha um lugar próprio para contar a sua história, com cada fato acompanhado de fonte.",
-   "ordem": 10,
+   "ordem": 14,
    "origem": "cliente",
    "papel_en": "Design and development: site, 3D opening, admin panel and share previews.",
    "papel_pt": "Design e desenvolvimento: site, abertura 3D, painel e prévias de compartilhamento.",
@@ -1499,7 +1760,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "arquitetura": [
     {
@@ -1596,7 +1857,7 @@
      "valor_en": "SHA-256"
     }
    ],
-   "ordem": 4,
+   "ordem": 9,
    "origem": "pessoal",
    "papel_en": "Personal project from scratch: idea, code and distribution",
    "papel_pt": "Projeto pessoal, do zero: ideia, código e distribuição",
@@ -1622,7 +1883,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -1635,7 +1896,7 @@
    "imagem": "fotos/projetos/elora.webp",
    "impacto_en": "The clinic now runs client support and relationship on its own channel, instead of relying only on social media.",
    "impacto_pt": "A clínica passou a ter atendimento e relacionamento com o cliente num canal próprio, sem depender só de redes sociais.",
-   "ordem": 13,
+   "ordem": 11,
    "origem": "cliente",
    "papel_en": "Sole developer, from layout to publishing",
    "papel_pt": "Desenvolvedor responsável pelo projeto, do layout à publicação",
@@ -1657,7 +1918,7 @@
    "vitrine": true
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2023",
    "arquitetura": [
     {
@@ -1773,7 +2034,7 @@
      "valor_en": "4"
     }
    ],
-   "ordem": 5,
+   "ordem": 10,
    "origem": "estudo",
    "papel_en": "Project author: from the enrollment and recognition pipeline to the Windows, Linux and Raspberry Pi builds.",
    "papel_pt": "Autor do projeto: do pipeline de cadastro e reconhecimento às versões para Windows, Linux e Raspberry Pi.",
@@ -1800,7 +2061,7 @@
    "vitrine": true
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "open-source",
@@ -1812,7 +2073,7 @@
    "imagem": "fotos/projetos/fitia.webp",
    "impacto_en": "All processing runs client-side: video never leaves the device, and using it requires no install, no inference server and no dedicated hardware.",
    "impacto_pt": "Todo o processamento roda no cliente: o vídeo não sai do dispositivo e o uso dispensa instalação, servidor de inferência ou hardware dedicado.",
-   "ordem": 30,
+   "ordem": 35,
    "origem": "pessoal",
    "papel_en": "Solo developer, responsible for the computer vision, the rep-counting algorithms and the front end",
    "papel_pt": "Desenvolvedor solo, responsável pela visão computacional, pelos algoritmos de contagem e pelo front-end",
@@ -1836,7 +2097,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": true,
    "categoria": "produto",
@@ -1848,7 +2109,7 @@
    "imagem": "fotos/projetos/footer.webp",
    "impacto_en": "Every delivered site becomes a subtle showcase that brings new clients to the portfolio.",
    "impacto_pt": "Cada site entregue vira uma vitrine discreta que leva novos clientes ao portfólio.",
-   "ordem": 19,
+   "ordem": 24,
    "origem": "pessoal",
    "papel_en": "Own project: design, script and infrastructure",
    "papel_pt": "Projeto próprio: design, script e infraestrutura",
@@ -1870,7 +2131,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T18:52:59.922879Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "produto",
@@ -1882,7 +2143,7 @@
    "imagem": "fotos/projetos/gestorapi.webp",
    "impacto_en": "Credentials for every client are now looked up and updated in one place, instead of living in files spread across repositories.",
    "impacto_pt": "As credenciais de todos os clientes passaram a ser consultadas e atualizadas em um só lugar, sem depender de arquivos espalhados por repositórios.",
-   "ordem": 18,
+   "ordem": 23,
    "origem": "pessoal",
    "papel_en": "Sole developer: architecture, interface and Firebase integration",
    "papel_pt": "Desenvolvedor único: arquitetura, interface e integração com o Firebase",
@@ -1904,7 +2165,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "produto",
@@ -1916,7 +2177,7 @@
    "imagem": "fotos/projetos/hubcjc.webp",
    "impacto_en": "Removes any gap between contract wording and agreed figures, and lets any printed copy be checked without access to the system.",
    "impacto_pt": "Elimina a divergência entre o texto do contrato e os valores acordados, e permite conferir qualquer via impressa sem acesso ao sistema.",
-   "ordem": 28,
+   "ordem": 33,
    "origem": "pessoal",
    "papel_en": "Sole author — architecture, data modeling and full stack development",
    "papel_pt": "Autor único — arquitetura, modelagem de dados e desenvolvimento full stack",
@@ -2129,7 +2390,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -2142,7 +2403,7 @@
    "imagem": "fotos/projetos/patricia.webp",
    "impacto_en": "A self-managed calendar with slots locked in real time and no server of its own: it runs entirely on Firebase's free tier.",
    "impacto_pt": "Agenda autogerenciável com reservas travadas em tempo real e sem servidor próprio: roda inteiramente no plano gratuito do Firebase.",
-   "ordem": 26,
+   "ordem": 31,
    "origem": "cliente",
    "papel_en": "Sole full stack developer — interface, Firestore data model, authentication and admin dashboard",
    "papel_pt": "Desenvolvedor full stack e único responsável pelo projeto — interface, modelagem no Firestore, autenticação e painel administrativo",
@@ -2166,7 +2427,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "corporativo",
@@ -2179,7 +2440,7 @@
    "imagem": "fotos/projetos/pedidosaudicom.webp",
    "impacto_en": "Consolidates internet orders into a single flow, with one status followed by both the customer and the internal team.",
    "impacto_pt": "Concentra os pedidos de internet em um fluxo único, com o mesmo status acompanhado pelo cliente e pela equipe interna.",
-   "ordem": 27,
+   "ordem": 32,
    "origem": "empresa",
    "papel_en": "Full stack developer, responsible for the system end to end, from the customer interface to the internal admin panel",
    "papel_pt": "Desenvolvedor full stack, responsável pelo sistema de ponta a ponta, da interface do cliente ao painel administrativo interno",
@@ -2200,7 +2461,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "pessoal",
@@ -2212,7 +2473,7 @@
    "imagem": "fotos/projetos/pokemon.webp",
    "impacto_en": "",
    "impacto_pt": "",
-   "ordem": 33,
+   "ordem": 38,
    "origem": "pessoal",
    "papel_en": "Author",
    "papel_pt": "Autor",
@@ -2385,7 +2646,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "corporativo",
@@ -2398,7 +2659,7 @@
    "imagem": "fotos/projetos/qrcodeaudicom.webp",
    "impacto_en": "A single printed QR code serves every channel, and destinations can change without reprinting anything.",
    "impacto_pt": "Um único QR Code impresso serve a todos os canais, e os destinos podem mudar sem reimprimir nada.",
-   "ordem": 25,
+   "ordem": 30,
    "origem": "empresa",
    "papel_en": "Design and front-end development",
    "papel_pt": "Design e desenvolvimento front-end",
@@ -2419,7 +2680,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -2432,7 +2693,7 @@
    "imagem": "fotos/projetos/quizturma.webp",
    "impacto_en": "The teacher runs a stable, secure system in class, with nothing to install on students' phones.",
    "impacto_pt": "O professor usa em aula um sistema estável e seguro, sem precisar instalar nada nos celulares dos alunos.",
-   "ordem": 17,
+   "ordem": 22,
    "origem": "cliente",
    "papel_en": "Audited and rebuilt the original system: security, fixes, tests and deployment",
    "papel_pt": "Auditoria e reconstrução do sistema original: segurança, correções, testes e publicação",
@@ -2451,6 +2712,145 @@
    "tipo_botao": "pagina",
    "titulo_en": "Class Quiz",
    "titulo_pt": "Quiz da Turma",
+   "vitrine": false
+  },
+  {
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
+   "ano": "2026",
+   "arquitetura": [
+    {
+     "camada_en": "Customer",
+     "camada_pt": "Cliente",
+     "itens": [
+      "HTML, CSS e JavaScript",
+      "Geolocalização",
+      "Cache local"
+     ],
+     "itens_en": [
+      "HTML, CSS and JavaScript",
+      "Geolocation",
+      "Local cache"
+     ]
+    },
+    {
+     "camada_en": "Data",
+     "camada_pt": "Dados",
+     "itens": [
+      "Firestore em tempo real",
+      "Regras com a área do bar"
+     ],
+     "itens_en": [
+      "Real-time Firestore",
+      "Rules with the bar's area"
+     ]
+    },
+    {
+     "camada_en": "Staff",
+     "camada_pt": "Equipe",
+     "itens": [
+      "Firebase Auth",
+      "Pedidos ao vivo",
+      "Relatório da noite"
+     ],
+     "itens_en": [
+      "Firebase Auth",
+      "Live orders",
+      "Nightly report"
+     ]
+    },
+    {
+     "camada_en": "Delivery",
+     "camada_pt": "Entrega",
+     "itens": [
+      "Cloudflare Pages"
+     ],
+     "itens_en": [
+      "Cloudflare Pages"
+     ]
+    }
+   ],
+   "ativo": true,
+   "caso": true,
+   "categoria": "cliente",
+   "cliente": "Rainbow Pub",
+   "contexto_en": "In a packed bar, orders get lost between the table and the counter, and an online menu that accepts orders from anywhere invites prank orders. The customer is on a phone, often on weak 4G inside the bar, and won't install an app.",
+   "contexto_pt": "Num bar cheio, o pedido se perde entre a mesa e o balcão, e um cardápio online que aceita pedido de qualquer lugar vira porta aberta para trote. Quem pede está no celular, muitas vezes no 4G fraco de dentro do bar, e não vai instalar aplicativo nenhum.",
+   "decisoes": [
+    {
+     "texto_en": "The browser measures the distance to the bar and the Firestore rules check again that the position is inside the bar's area. An order placed from far away is rejected by the database itself, not just by the page.",
+     "texto_pt": "O navegador mede a distância até o bar e as regras do Firestore conferem de novo se a posição está dentro da área do bar. Pedido feito de longe é recusado pelo próprio banco, não só pela tela.",
+     "titulo_en": "GPS checked twice",
+     "titulo_pt": "GPS conferido duas vezes"
+    },
+    {
+     "texto_en": "Everything listens to the database live, with a local cache on the public pages: the menu stays up when the signal drops and new orders show up on the panel without anyone refreshing. The panel reconnects on its own and shows whether it is live.",
+     "texto_pt": "Tudo escuta o banco ao vivo, com cache local nas páginas públicas: o cardápio não some quando o sinal cai e o pedido aparece no painel sem ninguém atualizar a página. O painel se reconecta sozinho e mostra se está ao vivo.",
+     "titulo_en": "Real time that survives weak 4G",
+     "titulo_pt": "Tempo real que aguenta 4G fraco"
+    },
+    {
+     "texto_en": "One category at a time, big labelled buttons, a two-step order and a large order number at the end.",
+     "texto_pt": "Uma categoria por vez, botões grandes e escritos, pedido em dois passos e o número do pedido bem grande no fim.",
+     "titulo_en": "Built for people in a bar",
+     "titulo_pt": "Feito para quem está no bar"
+    },
+    {
+     "texto_en": "Firebase lives in the owner's account, the panel only opens for registered staff, and payment stays at the counter, as it always was.",
+     "texto_pt": "O Firebase fica na conta da dona, o painel só abre para a equipe cadastrada e o pagamento continua no balcão, como sempre foi.",
+     "titulo_en": "The bar owns the system",
+     "titulo_pt": "O sistema é do bar"
+    }
+   ],
+   "demo": "https://rainbowpub.cjc.pics/",
+   "descricao_en": "Ordering system for a bar in downtown Uberlândia. Customers open the menu on their phone, build their tab and order from the table; each order gets a number and shows its progress live (received, preparing, ready, delivered). At the counter, the staff get orders in real time with a sound alert, switch ordering on and off, manage the menu and prices, and close the night with a report.",
+   "descricao_pt": "Sistema de atendimento de um bar no Centro de Uberlândia. O cliente abre o cardápio no celular, monta a comanda e pede da mesa; o pedido ganha número e mostra o andamento ao vivo (recebido, preparando, pronto, entregue). No balcão, a equipe recebe os pedidos em tempo real com alerta sonoro, liga e desliga o recebimento, cuida do cardápio e dos preços e fecha a noite com relatório.",
+   "destaque": false,
+   "id": "rainbowpub",
+   "imagem": "fotos/projetos/rainbowpub.webp",
+   "impacto_en": "Orders go straight from the table to the counter, with a number and live progress, and the bar never gets orders from people who aren't there.",
+   "impacto_pt": "O pedido sai da mesa direto para o balcão, com número e andamento à vista, e o bar não recebe pedido de quem não está lá.",
+   "metricas": [
+    {
+     "rotulo_en": "location checks: in the browser and in the database",
+     "rotulo_pt": "conferências da posição: no navegador e no banco",
+     "valor": "2",
+     "valor_en": "2"
+    },
+    {
+     "rotulo_en": "order stages tracked live",
+     "rotulo_pt": "etapas do pedido acompanhadas ao vivo",
+     "valor": "4",
+     "valor_en": "4"
+    },
+    {
+     "rotulo_en": "apps to install",
+     "rotulo_pt": "aplicativos para instalar",
+     "valor": "0",
+     "valor_en": "0"
+    }
+   ],
+   "ordem": 3,
+   "origem": "cliente",
+   "papel_en": "Built the whole project: visual concept, menu, database rules, staff panel and deployment.",
+   "papel_pt": "Desenvolvedor do projeto inteiro: conceito visual, cardápio, regras do banco, painel da equipe e publicação.",
+   "periodo_en": "Nov 2026 — present",
+   "periodo_pt": "nov 2026 — hoje",
+   "privado": true,
+   "publicado": true,
+   "situacao": "no_ar",
+   "stack": [
+    "JavaScript",
+    "Firebase Auth",
+    "Firestore",
+    "Firestore Rules",
+    "Geolocation API",
+    "Cloudflare Pages"
+   ],
+   "tagline_en": "A phone menu with table ordering, checked by GPS, and a live panel for the bar staff",
+   "tagline_pt": "Cardápio no celular com pedido da mesa, conferido por GPS, e painel ao vivo para a equipe do bar",
+   "tipo_botao": "demo",
+   "titulo_en": "Rainbow Pub",
+   "titulo_pt": "Rainbow Pub",
    "vitrine": false
   },
   {
@@ -2576,7 +2976,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T17:23:47.211464Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": false,
    "categoria": "cliente",
@@ -2589,7 +2989,7 @@
    "imagem": "fotos/projetos/sanctorum.webp",
    "impacto_en": "Gives the firm a refined front door focused on generating leads.",
    "impacto_pt": "Dá ao escritório uma porta de entrada sofisticada, focada em gerar contato.",
-   "ordem": 21,
+   "ordem": 26,
    "origem": "cliente",
    "papel_en": "Page design and development",
    "papel_pt": "Design e desenvolvimento da página",
@@ -2610,7 +3010,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T20:11:06.940162Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": true,
    "categoria": "cliente",
@@ -2623,7 +3023,7 @@
    "imagem": "fotos/projetos/socioverdao.webp",
    "impacto_en": "Shows the club how members can feel like owners and stay on top of everything.",
    "impacto_pt": "Mostra ao clube como o sócio pode se sentir dono e por dentro de tudo.",
-   "ordem": 12,
+   "ordem": 16,
    "origem": "cliente",
    "papel_en": "Concept, design and development of the demo.",
    "papel_pt": "Concepção, design e desenvolvimento da demonstração.",
@@ -2644,7 +3044,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-11-04T18:19:45.199066Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "arquitetura": [
     {
@@ -2795,7 +3195,7 @@
    ],
    "nota_demo_en": "Screens from the project's documentation, using a demo account.",
    "nota_demo_pt": "Telas da documentação do projeto, com conta de demonstração.",
-   "ordem": 2,
+   "ordem": 5,
    "origem": "empresa",
    "papel_en": "Sole author: measurement engine, server, security, dashboards and installer.",
    "papel_pt": "Autor único: motor de medição, servidor, segurança, painéis e instalador.",
@@ -2803,7 +3203,7 @@
    "periodo_pt": "fev 2026 — hoje",
    "privado": false,
    "publicado": true,
-   "repo": "https://velocidadeteste.audicomtelecom.com.br/",
+   "repo": "https://github.com/Davicjc/Speed-CJC",
    "situacao": "desenvolvimento",
    "stack": [
     "Node.js",
@@ -2995,7 +3395,7 @@
    "vitrine": false
   },
   {
-   "_atualizado": "2026-10-27T20:11:07.549588Z",
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
    "ano": "2026",
    "ativo": true,
    "categoria": "cliente",
@@ -3008,7 +3408,7 @@
    "imagem": "fotos/projetos/uec.webp",
    "impacto_en": "A proposed new home page for the club, with every fact checked against a public source.",
    "impacto_pt": "Proposta de nova página inicial para o clube, com todo fato checado em fonte pública.",
-   "ordem": 11,
+   "ordem": 15,
    "origem": "cliente",
    "papel_en": "Design and development of the page and its admin panel.",
    "papel_pt": "Design e desenvolvimento da página e do painel.",
@@ -3028,10 +3428,66 @@
    "titulo_en": "Uberlândia Esporte Clube",
    "titulo_pt": "Uberlândia Esporte Clube",
    "vitrine": false
+  },
+  {
+   "_atualizado": "2026-11-16T12:27:08.614670Z",
+   "ano": "2026",
+   "ativo": false,
+   "categoria": "open-source",
+   "descricao_en": "Translates any synced lyrics right on open.spotify.com, under each line or in place of the original, without breaking sync or click-to-seek. It splits languages by script (so K-pop isn't treated as English), shows romanization and uses Spotify's official translation when there is one. The lines you pick become a story or post, as an image or as a video with the lyrics on the beat and the song's audio.",
+   "descricao_pt": "Traduz qualquer letra sincronizada direto no open.spotify.com, embaixo de cada linha ou no lugar do original, sem quebrar a sincronia nem o clique para pular. Separa os idiomas pela escrita (o K-pop não vira inglês), mostra romanização e usa a tradução oficial do Spotify quando ela existe. O trecho escolhido vira story ou post, em imagem ou em vídeo com a letra no ritmo e o som da música.",
+   "destaque": false,
+   "id": "verso",
+   "imagem": "fotos/projetos/verso.webp",
+   "impacto_en": "Understand the song that's playing without leaving Spotify, and share the lines with the right lyrics and sound.",
+   "impacto_pt": "Entender a música que está tocando sem sair do Spotify, e compartilhar o trecho com a letra e o som certos.",
+   "metricas": [
+    {
+     "rotulo_en": "free translation engines, with automatic fallback",
+     "rotulo_pt": "motores de tradução grátis, com reserva automática",
+     "valor": "5",
+     "valor_en": "5"
+    },
+    {
+     "rotulo_en": "post formats: story, feed and square",
+     "rotulo_pt": "formatos de post: story, feed e quadrado",
+     "valor": "3",
+     "valor_en": "3"
+    },
+    {
+     "rotulo_en": "interface languages",
+     "rotulo_pt": "idiomas da interface",
+     "valor": "3",
+     "valor_en": "3"
+    }
+   ],
+   "ordem": 18,
+   "origem": "pessoal",
+   "papel_en": "Own project: Manifest V3 extension, in-browser video recording with sound, tests and store listing.",
+   "papel_pt": "Projeto próprio: extensão Manifest V3, gravação de vídeo com som no navegador, testes e material da loja.",
+   "periodo_en": "Nov 2026 — present",
+   "periodo_pt": "nov 2026 — hoje",
+   "privado": false,
+   "publicado": true,
+   "repo": "https://github.com/Davicjc/extensao-verso",
+   "situacao": "no_ar",
+   "stack": [
+    "JavaScript",
+    "Chrome Manifest V3",
+    "MediaRecorder",
+    "tabCapture",
+    "Canvas"
+   ],
+   "tagline_en": "A Chrome extension that translates Spotify Web lyrics in sync and turns lines into posts",
+   "tagline_pt": "Extensão do Chrome que traduz as letras do Spotify Web em sincronia e transforma trechos em post",
+   "tipo_botao": "pagina",
+   "titulo_en": "Verso",
+   "titulo_pt": "Verso",
+   "vitrine": false
   }
  ],
  "site": {
-  "_atualizado": "2026-10-29T03:02:44.935396Z",
+  "_atualizado": "2026-11-16T12:27:08.614670Z",
   "camadas": [
    {
     "itens": [
@@ -3184,6 +3640,13 @@
    },
    {
     "alt": [],
+    "nome": "rainbowpub.cjc.pics",
+    "projeto": "rainbowpub",
+    "sonda": "https://rainbowpub.cjc.pics/img/icone.svg",
+    "src": "fotos/projetos/rainbowpub.webp"
+   },
+   {
+    "alt": [],
     "nome": "Cooperbant",
     "projeto": "cooperbant",
     "src": "fotos/projetos/cooperbant.webp"
@@ -3231,6 +3694,12 @@
     "nome": "Valoria CRM · View 360°",
     "projeto": "alpa",
     "src": "fotos/projetos/alpa/view360-1200.webp"
+   },
+   {
+    "alt": [],
+    "nome": "CJC Tune",
+    "projeto": "cjctune",
+    "src": "fotos/projetos/cjctune.webp"
    },
    {
     "alt": [

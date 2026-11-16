@@ -15,22 +15,27 @@
 ## Estudos de caso
 
 - [NexusAtlas](https://davicjc.com/projetos/nexusatlas/) — O SaaS de ordens de serviço em campo que a operação da Audicom usa todos os dias. Situação: no_ar. Tecnologias: JavaScript, Firebase Auth, Firestore, WebRTC, Leaflet, Tailwind CSS, C# · WebView2, Android, PWA.
-- [Teste de Velocidade Audicom](https://davicjc.com/projetos/speedtest/) — O teste de velocidade do próprio provedor, medido na rota real do cliente. Situação: desenvolvimento. Tecnologias: Node.js, WebRTC, WebSocket, Web Workers, SQLite, scrypt, LibreSpeed (v1).
 - [Audicom Hub](https://davicjc.com/projetos/audicomhub/) — Portal interno com 10 módulos — chamados, rondas, frota e estoque — e permissão aplicada no banco. Situação: no_ar. Tecnologias: JavaScript, Firebase Auth, Firestore, Firestore Rules, Chart.js, PWA, Gemini / OpenAI.
-- [Ecolyra](https://davicjc.com/projetos/ecolyra/) — Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela. Situação: desenvolvimento. Tecnologias: Python, Tkinter, Shazam, yt-dlp, FFmpeg, WebView2.
-- [Face Safety](https://davicjc.com/projetos/facesafety/) — Controle de acesso por reconhecimento facial — 1º lugar entre 60 projetos. Situação: historico. Tecnologias: Python, OpenCV, YuNet, SFace (ONNX), NumPy, Tkinter, dlib (v2.5).
+- [Rainbow Pub](https://davicjc.com/projetos/rainbowpub/) — Cardápio no celular com pedido da mesa, conferido por GPS, e painel ao vivo para a equipe do bar. Situação: no_ar. Tecnologias: JavaScript, Firebase Auth, Firestore, Firestore Rules, Geolocation API, Cloudflare Pages.
+- [CJC Tune](https://davicjc.com/projetos/cjctune/) — Equalizador e efeitos para todo o som do Linux, com cara de app de Mac. Situação: no_ar. Tecnologias: Rust, Tauri 2, React, PipeWire, PulseAudio, GitHub Actions.
+- [Teste de Velocidade Audicom](https://davicjc.com/projetos/speedtest/) — O teste de velocidade do próprio provedor, medido na rota real do cliente. Situação: desenvolvimento. Tecnologias: Node.js, WebRTC, WebSocket, Web Workers, SQLite, scrypt, LibreSpeed (v1).
 - [PopManager](https://davicjc.com/projetos/popmanager/) — API em FastAPI e painel web para inventário e monitoramento dos pontos de presença. Situação: desenvolvimento. Tecnologias: Python, FastAPI, SQLAlchemy, asyncio, PostgreSQL, Nginx, Chart.js, vis-network.
 - [Telemetry Portal](https://davicjc.com/projetos/telemetry/) — Painel web em Python que monitora OSPF e BFD em MikroTik e avisa no Telegram. Situação: desenvolvimento. Tecnologias: Python, Flask, SQLite, RouterOS API, Telegram Bot API, Prometheus, Grafana.
 - [ROAs Monitor Status](https://davicjc.com/projetos/roasmonitor/) — Daemon em Bash que vigia a validade RPKI dos prefixos e alerta no Telegram. Situação: no_ar. Tecnologias: Bash, RPKI, Telegram Bot API, Routinator, RIPEstat API, systemd.
+- [Ecolyra](https://davicjc.com/projetos/ecolyra/) — Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela. Situação: desenvolvimento. Tecnologias: Python, Tkinter, Shazam, yt-dlp, FFmpeg, WebView2.
+- [Face Safety](https://davicjc.com/projetos/facesafety/) — Controle de acesso por reconhecimento facial — 1º lugar entre 60 projetos. Situação: historico. Tecnologias: Python, OpenCV, YuNet, SFace (ONNX), NumPy, Tkinter, dlib (v2.5).
 
 ## Outros projetos
 
+- [Instituto Elora](https://davicjc.com/projetos/elora/) — Site, área do cliente com chat e painel para clínica de estética. Situação: no_ar. Tecnologias: JavaScript, HTML5, CSS3, Firebase.
+- [Valoria CRM](https://davicjc.com/projetos/alpa/) — ERP de operações de campo white-label: do orçamento à nota fiscal. Situação: no_ar. Tecnologias: JavaScript, Tailwind CSS, Firebase, Chart.js, PDF.
 - [Cooperbant](https://davicjc.com/projetos/cooperbant/) — Novo site e painel de conteúdo de uma cooperativa de crédito. Situação: desenvolvimento. Tecnologias: JavaScript, HTML5, CSS3, Firebase, Cloudflare Pages, Turnstile.
 - [Minha História no Verdão](https://davicjc.com/projetos/diariodoverdao/) — O jornal de histórias do Uberlândia Esporte Clube, com abertura em 3D. Situação: desenvolvimento. Tecnologias: JavaScript, three.js, Firebase Auth, Firestore, Cloudflare Pages Functions.
 - [Uberlândia Esporte Clube](https://davicjc.com/projetos/uec/) — A página inicial do clube, falando a língua do placar de LED do Parque do Sabiá. Situação: desenvolvimento. Tecnologias: JavaScript, MediaPipe, Firebase, HTML5, CSS3.
 - [Sócio Verdão](https://davicjc.com/projetos/socioverdao/) — Proposta de portal do sócio: carteira digital, contas abertas e voto. Situação: desenvolvimento. Tecnologias: JavaScript, HTML5, CSS3, PWA.
-- [Instituto Elora](https://davicjc.com/projetos/elora/) — Site, área do cliente com chat e painel para clínica de estética. Situação: no_ar. Tecnologias: JavaScript, HTML5, CSS3, Firebase.
-- [Valoria CRM](https://davicjc.com/projetos/alpa/) — ERP de operações de campo white-label: do orçamento à nota fiscal. Situação: no_ar. Tecnologias: JavaScript, Tailwind CSS, Firebase, Chart.js, PDF.
+- [CotaBar](https://davicjc.com/projetos/cotabar/) — Applet do Linux Mint que mostra quanto resta dos limites do Claude Code, Codex, Antigravity e Copilot. Situação: no_ar. Tecnologias: Python, JavaScript, Cinnamon (GJS), GitHub Actions.
+- [Verso](https://davicjc.com/projetos/verso/) — Extensão do Chrome que traduz as letras do Spotify Web em sincronia e transforma trechos em post. Situação: no_ar. Tecnologias: JavaScript, Chrome Manifest V3, MediaRecorder, tabCapture, Canvas.
+- [Banda](https://davicjc.com/projetos/banda/) — Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde. Situação: no_ar. Tecnologias: C, eBPF (libbpf), Python, SQLite, JavaScript, systemd.
 - [Audicom Tecnologia](https://davicjc.com/projetos/audicomtecnologia/) — Site, catálogo e painel de controle de acesso e ponto eletrônico. Situação: no_ar. Tecnologias: JavaScript, HTML5, CSS3, Firebase.
 - [Site Audicom Telecom](https://davicjc.com/projetos/audicomtelecom/) — Site institucional de internet fibra da Audicom Telecom, em três idiomas. Situação: no_ar. Tecnologias: HTML5, CSS3, JavaScript.
 - [Quiz da Turma](https://davicjc.com/projetos/quizturma/) — Quiz ao vivo: professor no computador, alunos no celular com PIN. Situação: no_ar. Tecnologias: JavaScript, HTML5, Firebase, Firestore Rules.
