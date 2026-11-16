@@ -20,9 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -44,9 +44,19 @@ jobs:
 
       - name: Publicar
         run: |
-          for caminho in data index.html 404.html en projetos pedido depoimento brand Curriculo coffee sitemap.xml llms.txt assets fotos/depoimentos; do
-            if [ -e "$caminho" ]; then git add -- "$caminho"; fi
+          # Fixos + a pasta de cada página do manifesto do build (página nova entra sozinha).
+          paginas=$(node -e 'const g=require("./data/gerados.json");console.log([...new Set(g.map(p=>p.split("/")[0]))].join(" "))')
+          for caminho in data sitemap.xml llms.txt assets fotos/depoimentos $paginas; do
+            if [ -e "$caminho" ]; then git add -A -- "$caminho"; fi
           done
+          # O que sobrou fora da lista não é publicado: avisa no run e tira do caminho,
+          # senão o pull --rebase recusa ("You have unstaged changes") e falha de hora em hora.
+          sobra=$(git status --porcelain --untracked-files=all | grep -v '^[MADR] ' || true)
+          if [ -n "$sobra" ]; then
+            echo "::warning title=Arquivos fora da publicação::$(echo "$sobra" | tr '\n' ' ')"
+            echo "$sobra"
+            git stash push --keep-index --include-untracked -q -m "fora da publicação"
+          fi
           if git diff --cached --quiet; then
             echo "Nada mudou no banco desde a última publicação."
             exit 0
