@@ -76,8 +76,8 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--tinta); color: var(--papel); font: 400 15px/1.5 var(--f-texto); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-h1, h2, h3, p, ul, dl, dd { margin: 0; }
-ul { padding: 0; list-style: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
 .cv-barra { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px max(16px, calc((100% - 210mm) / 2)); background: var(--tinta); border-bottom: 1px solid var(--cabo); font: 500 13px/1 var(--f-dados); }
@@ -117,15 +117,37 @@ ul { padding: 0; list-style: none; }
 .cv__competencias dt { font-weight: 600; }
 .cv__competencias dd { color: var(--apoio-impresso); }
 
-.cv__item + .cv__item { margin-top: 11px; }
+/* Empresa: nome e período total em cima; os cargos de lá numa linha do tempo (o ponto cheio é o atual),
+   e embaixo o que foi entregue. Assim a promoção se lê sem precisar comparar datas. */
+.cv__empresa + .cv__empresa { margin-top: 13px; }
 .cv__item-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px; }
-.cv__item h3 { font: 600 14px/1.35 var(--f-texto); }
+.cv__empresa h3 { font: 650 15px/1.3 var(--f-display); font-stretch: 106%; letter-spacing: -.01em; }
 .cv__periodo { font: 400 11px/1.35 var(--f-dados); color: var(--apoio-impresso); white-space: nowrap; }
 .cv__onde { margin-bottom: 2px; font-size: 12.6px; color: var(--apoio-impresso); }
+
+.cv__cargos { position: relative; display: grid; gap: 3px; margin: 6px 0 2px; padding-left: 17px; }
+.cv__cargos::before { content: ""; position: absolute; left: 4px; top: .6em; bottom: .6em; width: 1.5px; background: #C3CBD4; }
+.cv__cargo-item { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 14px; }
+.cv__cargo-item::before { content: ""; position: absolute; left: -17px; top: .42em; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--link-impresso); background: var(--branco); }
+.cv__cargo-item:first-child::before { background: var(--link-impresso); }
+.cv__cargo-item h4, .cv__cargo-unico h4 { font: 600 13.6px/1.35 var(--f-texto); }
+.cv__cargo-item h4 { flex: 1 1 320px; }
+.cv__cargo-unico { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 4px 0 2px; }
+.cv__area { font-size: 12.2px; color: var(--apoio-impresso); }
+
+.cv__topicos { display: grid; gap: 3px; margin-top: 6px; }
+.cv__topicos li { position: relative; padding-left: 14px; }
+.cv__topicos li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 6px; height: 2px; border-radius: 1px; background: var(--link-impresso); }
+
+.cv__antes { margin-top: 12px; padding-top: 9px; border-top: 1px dashed #D9DEE4; }
+.cv__antes h3 { margin-bottom: 3px; font: 500 10px/1.2 var(--f-dados); letter-spacing: .1em; text-transform: uppercase; color: var(--apoio-impresso); }
+.cv__antes ul { display: grid; gap: 2px; font-size: 12.4px; color: var(--apoio-impresso); }
+.cv__antes strong { color: var(--tinta-impressa); font-weight: 600; }
 
 .cv__projetos { display: grid; gap: 9px; }
 .cv__projeto-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
 .cv__projeto-cabeca strong { font-size: 14px; }
+.cv__tag { margin-left: 9px; font: 400 10.5px/1.45 var(--f-dados); color: var(--link-impresso); }
 .cv__sit, .cv__stack { font: 400 10.5px/1.45 var(--f-dados); color: var(--apoio-impresso); }
 .cv__sit { text-transform: uppercase; letter-spacing: .06em; }
 
@@ -137,7 +159,7 @@ ul { padding: 0; list-style: none; }
 .cv__rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #D9DEE4; font: 400 10.5px/1.5 var(--f-dados); color: var(--apoio-impresso); }
 
 @media (min-width: 640px), print {
-  .cv__competencias div { grid-template-columns: 200px 1fr; }
+  .cv__competencias div { grid-template-columns: 168px 1fr; }
   .cv__duas { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
 }
 
@@ -154,9 +176,11 @@ ul { padding: 0; list-style: none; }
   .cv__nome { font-size: 31px; }
   .cv__folha { font-size: 12.8px; line-height: 1.45; }
   .cv__resumo { font-size: 13.2px; }
-  .cv__secao { margin-top: 14px; }
-  .cv__item + .cv__item { margin-top: 9px; }
-  .cv__projetos { gap: 7px; }
-  .cv__item, .cv__projetos li, .cv__lista li, .cv__competencias div, .cv__cabeca { break-inside: avoid; }
-  .cv__titulo { break-after: avoid; }
+  .cv__secao { margin-top: 12px; }
+  .cv__empresa + .cv__empresa { margin-top: 10px; }
+  .cv__rodape { margin-top: 14px; padding-top: 10px; }
+  .cv__projetos { gap: 6px; }
+  .cv__rodape { font-size: 9.6px; gap: 2px 14px; }
+  .cv__topicos li, .cv__cargos, .cv__cargo-unico, .cv__antes, .cv__projetos li, .cv__lista li, .cv__competencias div, .cv__cabeca { break-inside: avoid; }
+  .cv__titulo, .cv__item-cabeca, .cv__onde { break-after: avoid; }
 }
