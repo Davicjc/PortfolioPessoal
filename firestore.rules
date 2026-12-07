@@ -16,7 +16,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function dono() {
-      return request.auth != null && request.auth.token.email == 'contato@davicjc.com';
+      return request.auth != null && request.auth.uid == 'TSieUBbiTCebsqZMlDeKoMVBCGL2';
     }
 
     // Conteúdo público do site.

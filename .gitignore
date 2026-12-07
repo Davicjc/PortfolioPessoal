@@ -13,8 +13,7 @@ __pycache__/
 *.py[cod]
 
 # Editores, IDEs e assistentes locais
-.claude/*
-!.claude/skills/
+.claude/
 .vscode/
 .idea/
 

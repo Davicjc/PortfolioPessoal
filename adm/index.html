@@ -320,7 +320,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const bd = getFirestore(app);
 const PROJETO = 'portfoliopessoal-9aa5b';
-const EMAIL_ADMIN = 'contato@davicjc.com';
+const UID_ADMIN = 'TSieUBbiTCebsqZMlDeKoMVBCGL2';
 const CONSOLE = 'https://console.firebase.google.com/project/' + PROJETO;
 
 /* ══════════════ ESQUEMAS ══════════════
@@ -565,7 +565,7 @@ function explicarErro(e){
     'auth/operation-not-allowed':'O login por e-mail e senha está desativado. Ative em Authentication → Sign-in method → E-mail/senha.',
     'auth/configuration-not-found':'O Firebase Authentication ainda não foi ativado neste projeto. Ative em Authentication → Começar.',
     'auth/unauthorized-domain':'Este domínio não está autorizado. Adicione-o em Authentication → Configurações → Domínios autorizados.',
-    'permission-denied':'Sem permissão. Confira se as regras do Firestore liberam escrita para ' + EMAIL_ADMIN + '.',
+    'permission-denied':'Sem permissão. Confira se as regras do Firestore liberam escrita para a conta de administrador.',
     'unavailable':'O Firestore não respondeu. Verifique a conexão e tente de novo.',
     'tempo-esgotado':'O Firestore demorou demais para responder. Se o banco ainda não foi criado, crie em Firestore Database.',
     'storage/unauthorized':'Sem permissão para enviar arquivos ao Storage.',
@@ -1311,7 +1311,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function dono() {
-      return request.auth != null && request.auth.token.email == '${EMAIL_ADMIN}';
+      return request.auth != null && request.auth.uid == '${UID_ADMIN}';
     }
 
     // Conteúdo público do site.
@@ -1370,16 +1370,16 @@ service cloud.firestore {
 }`;
 
 function renderFerramentas(alvo){
-  const email = auth.currentUser ? auth.currentUser.email : '';
-  const emailDiferente = email && email.toLowerCase() !== EMAIL_ADMIN;
+  const uid = auth.currentUser ? auth.currentUser.uid : '';
+  const uidDiferente = uid && uid !== UID_ADMIN;
   alvo.innerHTML = cabecalho('Banco e publicação', 'Como o que você salva aqui chega ao site, importação, cópia de segurança e as regras de acesso.') +
   `<div class="metricas">
      ${TODAS.map(c => `<div><b>${estado.dados[c].length}</b><span>${esc(secao(c) ? secao(c).nome : c)}</span></div>`).join('')}
      <div><b>${estado.dados.site ? 'ok' : '—'}</b><span>página inicial</span></div>
    </div>
    <div class="cartoes">
-     ${emailDiferente ? `<div class="cartao aviso"><h2>E-mail diferente do previsto nas regras</h2>
-        <p>Você entrou como <b>${esc(email)}</b>, mas as regras abaixo liberam escrita para <b>${EMAIL_ADMIN}</b>. Ajuste o e-mail nas regras antes de publicá-las, ou você perde o acesso de escrita.</p></div>` : ''}
+     ${uidDiferente ? `<div class="cartao aviso"><h2>Conta diferente da prevista nas regras</h2>
+        <p>Você entrou com o UID <b>${esc(uid)}</b>, mas as regras abaixo liberam escrita para <b>${UID_ADMIN}</b>. Ajuste o UID nas regras antes de publicá-las, ou você perde o acesso de escrita.</p></div>` : ''}
      <div class="cartao">
        <h2>Como o site é atualizado</h2>
        <p>O site é estático: um build lê este banco e gera as páginas, o currículo e as imagens de compartilhamento. A automação <b>Atualizar o site</b> roda de hora em hora no GitHub e só publica quando algo mudou. Para publicar na hora, abra a automação e use <b>Run workflow</b>.</p>
@@ -1398,7 +1398,7 @@ function renderFerramentas(alvo){
      </div>
      <div class="cartao">
        <h2>Regras do Firestore</h2>
-       <p>O conteúdo tem leitura pública; só ${EMAIL_ADMIN} grava, e os pedidos só você lê. Se precisar republicar, cole em <a href="${CONSOLE}/firestore/rules" target="_blank" rel="noopener">Firestore → Regras ↗</a>.</p>
+       <p>O conteúdo tem leitura pública; só a conta dona (UID <code>${UID_ADMIN}</code>) grava, e os pedidos só você lê. Se precisar republicar, cole em <a href="${CONSOLE}/firestore/rules" target="_blank" rel="noopener">Firestore → Regras ↗</a>.</p>
        <pre id="regras-fs">${esc(REGRAS_FIRESTORE)}</pre>
        <div class="linha-acoes"><button class="btn btn-mini" data-acao="copiar-regras" data-alvo="regras-fs">copiar regras</button></div>
      </div>
