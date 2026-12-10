@@ -2147,7 +2147,9 @@ export function montarAeroShards(container, {
         };
       };
 
+      // só mouse: no celular o dedo não mexe no fundo (alteração do site)
       const onMove = event => {
+        if (event.pointerType !== 'mouse') return;
         const hit = local(event);
         state.inside = hit.inside;
         if (hit.inside) state.pointer = hit.point;
@@ -2159,7 +2161,7 @@ export function montarAeroShards(container, {
 
       const onDown = event => {
         const s = settingsRef.current;
-        if (event.button !== 0 || prefersReduced() || !s.mouseInteraction) return;
+        if (event.pointerType !== 'mouse' || event.button !== 0 || prefersReduced() || !s.mouseInteraction) return;
         if (
           event.target instanceof Element &&
           event.target.closest('a, button, input, textarea, select, label, [role="button"]')

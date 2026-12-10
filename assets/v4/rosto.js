@@ -83,7 +83,7 @@ async function iniciar() {
       pd = vec2(x, uLinhaY + (fract(aInfo.y * 7.7) - 0.5) * 0.5 * uPx);
     } else {
       float idx = floor(r * uNumD);
-      pd = vec2((idx + 0.5) * uSlot + aLogo.x * uDpx, uLinhaY - (aLogo.y - 0.08) * uDpx);
+      pd = vec2((idx + 0.5) * uSlot + (aLogo.x - 0.04) * uDpx, uLinhaY - (aLogo.y + 0.08) * uDpx);
     }
     float g = aInfo.y * 6.2832;
     vec2 poeira = vec2(cos(g) * 0.5, 0.35 + 0.65 * abs(sin(g))) * sin(l * 3.14159) * uUnid * (0.3 + 0.4 * fract(aInfo.y * 9.1));
@@ -156,6 +156,12 @@ async function iniciar() {
   canvas.className = 'rosto-tela';
   hero.after(canvas);
   const SOBRA = 48;
+  // a foto de verdade inteira, bem pequena e redonda, no canto de baixo à direita do rosto de pixel
+  const mini = document.createElement('span');
+  mini.className = 'rosto-mini';
+  mini.setAttribute('aria-hidden', 'true');
+  mini.style.backgroundImage = `url("${caixa.dataset.foto}")`;
+  hero.appendChild(mini);
   caixa.classList.add('rosto-ligado');
 
   // ---------- medidas (só no resize, nunca a cada quadro) ----------
@@ -181,8 +187,22 @@ async function iniciar() {
     numD = Math.max(3, Math.round(rh.width / (estreito ? 120 : 175)));
     slot = largura / numD;
     linhaY = rh.height * px;
+    // bolinha da foto: no canto de baixo à direita do rosto de pontos
+    mini.style.left = (centro[0] + 0.74 * unid) / px + 'px';
+    mini.style.top = (centro[1] + 0.9 * unid) / px + 'px';
+    ultimoLugar = lugarDoRosto();
     rolar();
   };
+  // o rosto pode mudar de lugar sem mudar de tamanho (fonte do título carregando, barra de rolagem…):
+  // confere de vez em quando e remede, para o rosto e o D ficarem sempre centrados
+  let ultimoLugar = '';
+  const lugarDoRosto = () => {
+    const rh = hero.getBoundingClientRect(), rf = caixa.getBoundingClientRect();
+    return [rf.left - rh.left, rf.top - rh.top, rf.width, rh.width, rh.height].map(Math.round).join();
+  };
+  setInterval(() => { if (visivel && lugarDoRosto() !== ultimoLugar) medir(); }, 700);
+  document.fonts?.ready.then(() => medir());
+  addEventListener('load', () => medir());
   // gatilho, não acompanha a rolagem: passou do ponto, o rosto vai inteiro para a divisa sozinho;
   // voltou para antes do ponto, ele volta a ser rosto (com folga entre os dois pontos para não ficar indo e vindo)
   let linha = 0, alvoLinha = 0;
@@ -201,6 +221,7 @@ async function iniciar() {
   const mouse = [-1e5, -1e5]; // o rosto fica de frente, sem girar
   let forca = 0, forcaAlvo = 0;
   addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return; // no celular o dedo não mexe nos pontos
     const r = canvas.getBoundingClientRect();
     mouse[0] = (e.clientX - r.left) * px; mouse[1] = (e.clientY - r.top) * px;
     forcaAlvo = Math.hypot(mouse[0] - centro[0], mouse[1] - centro[1]) < unid * 1.8 ? 1 : 0;
@@ -251,7 +272,12 @@ async function iniciar() {
     gl.uniform1f(u.uSlot, slot);
     gl.uniform1f(u.uNumD, numD);
     gl.drawArrays(gl.POINTS, 0, n);
+    // foto real: aparece quando o rosto já se montou e some um pouco antes de virar o D
+    const c = t - 5, f = c < 0 ? -1 : c % 13.6;
+    const mostra = reduz || (linha === 0 && alvoLinha === 0 && (c < 0 ? t > 4.2 : f < 6.3 && (c < 13.6 || f > 1.0)));
+    if (mostra !== miniVisivel) { miniVisivel = mostra; mini.classList.toggle('mostra', mostra); }
   }
+  let miniVisivel = false;
 
   if (reduz) { desenhar(performance.now()); new ResizeObserver(() => requestAnimationFrame(desenhar)).observe(hero); return; }
   let impar = false;
@@ -379,8 +405,8 @@ function pontosDoLogo(n, aleatorio) {
     const lista = verde ? bola : traco;
     const j = Math.floor(aleatorio() * (lista.length / 2)) * 2;
     const x = lista[j] + aleatorio() - 0.5, y = lista[j + 1] + aleatorio() - 0.5;
-    out[i * 4] = (x / L - 0.5) * 1.6;
-    out[i * 4 + 1] = -(y / L - 0.5) * 1.6 + 0.08;
+    out[i * 4] = (x / L - 0.5) * 1.6 + 0.04; // centro ótico: o pacote pesa à esquerda
+    out[i * 4 + 1] = -(y / L - 0.5) * 1.6 - 0.08; // centro ótico do rosto fica mais para baixo
     out[i * 4 + 2] = (aleatorio() - 0.5) * 0.12;
     out[i * 4 + 3] = verde ? 1 : 0;
   }
