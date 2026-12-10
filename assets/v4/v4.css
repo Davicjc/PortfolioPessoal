@@ -507,7 +507,9 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
   .hero .lead { font-size: 15.5px; line-height: 1.5; max-width: 38ch; margin-bottom: 16px; }
   .hero .botoes { flex-wrap: nowrap; gap: 8px; }
   .hero .botoes .botao { padding: 12px 16px; font-size: 15px; white-space: nowrap; }
-  .hero .fatos { margin-top: 28px; }
+  /* no celular o topo termina nos botões: os fatos ficam só no computador (a seção "sobre mim" já conta isso) */
+  .hero .fatos { display: none; }
+  .hero .caixa { grid-template-areas: "chapeu" "titulo" "retrato" "lead" "botoes"; padding-bottom: 30px; }
   .hero .lead { margin-inline: auto; }
   .hero .botoes { justify-content: center; }
   .hero .retrato { width: min(72%, 280px); }
@@ -575,4 +577,4 @@ fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tem-hero main { position: relative; }
 .rosto-tela { position: absolute; left: 0; width: 100%; z-index: 2; pointer-events: none; display: block; }
 .rosto-3d.rosto-ligado .moldura, .rosto-3d.rosto-ligado .fita { display: none; }
-@media (max-width: 820px) { .hero .rosto-3d.rosto-ligado { width: auto; height: clamp(190px, calc(100svh - 400px), 440px); max-width: 84%; } }
+@media (max-width: 820px) { .hero .rosto-3d.rosto-ligado { width: auto; height: clamp(190px, calc(100svh - 385px), 460px); max-width: 84%; } }
