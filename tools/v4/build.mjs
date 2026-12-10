@@ -258,16 +258,17 @@ function home() {
   return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js', 'rosto.js'], classe: 'tem-hero' });
 }
 
-// contribuições em projetos dos outros: cartão com etiqueta no canto, na página de Trabalhos
-const contribuicoes = (r) => sobre.contribuicoes.map((c) => `<div class="contribuicao surge">
-      <span class="etiqueta">Contribuição</span>
-      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></div>
-      <div>
-        <h3>${esc(c.projeto)}</h3>
-        <p>${esc(c.texto)}</p>
-        <div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.rotulo)} ↗</a>${c.ligado && porId[c.ligado] ? `<a href="${r}trabalhos/${c.ligado}/">conhecer o ${esc(porId[c.ligado].titulo)} →</a>` : ''}</div>
-      </div>
-    </div>`).join('');
+// contribuições em projetos dos outros: entram na grade de Trabalhos como card com print e etiqueta no canto
+const cardsContribuicao = (r) => sobre.contribuicoes.map((c) => ({ depoisDe: c.ligado, html: `<li data-cat="open-source" class="surge">
+      <a class="card card-contrib" href="${esc(c.release || c.url)}" target="_blank" rel="noopener">
+        <div class="foto">${foto(c.imagem, `Notas da versão do ${c.projeto} com a contribuição`, r)}<span class="etiqueta">contribuição</span></div>
+        <div>
+          <h3>${esc(c.projeto)} ↗</h3>
+          <p>${esc(c.resumo || c.texto)}</p>
+          <div class="meta"><span class="situacao">${esc(c.rotulo)}</span><span>open source${c.ano ? ' · ' + esc(c.ano) : ''}</span></div>
+        </div>
+      </a>
+    </li>` }));
 
 // ---------- 2. Trabalhos ----------
 function trabalhos() {
@@ -276,9 +277,10 @@ function trabalhos() {
   const notas = ['nexusatlas', 'rainbowpub', 'cjctune'].filter((id) => id !== manchete.id).slice(0, 2).map((id) => porId[id]).filter(Boolean);
   const contagem = {};
   for (const p of projetos) contagem[p.categoria] = (contagem[p.categoria] || 0) + 1;
-  const filtros = [['todos', 'Todos', projetos.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
+  contagem['open-source'] = (contagem['open-source'] || 0) + sobre.contribuicoes.length;
+  const filtros = [['todos', 'Todos', projetos.length + sobre.contribuicoes.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
     .map(([k, t, n], i) => `<button type="button" data-filtro="${k}" aria-pressed="${i === 0}">${t}<span class="n">${n}</span></button>`).join('');
-  const cards = projetos.map((p) => `<li data-cat="${p.categoria}" class="surge">
+  const lista = projetos.map((p) => `<li data-cat="${p.categoria}" class="surge">
       <a class="card" href="${p.id}/">
         <div class="foto">${foto(p.imagem, `Tela do ${p.titulo}`, r)}</div>
         <div>
@@ -287,7 +289,9 @@ function trabalhos() {
           <div class="meta">${situacao(p)}<span>${esc(CATEGORIAS[p.categoria]?.curto || '')}${p.ano ? ' · ' + esc(p.ano) : ''}</span></div>
         </div>
       </a>
-    </li>`).join('');
+    </li>`);
+  for (const c of cardsContribuicao(r)) { const k = projetos.findIndex((p) => p.id === c.depoisDe); lista.splice(k < 0 ? lista.length : k + 1, 0, c.html); }
+  const cards = lista.join('');
 
   const base = {
     total: projetos.length,
@@ -355,7 +359,6 @@ function trabalhos() {
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${filtros}</div>
     </div>
     <ul class="grade">${cards}</ul>
-    <div class="contribuicoes">${contribuicoes(r)}</div>
   </div>
 </section>`;
   return pagina({ caminho: 'trabalhos/', atual: 'trabalhos', titulo: 'Trabalhos · Davi Castro', descricao: `${projetos.length} projetos de Davi Castro: sistemas, sites, apps e ferramentas open source, cada um contado como notícia.`, corpo, scripts: ['trabalhos.js'] });
