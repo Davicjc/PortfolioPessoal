@@ -25,10 +25,10 @@ async function iniciar() {
 
   // ---------- shaders ----------
   const vs = `#version 300 es
-  in vec3 aAlvo; in vec3 aInicio; in vec2 aInfo; // info: escuro (0..1), semente (0..1)
+  in vec3 aAlvo; in vec3 aInicio; in vec2 aInfo; in vec4 aLogo; // info: escuro, semente · logo: posição e se é o ponto verde
   uniform float uTempo, uEntrada, uEscala, uAspecto, uPx;
-  uniform vec2 uGiro, uMouse; uniform float uMouseForca, uDispersa;
-  out float vEscuro; out float vSemente; out float vAlfa;
+  uniform vec2 uGiro, uMouse; uniform float uMouseForca, uDispersa, uLogo;
+  out float vEscuro; out float vSemente; out float vAlfa; out float vLogo; out float vVerde;
   float suave(float t) { t = clamp(t, 0.0, 1.0); return 1.0 + 2.2 * pow(t - 1.0, 3.0) + 1.2 * pow(t - 1.0, 2.0); }
   void main() {
     float atraso = aInfo.y * 0.55 + (1.0 - aAlvo.y) * 0.12;
@@ -49,6 +49,12 @@ async function iniciar() {
     vec3 rumo = normalize(vec3(sign(aAlvo.x + 1e-4) * (0.7 + lado), -0.35 + ang + ombro * 0.55, (fract(aInfo.y * 5.9) - 0.5) * 1.2));
     p += rumo * voo * (0.1 + 0.16 * fract(aInfo.y * 17.1));
     p.y += voo * 0.03 * sin(uTempo * 1.5 + aInfo.y * 50.0);
+    // rosto → logo: cada ponto sai na sua hora, faz uma curva e pousa no D
+    float m = smoothstep(0.0, 1.0, clamp(uLogo * 1.6 - aInfo.y * 0.6, 0.0, 1.0));
+    float giroM = aInfo.y * 6.2832 + uTempo * 0.8;
+    vec3 curva = vec3(cos(giroM), sin(giroM), sin(giroM * 1.7)) * sin(m * 3.14159) * (0.25 + 0.3 * fract(aInfo.y * 9.1));
+    vec3 pl = aLogo.xyz + 0.004 * vec3(sin(uTempo * 1.7 + aInfo.y * 60.0), cos(uTempo * 1.3 + aInfo.y * 44.0), 0.0);
+    p = mix(p, pl, m) + curva;
     // dispersão ao rolar: os pontos sobem e se abrem
     p += vec3((aInfo.y - 0.5) * 0.9, 0.6 + aInfo.y * 0.5, (aInfo.y - 0.5)) * uDispersa * uDispersa;
     // giro da cabeça
@@ -67,18 +73,20 @@ async function iniciar() {
     float empurra = uMouseForca * exp(-dist * dist / 0.018) * 0.09;
     tela += normalize(d + 1e-5) * vec2(1.0 / uAspecto, 1.0) * empurra;
     gl_Position = vec4(tela, 0.0, 1.0);
-    float tamanho = mix(1.0, 3.4, pow(aInfo.x, 1.6)) * persp;
+    float escuro = mix(aInfo.x, 0.5, m);
+    float tamanho = mix(1.0, 3.4, pow(escuro, 1.6)) * persp;
     gl_PointSize = tamanho * uPx * mix(1.8, 1.0, k);
-    vEscuro = aInfo.x; vSemente = aInfo.y;
+    vEscuro = escuro; vSemente = aInfo.y; vLogo = m; vVerde = aLogo.w * m;
     // o corpo some suave embaixo, sem corte reto; quem se solta vai sumindo enquanto foge
     float baixo = smoothstep(-1.0, -0.62, aAlvo.y);
     float someVoo = 1.0 - smoothstep(0.05, 0.8, fase) * solto;
-    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(baixo, 1.0, 1.0 - k) * mix(1.0, someVoo, k);
-    gl_PointSize *= 1.0 - voo * 0.3;
+    float rostoAlfa = mix(baixo, 1.0, 1.0 - k) * mix(1.0, someVoo, k);
+    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(rostoAlfa, 1.0, m);
+    gl_PointSize *= 1.0 - voo * 0.3 * (1.0 - m);
   }`;
   const fs = `#version 300 es
   precision mediump float;
-  in float vEscuro; in float vSemente; in float vAlfa;
+  in float vEscuro; in float vSemente; in float vAlfa; in float vLogo; in float vVerde;
   out vec4 cor;
   void main() {
     vec2 c = gl_PointCoord - 0.5;
@@ -90,6 +98,10 @@ async function iniciar() {
     vec3 base = acento ? verde : mix(vec3(0.30, 0.36, 0.31), tinta, smoothstep(0.1, 0.65, vEscuro));
     float alfa = a * mix(0.5, 0.95, vEscuro);
     if (acento) alfa = a;
+    // no logo: tinta firme, e o ponto verde (o "pacote") aceso
+    base = mix(base, tinta, vLogo * (acento ? 0.0 : 1.0));
+    base = mix(base, verde, vVerde);
+    alfa = mix(alfa, a * 0.92, vLogo);
     cor = vec4(base * alfa, alfa);
   }`;
 
@@ -109,8 +121,9 @@ async function iniciar() {
   buf(pontos.alvo, 'aAlvo', 3);
   buf(pontos.inicio, 'aInicio', 3);
   buf(pontos.info, 'aInfo', 2);
+  buf(pontos.logo, 'aLogo', 4);
   const u = {};
-  for (const nome of ['uTempo', 'uEntrada', 'uEscala', 'uAspecto', 'uPx', 'uGiro', 'uMouse', 'uMouseForca', 'uDispersa']) u[nome] = gl.getUniformLocation(prog, nome);
+  for (const nome of ['uTempo', 'uEntrada', 'uEscala', 'uAspecto', 'uPx', 'uGiro', 'uMouse', 'uMouseForca', 'uDispersa', 'uLogo']) u[nome] = gl.getUniformLocation(prog, nome);
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -150,6 +163,16 @@ async function iniciar() {
   const hero = caixa.closest('.hero') || caixa;
   const inicio = performance.now();
   const ENTRADA = reduz ? 0 : 3.2;
+  // ciclo depois da entrada: rosto 7 s → vira logo (1,8 s) → logo 3 s → volta (1,8 s)
+  const logo = (t) => {
+    const c = t - 5;
+    if (c < 0) return 0;
+    const f = c % 13.6;
+    if (f < 7) return 0;
+    if (f < 8.8) return (f - 7) / 1.8;
+    if (f < 11.8) return 1;
+    return 1 - (f - 11.8) / 1.8;
+  };
 
   function desenhar(agora) {
     const t = (agora - inicio) / 1000;
@@ -168,6 +191,7 @@ async function iniciar() {
     gl.uniform2f(u.uMouse, mouse[0], mouse[1]);
     gl.uniform1f(u.uMouseForca, reduz ? 0 : forca);
     gl.uniform1f(u.uDispersa, reduz ? 0 : dispersa);
+    gl.uniform1f(u.uLogo, reduz ? 0 : logo(t));
     gl.drawArrays(gl.POINTS, 0, n);
   }
 
@@ -252,7 +276,8 @@ function amostrar(img, colunas) {
     }
   }
   if (!alvo.length) return null;
-  return { alvo: new Float32Array(alvo), inicio: new Float32Array(inicio), info: new Float32Array(info) };
+  const logo = pontosDoLogo(alvo.length / 3, aleatorio);
+  return { alvo: new Float32Array(alvo), inicio: new Float32Array(inicio), info: new Float32Array(info), logo };
 }
 
 function programa(gl, vsrc, fsrc) {
@@ -263,4 +288,38 @@ function programa(gl, vsrc, fsrc) {
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   return p;
+}
+
+// ---------- logo (o D da marca com o ponto verde) → pontos ----------
+// Mesmo desenho de brand/d-monograma.svg: haste e curva do D em traço de 9 e o "pacote" (círculo) no meio.
+function pontosDoLogo(n, aleatorio) {
+  const L = 220, esc = L / 87;
+  const c = document.createElement('canvas');
+  c.width = L; c.height = L;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.setTransform(esc, 0, 0, esc, L / 2 - 53 * esc, L / 2 - 50 * esc); // centro do D (53, 50) no meio
+  ctx.lineWidth = 9; ctx.lineJoin = 'round'; ctx.strokeStyle = '#000';
+  ctx.stroke(new Path2D('M30 39V22H48A28 28 0 0 1 48 78H30V61'));
+  ctx.fillStyle = '#f00';
+  ctx.beginPath(); ctx.arc(30, 50, 7, 0, Math.PI * 2); ctx.fill();
+  const d = ctx.getImageData(0, 0, L, L).data;
+  const traco = [], bola = [];
+  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+    const i = (y * L + x) * 4;
+    if (d[i + 3] < 128) continue;
+    (d[i] > 128 ? bola : traco).push(x, y);
+  }
+  const out = new Float32Array(n * 4);
+  // ~9% dos pontos vão para o círculo verde, o resto desenha o D
+  for (let i = 0; i < n; i++) {
+    const verde = aleatorio() < 0.09 && bola.length;
+    const lista = verde ? bola : traco;
+    const j = Math.floor(aleatorio() * (lista.length / 2)) * 2;
+    const x = lista[j] + aleatorio() - 0.5, y = lista[j + 1] + aleatorio() - 0.5;
+    out[i * 4] = (x / L - 0.5) * 1.6;
+    out[i * 4 + 1] = -(y / L - 0.5) * 1.6 + 0.08;
+    out[i * 4 + 2] = (aleatorio() - 0.5) * 0.12;
+    out[i * 4 + 3] = verde ? 1 : 0;
+  }
+  return out;
 }
