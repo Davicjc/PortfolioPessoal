@@ -1,8 +1,11 @@
 // Rosto em 3D feito de partículas, montado a partir da foto (fotos/me/davi.webp), em WebGL2 puro.
 // A foto tem fundo branco: o fundo sai por preenchimento a partir das bordas, a profundidade vem de um
 // elipsoide por linha (a cabeça é "redonda") mais um pouco da luz da própria foto. Pontos escuros ficam
-// maiores, como meio-tom. As partículas chegam espalhadas e se juntam; a cabeça segue o mouse.
+// maiores, como meio-tom. As partículas chegam espalhadas e se juntam; de tempos em tempos viram o logo D e voltam.
+// O ritmo.js limita os quadros se o aparelho não acompanhar.
 // Sem WebGL2 fica a foto. Com "reduzir movimento", desenha o rosto pronto, parado.
+
+import { aoMudar, aparelhoFraco } from './ritmo.js';
 
 const caixa = document.querySelector('.rosto-3d');
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +14,7 @@ if (caixa) iniciar().catch(() => caixa.classList.remove('rosto-ligado'));
 
 async function iniciar() {
   const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
   if (!gl) return;
 
   const img = new Image();
@@ -20,7 +23,7 @@ async function iniciar() {
   await img.decode();
 
   const celular = matchMedia('(max-width: 820px)').matches;
-  const pontos = amostrar(img, celular ? 140 : 210);
+  const pontos = amostrar(img, celular || aparelhoFraco ? 140 : 210);
   if (!pontos) return;
 
   // ---------- shaders ----------
@@ -136,7 +139,7 @@ async function iniciar() {
   let largura = 1, altura = 1, px = 1;
   const medir = () => {
     const r = canvas.getBoundingClientRect();
-    px = Math.min(devicePixelRatio || 1, 2);
+    px = Math.min(devicePixelRatio || 1, aparelhoFraco ? 1.25 : 2);
     largura = Math.max(1, Math.round(r.width * px));
     altura = Math.max(1, Math.round(r.height * px));
     canvas.width = largura; canvas.height = altura;
@@ -161,6 +164,15 @@ async function iniciar() {
   new IntersectionObserver((e) => { visivel = e.some((x) => x.isIntersecting); }).observe(caixa);
 
   const hero = caixa.closest('.hero') || caixa;
+  // dispersão ao rolar: calculada no scroll, não a cada quadro (evita medir o layout 60x por segundo)
+  let dispersa = 0, heroTopo = 0, heroAltura = 1;
+  const medirHero = () => { const r = hero.getBoundingClientRect(); heroTopo = r.top + scrollY; heroAltura = r.height; rolar(); };
+  const rolar = () => { dispersa = Math.max(0, Math.min(1, (scrollY - heroTopo) / (heroAltura * 0.9))); };
+  addEventListener('scroll', rolar, { passive: true });
+  new ResizeObserver(medirHero).observe(hero);
+  medirHero();
+  let meioQuadro = false;
+  aoMudar((nivel) => { meioQuadro = nivel >= 3; });
   const inicio = performance.now();
   const ENTRADA = reduz ? 0 : 3.2;
   // ciclo depois da entrada: rosto 7 s → vira logo (1,8 s) → logo 3 s → volta (1,8 s)
@@ -178,8 +190,6 @@ async function iniciar() {
     const t = (agora - inicio) / 1000;
     const entrada = reduz ? 2 : Math.min(2, t / ENTRADA * 1.6);
     forca += (forcaAlvo - forca) * 0.08;
-    const rh = hero.getBoundingClientRect();
-    const dispersa = Math.max(0, Math.min(1, -rh.top / (rh.height * 0.9)));
 
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.uTempo, reduz ? 0 : t);
@@ -196,7 +206,12 @@ async function iniciar() {
   }
 
   if (reduz) { desenhar(performance.now()); new ResizeObserver(() => desenhar(performance.now())).observe(canvas); return; }
-  const laco = (agora) => { if (visivel) desenhar(agora); requestAnimationFrame(laco); };
+  let impar = false;
+  const laco = (agora) => {
+    requestAnimationFrame(laco);
+    impar = !impar;
+    if (visivel && !(meioQuadro && impar)) desenhar(agora);
+  };
   requestAnimationFrame(laco);
 }
 

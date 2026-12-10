@@ -2024,6 +2024,8 @@ export function montarAeroShards(container, {
           return;
         }
         const s = settingsRef.current;
+        // limite de quadros (regulador do site): pula quadros sem perder o tempo do relógio
+        if (s.maxFps && state.last && now - state.last < 1000 / s.maxFps - 3) return;
         const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0;
         state.last = now;
         const reduced = prefersReduced();
