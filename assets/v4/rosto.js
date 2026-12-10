@@ -29,8 +29,11 @@ async function iniciar() {
   // ---------- shaders ----------
   const vs = `#version 300 es
   in vec3 aAlvo; in vec3 aInicio; in vec2 aInfo; in vec4 aLogo; // info: escuro, semente · logo: posição e se é o ponto verde
-  uniform float uTempo, uEntrada, uEscala, uAspecto, uPx;
-  uniform vec2 uGiro, uMouse; uniform float uMouseForca, uDispersa, uLogo;
+  uniform float uTempo, uEntrada, uPx, uLogo, uLinha, uMouseForca;
+  // tudo em pixels do canvas (que cobre o topo inteiro): rosto ancorado em uCentro, uUnid px por unidade
+  uniform vec2 uTela, uCentro, uMouse; uniform float uUnid;
+  // linha de D na divisa do topo: altura y, px por unidade do D pequeno, largura de cada trecho, quantos D
+  uniform float uLinhaY, uDpx, uSlot, uNumD;
   out float vEscuro; out float vSemente; out float vAlfa; out float vLogo; out float vVerde;
   float suave(float t) { t = clamp(t, 0.0, 1.0); return 1.0 + 2.2 * pow(t - 1.0, 3.0) + 1.2 * pow(t - 1.0, 2.0); }
   void main() {
@@ -58,34 +61,49 @@ async function iniciar() {
     vec3 curva = vec3(cos(giroM), sin(giroM), sin(giroM * 1.7)) * sin(m * 3.14159) * (0.25 + 0.3 * fract(aInfo.y * 9.1));
     vec3 pl = aLogo.xyz + 0.004 * vec3(sin(uTempo * 1.7 + aInfo.y * 60.0), cos(uTempo * 1.3 + aInfo.y * 44.0), 0.0);
     p = mix(p, pl, m) + curva;
-    // dispersão ao rolar: os pontos sobem e se abrem
-    p += vec3((aInfo.y - 0.5) * 0.9, 0.6 + aInfo.y * 0.5, (aInfo.y - 0.5)) * uDispersa * uDispersa;
-    // giro da cabeça
-    float cy = cos(uGiro.x), sy = sin(uGiro.x), cx = cos(uGiro.y), sx = sin(uGiro.y);
-    p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z);
-    p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z);
-    // perspectiva
+    // perspectiva → pixels (y para baixo)
     float cam = 3.2;
     float persp = cam / (cam - p.z);
-    vec2 tela = p.xy * persp * uEscala;
-    tela.x /= uAspecto;
+    vec2 px = uCentro + vec2(p.x, -p.y) * persp * uUnid;
     // o cursor afasta os pontos por perto
-    vec2 d = tela - uMouse;
-    d.x *= uAspecto;
-    float dist = length(d);
-    float empurra = uMouseForca * exp(-dist * dist / 0.018) * 0.09;
-    tela += normalize(d + 1e-5) * vec2(1.0 / uAspecto, 1.0) * empurra;
+    vec2 d = (px - uMouse) / uUnid;
+    float empurra = uMouseForca * exp(-dot(d, d) / 0.031) * 0.118 * uUnid;
+    px += normalize(d + 1e-5) * empurra;
+    // ao rolar: o pó desce e vira a linha de D que divide o topo do resto da página
+    float l = smoothstep(0.0, 1.0, clamp(uLinha * 1.7 - fract(aInfo.y * 3.71) * 0.7, 0.0, 1.0));
+    bool traco = fract(aInfo.y * 53.3) < 0.28;
+    float r = fract(aInfo.y * 91.7);
+    vec2 pd;
+    if (traco) {
+      // traço: do lado direito do D anterior até o pacote verde (entra pela abertura da haste)
+      float idx = floor(r * (uNumD + 1.0));
+      float t = fract(aInfo.y * 37.9);
+      float x0 = -0.423, x1 = -0.423 - (uSlot / uDpx - 0.929);
+      pd = vec2((idx + 0.5) * uSlot + mix(x0, x1, t) * uDpx, uLinhaY + (fract(aInfo.y * 7.7) - 0.5) * 0.9 * uPx);
+    } else {
+      float idx = floor(r * uNumD);
+      pd = vec2((idx + 0.5) * uSlot + aLogo.x * uDpx, uLinhaY - (aLogo.y - 0.08) * uDpx);
+    }
+    pd += vec2(sin(uTempo * 1.1 + aInfo.y * 70.0), cos(uTempo * 0.9 + aInfo.y * 50.0)) * 0.35 * uPx;
+    float g = aInfo.y * 6.2832;
+    vec2 poeira = vec2(cos(g) * 0.5, 0.35 + 0.65 * abs(sin(g))) * sin(l * 3.14159) * uUnid * (0.3 + 0.4 * fract(aInfo.y * 9.1));
+    px = mix(px, pd, l) + poeira;
+    // só parte dos pontos fica na linha; o resto se desfaz no caminho
+    float fica = step(fract(aInfo.y * 71.1), traco ? 0.85 : 0.55);
+    vec2 tela = px / uTela * 2.0 - 1.0;
+    tela.y = -tela.y;
     gl_Position = vec4(tela, 0.0, 1.0);
     float escuro = mix(aInfo.x, 0.5, m);
-    float tamanho = mix(1.0, 3.4, pow(escuro, 1.6)) * persp;
+    float tamanho = mix(mix(1.0, 3.4, pow(escuro, 1.6)) * persp, traco ? 1.1 : 1.35, l);
     gl_PointSize = tamanho * uPx * mix(1.8, 1.0, k);
-    vEscuro = escuro; vSemente = aInfo.y; vLogo = m; vVerde = aLogo.w * m;
+    vEscuro = mix(escuro, traco ? 0.35 : 0.8, l); vSemente = aInfo.y; vLogo = max(m, l); vVerde = aLogo.w * max(m, l) * (traco ? 0.0 : 1.0);
     // o corpo some suave embaixo, sem corte reto; quem se solta vai sumindo enquanto foge
     float baixo = smoothstep(-1.0, -0.62, aAlvo.y);
     float someVoo = 1.0 - smoothstep(0.05, 0.8, fase) * solto;
     float rostoAlfa = mix(baixo, 1.0, 1.0 - k) * mix(1.0, someVoo, k);
-    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(rostoAlfa, 1.0, m);
-    gl_PointSize *= 1.0 - voo * 0.3 * (1.0 - m);
+    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * mix(rostoAlfa, 1.0, m);
+    vAlfa *= mix(1.0, fica * (traco ? 0.7 : 1.0), smoothstep(0.55, 1.0, l)) * (1.0 - (1.0 - fica) * sin(l * 3.14159) * 0.5);
+    gl_PointSize *= 1.0 - voo * 0.3 * (1.0 - max(m, l));
   }`;
   const fs = `#version 300 es
   precision mediump float;
@@ -126,51 +144,63 @@ async function iniciar() {
   buf(pontos.info, 'aInfo', 2);
   buf(pontos.logo, 'aLogo', 4);
   const u = {};
-  for (const nome of ['uTempo', 'uEntrada', 'uEscala', 'uAspecto', 'uPx', 'uGiro', 'uMouse', 'uMouseForca', 'uDispersa', 'uLogo']) u[nome] = gl.getUniformLocation(prog, nome);
+  for (const nome of ['uTempo', 'uEntrada', 'uPx', 'uLogo', 'uLinha', 'uMouseForca', 'uTela', 'uCentro', 'uMouse', 'uUnid', 'uLinhaY', 'uDpx', 'uSlot', 'uNumD']) u[nome] = gl.getUniformLocation(prog, nome);
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
 
-  caixa.prepend(canvas);
+  // o canvas cobre o topo inteiro: o rosto fica ancorado no lugar da foto e, ao rolar, desce até a divisa
+  const hero = caixa.closest('.hero') || caixa;
+  canvas.className = 'rosto-tela';
+  hero.appendChild(canvas);
   caixa.classList.add('rosto-ligado');
 
-  // ---------- tamanho ----------
-  let largura = 1, altura = 1, px = 1;
+  // ---------- medidas (só no resize, nunca a cada quadro) ----------
+  let largura = 1, altura = 1, px = 1, centro = [0, 0], unid = 1, ptam = 1;
+  let linhaY = 0, dpx = 1, slot = 1, numD = 1, heroTopo = 0, heroAltura = 1;
   const medir = () => {
-    const r = canvas.getBoundingClientRect();
+    const rh = hero.getBoundingClientRect(), rf = caixa.getBoundingClientRect();
     px = Math.min(devicePixelRatio || 1, aparelhoFraco ? 1.25 : 2);
-    largura = Math.max(1, Math.round(r.width * px));
-    altura = Math.max(1, Math.round(r.height * px));
+    largura = Math.max(1, Math.round(rh.width * px));
+    altura = Math.max(1, Math.round(rh.height * px));
     canvas.width = largura; canvas.height = altura;
     gl.viewport(0, 0, largura, altura);
+    heroTopo = rh.top + scrollY; heroAltura = rh.height;
+    // mesmas proporções de antes: 1 unidade do rosto = 0,76 × 62% da altura da foto
+    centro = [(rf.left - rh.left + rf.width / 2) * px, (rf.top - rh.top + rf.height / 2) * px];
+    unid = 0.76 * 0.62 * rf.height * px;
+    ptam = px * (rf.width * 1.4 > 380 ? 1.15 : 0.95);
+    // linha: D de ~22 px de altura, um a cada ~4,5 larguras, a 26 px do fim do topo
+    dpx = (22 / 1.195) * px;
+    numD = Math.max(3, Math.round(rh.width / 86));
+    slot = largura / numD;
+    linhaY = altura - 26 * px;
+    rolar();
   };
-  new ResizeObserver(medir).observe(canvas);
+  let linha = 0;
+  const rolar = () => {
+    const f = (scrollY - heroTopo) / heroAltura;
+    linha = Math.max(0, Math.min(1, (f - 0.02) / 0.5));
+  };
+  addEventListener('scroll', rolar, { passive: true });
+  new ResizeObserver(medir).observe(hero);
+  new ResizeObserver(medir).observe(caixa);
   medir();
 
   // ---------- interação ----------
-  const giro = [0, 0], mouse = [9, 9]; // o rosto fica de frente, sem girar
+  const mouse = [-1e5, -1e5]; // o rosto fica de frente, sem girar
   let forca = 0, forcaAlvo = 0;
   addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
-    const my = -(((e.clientY - r.top) / r.height) * 2 - 1);
-    mouse[0] = mx; mouse[1] = my;
-    forcaAlvo = Math.abs(mx) < 1.1 && Math.abs(my) < 1.1 ? 1 : 0;
+    mouse[0] = (e.clientX - r.left) * px; mouse[1] = (e.clientY - r.top) * px;
+    forcaAlvo = Math.hypot(mouse[0] - centro[0], mouse[1] - centro[1]) < unid * 1.8 ? 1 : 0;
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { forcaAlvo = 0; });
 
   let visivel = true;
-  new IntersectionObserver((e) => { visivel = e.some((x) => x.isIntersecting); }).observe(caixa);
+  new IntersectionObserver((e) => { visivel = e.some((x) => x.isIntersecting); }).observe(canvas);
 
-  const hero = caixa.closest('.hero') || caixa;
-  // dispersão ao rolar: calculada no scroll, não a cada quadro (evita medir o layout 60x por segundo)
-  let dispersa = 0, heroTopo = 0, heroAltura = 1;
-  const medirHero = () => { const r = hero.getBoundingClientRect(); heroTopo = r.top + scrollY; heroAltura = r.height; rolar(); };
-  const rolar = () => { dispersa = Math.max(0, Math.min(1, (scrollY - heroTopo) / (heroAltura * 0.9))); };
-  addEventListener('scroll', rolar, { passive: true });
-  new ResizeObserver(medirHero).observe(hero);
-  medirHero();
   let meioQuadro = false;
   aoMudar((nivel) => { meioQuadro = nivel >= 3; });
   const inicio = performance.now();
@@ -194,18 +224,22 @@ async function iniciar() {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(u.uTempo, reduz ? 0 : t);
     gl.uniform1f(u.uEntrada, entrada);
-    gl.uniform1f(u.uEscala, 0.76);
-    gl.uniform1f(u.uAspecto, largura / altura);
-    gl.uniform1f(u.uPx, px * (largura / px > 380 ? 1.15 : 0.95));
-    gl.uniform2f(u.uGiro, giro[0], giro[1]);
+    gl.uniform1f(u.uPx, ptam);
+    gl.uniform2f(u.uTela, largura, altura);
+    gl.uniform2f(u.uCentro, centro[0], centro[1]);
+    gl.uniform1f(u.uUnid, unid);
     gl.uniform2f(u.uMouse, mouse[0], mouse[1]);
-    gl.uniform1f(u.uMouseForca, reduz ? 0 : forca);
-    gl.uniform1f(u.uDispersa, reduz ? 0 : dispersa);
+    gl.uniform1f(u.uMouseForca, reduz ? 0 : forca * (1 - linha));
     gl.uniform1f(u.uLogo, reduz ? 0 : logo(t));
+    gl.uniform1f(u.uLinha, reduz ? 0 : linha);
+    gl.uniform1f(u.uLinhaY, linhaY);
+    gl.uniform1f(u.uDpx, dpx);
+    gl.uniform1f(u.uSlot, slot);
+    gl.uniform1f(u.uNumD, numD);
     gl.drawArrays(gl.POINTS, 0, n);
   }
 
-  if (reduz) { desenhar(performance.now()); new ResizeObserver(() => desenhar(performance.now())).observe(canvas); return; }
+  if (reduz) { desenhar(performance.now()); new ResizeObserver(() => requestAnimationFrame(desenhar)).observe(hero); return; }
   let impar = false;
   const laco = (agora) => {
     requestAnimationFrame(laco);
