@@ -445,7 +445,7 @@
   "contribuicoes": [
     {
       "projeto": "FXSound for Linux",
-      "texto": "Exportar e importar a configuração do equalizador. Entrou na versão 1.4.0, com a minha autoria mantida. O CJC Tune nasceu desse mesmo código.",
+      "texto": "Fiz a função de exportar e importar a configuração do equalizador. Entrou na versão 1.4.0 com a minha autoria mantida, e o CJC Tune nasceu desse mesmo código.",
       "url": "https://github.com/Raul909/FXSound_For_Linux/pull/520",
       "rotulo": "PR #520 · v1.4.0",
       "ligado": "cjctune"

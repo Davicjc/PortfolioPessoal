@@ -234,7 +234,10 @@ main { padding-top: 68px; }
 .cursos details li a { font-size: 13.5px; font-weight: 500; color: var(--verde-escuro); white-space: nowrap; text-underline-offset: 3px; }
 
 /* contribuição */
-.contribuicao { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: var(--raio); border: 1.5px dashed var(--linha-forte); }
+.contribuicoes { margin-top: clamp(40px, 5vw, 56px); display: grid; gap: 16px; }
+.contribuicao { position: relative; display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: var(--raio); border: 1.5px dashed var(--linha-forte); max-width: 760px; }
+.contribuicao .etiqueta { position: absolute; top: 14px; right: 14px; font: 500 12px/1 var(--mono, monospace); letter-spacing: .02em; text-transform: lowercase; padding: 6px 10px; border-radius: 999px; background: var(--verde-fundo); color: var(--verde-escuro); }
+.contribuicao h3 { padding-right: 120px; }
 .contribuicao .ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--tinta); color: var(--papel); display: grid; place-items: center; }
 .contribuicao h3 { font-size: 19px; margin-bottom: 4px; }
 .contribuicao p { margin: 0 0 8px; color: var(--tinta-2); font-size: 15.5px; }

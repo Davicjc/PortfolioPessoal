@@ -179,15 +179,6 @@ function home() {
     </details></li>`).join('');
 
   const f = sobre.formacao[0];
-  const contrib = sobre.contribuicoes.map((c) => `<div class="contribuicao surge">
-      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></div>
-      <div>
-        <h3>Contribuição no ${esc(c.projeto)}</h3>
-        <p>${esc(c.texto)}</p>
-        <div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.rotulo)} ↗</a>${c.ligado && porId[c.ligado] ? `<a href="${r}trabalhos/${c.ligado}/">conhecer o ${esc(porId[c.ligado].titulo)} →</a>` : ''}</div>
-      </div>
-    </div>`).join('');
-
   const corpo = `
 <section class="hero" aria-labelledby="oi">
   <div class="hero-fundo" aria-hidden="true"></div>
@@ -252,14 +243,6 @@ function home() {
       <ul class="cursos">${cursos}</ul>
     </div>
   </div>
-</section>
-
-<section class="secao" aria-labelledby="aberto">
-  <div class="estreita">
-    <p class="chapeu">open source</p>
-    <h2 class="secao-titulo" id="aberto" style="font-size:clamp(24px,3vw,30px)">Também ajudo projetos dos outros</h2>
-    ${contrib}
-  </div>
 </section>`;
 
   const jsonld = {
@@ -274,6 +257,17 @@ function home() {
   };
   return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js', 'rosto.js'], classe: 'tem-hero' });
 }
+
+// contribuições em projetos dos outros: cartão com etiqueta no canto, na página de Trabalhos
+const contribuicoes = (r) => sobre.contribuicoes.map((c) => `<div class="contribuicao surge">
+      <span class="etiqueta">Contribuição</span>
+      <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></div>
+      <div>
+        <h3>${esc(c.projeto)}</h3>
+        <p>${esc(c.texto)}</p>
+        <div class="links"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.rotulo)} ↗</a>${c.ligado && porId[c.ligado] ? `<a href="${r}trabalhos/${c.ligado}/">conhecer o ${esc(porId[c.ligado].titulo)} →</a>` : ''}</div>
+      </div>
+    </div>`).join('');
 
 // ---------- 2. Trabalhos ----------
 function trabalhos() {
@@ -361,6 +355,7 @@ function trabalhos() {
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${filtros}</div>
     </div>
     <ul class="grade">${cards}</ul>
+    <div class="contribuicoes">${contribuicoes(r)}</div>
   </div>
 </section>`;
   return pagina({ caminho: 'trabalhos/', atual: 'trabalhos', titulo: 'Trabalhos · Davi Castro', descricao: `${projetos.length} projetos de Davi Castro: sistemas, sites, apps e ferramentas open source, cada um contado como notícia.`, corpo, scripts: ['trabalhos.js'] });
