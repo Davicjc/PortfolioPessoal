@@ -76,10 +76,10 @@ async function iniciar() {
     vec2 pd;
     float dentro = 0.0;
     if (traco) {
-      // fio contínuo de ponta a ponta, cravado na divisa; some só dentro do D (entra pelo pacote, sai pela curva)
+      // fio contínuo de ponta a ponta, cravado na divisa; para um tico antes do pacote e volta um tico depois da curva
       float x = fract(aInfo.y * 37.9 + aInfo.x * 0.13) * uTela.x;
       float loc = (x - (floor(x / uSlot) + 0.5) * uSlot) / uDpx;
-      dentro = step(-0.43, loc) * step(loc, 0.5);
+      dentro = step(-0.71, loc) * step(loc, 0.67); // ~4 px de folga antes do pacote e depois da curva
       pd = vec2(x, uLinhaY + (fract(aInfo.y * 7.7) - 0.5) * 0.5 * uPx);
     } else {
       float idx = floor(r * uNumD);
