@@ -160,7 +160,7 @@ async function iniciar() {
 
   // ---------- medidas (só no resize, nunca a cada quadro) ----------
   let largura = 1, altura = 1, px = 1, centro = [0, 0], unid = 1, ptam = 1;
-  let linhaY = 0, dpx = 1, slot = 1, numD = 1, heroTopo = 0, heroAltura = 1;
+  let linhaY = 0, dpx = 1, slot = 1, numD = 1, rostoCentro = 0;
   const medir = () => {
     const rh = hero.getBoundingClientRect(), rf = caixa.getBoundingClientRect();
     px = Math.min(devicePixelRatio || 1, aparelhoFraco ? 1.25 : 2);
@@ -170,7 +170,7 @@ async function iniciar() {
     altura = Math.max(1, Math.round((rh.height + SOBRA) * px));
     canvas.width = largura; canvas.height = altura;
     gl.viewport(0, 0, largura, altura);
-    heroTopo = rh.top + scrollY; heroAltura = rh.height;
+    rostoCentro = rf.top + scrollY + rf.height / 2;
     // mesmas proporções de antes: 1 unidade do rosto = 0,76 × 62% da altura da foto
     centro = [(rf.left - rh.left + rf.width / 2) * px, (rf.top - rh.top + rf.height / 2) * px];
     unid = 0.76 * 0.62 * rf.height * px;
@@ -184,12 +184,13 @@ async function iniciar() {
     rolar();
   };
   // gatilho, não acompanha a rolagem: passou do ponto, o rosto vai inteiro para a divisa sozinho;
-  // voltou para cima do ponto, ele volta a ser rosto (com folga entre os dois pontos para não ficar indo e vindo)
+  // voltou para antes do ponto, ele volta a ser rosto (com folga entre os dois pontos para não ficar indo e vindo)
   let linha = 0, alvoLinha = 0;
   const rolar = () => {
-    const f = (scrollY - heroTopo) / heroAltura;
-    if (f > 0.18) alvoLinha = 1;
-    else if (f < 0.1) alvoLinha = 0;
+    // pelo próprio rosto: quando já está meio saindo por cima (15% da tela) vai; desceu abaixo de 27%, volta (igual no celular e no PC)
+    const y = rostoCentro - scrollY;
+    if (y < innerHeight * 0.15) alvoLinha = 1;
+    else if (y > innerHeight * 0.27) alvoLinha = 0;
   };
   addEventListener('scroll', rolar, { passive: true });
   new ResizeObserver(medir).observe(hero);
