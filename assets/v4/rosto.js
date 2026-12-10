@@ -32,6 +32,8 @@ async function iniciar() {
   uniform float uTempo, uEntrada, uPx, uLogo, uLinha, uMouseForca;
   // tudo em pixels do canvas (que cobre o topo inteiro): rosto ancorado em uCentro, uUnid px por unidade
   uniform vec2 uTela, uCentro, uMouse; uniform float uUnid;
+  // onda quando a foto real aparece: onde (px) e há quanto tempo (s)
+  uniform vec2 uOndaPos; uniform float uOnda;
   // linha de D na divisa do topo: altura y, px por unidade do D pequeno, largura de cada trecho, quantos D
   uniform float uLinhaY, uDpx, uSlot, uNumD;
   out float vEscuro; out float vSemente; out float vAlfa; out float vLogo; out float vVerde;
@@ -69,6 +71,13 @@ async function iniciar() {
     vec2 d = (px - uMouse) / uUnid;
     float empurra = uMouseForca * exp(-dot(d, d) / 0.031) * 0.118 * uUnid;
     px += normalize(d + 1e-5) * empurra;
+    // a foto aparece e os pontos reagem: um anel sai dela e empurra os pontos de leve, como pedra na água
+    if (uOnda >= 0.0 && uOnda < 1.6) {
+      vec2 o = (px - uOndaPos) / uUnid;
+      float dist = length(o);
+      float anel = exp(-pow((dist - uOnda * 1.5) / 0.14, 2.0)) * (1.0 - uOnda / 1.6);
+      px += normalize(o + 1e-5) * anel * 0.07 * uUnid;
+    }
     // ao rolar: o pó desce e vira a linha de D que divide o topo do resto da página
     float l = smoothstep(0.0, 1.0, clamp(uLinha * 1.7 - fract(aInfo.y * 3.71) * 0.7, 0.0, 1.0));
     bool traco = fract(aInfo.y * 53.3) < 0.28;
@@ -144,7 +153,7 @@ async function iniciar() {
   buf(pontos.info, 'aInfo', 2);
   buf(pontos.logo, 'aLogo', 4);
   const u = {};
-  for (const nome of ['uTempo', 'uEntrada', 'uPx', 'uLogo', 'uLinha', 'uMouseForca', 'uTela', 'uCentro', 'uMouse', 'uUnid', 'uLinhaY', 'uDpx', 'uSlot', 'uNumD']) u[nome] = gl.getUniformLocation(prog, nome);
+  for (const nome of ['uTempo', 'uEntrada', 'uPx', 'uLogo', 'uLinha', 'uMouseForca', 'uTela', 'uCentro', 'uMouse', 'uUnid', 'uLinhaY', 'uDpx', 'uSlot', 'uNumD', 'uOndaPos', 'uOnda']) u[nome] = gl.getUniformLocation(prog, nome);
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -271,13 +280,18 @@ async function iniciar() {
     gl.uniform1f(u.uDpx, dpx);
     gl.uniform1f(u.uSlot, slot);
     gl.uniform1f(u.uNumD, numD);
+    gl.uniform2f(u.uOndaPos, centro[0] + 0.74 * unid, centro[1] + 0.9 * unid);
+    gl.uniform1f(u.uOnda, t - ondaInicio);
     gl.drawArrays(gl.POINTS, 0, n);
     // foto real: aparece quando o rosto já se montou e some um pouco antes de virar o D
     const c = t - 5, f = c < 0 ? -1 : c % 13.6;
     const mostra = reduz || (linha === 0 && alvoLinha === 0 && (c < 0 ? t > 4.2 : f < 6.3 && (c < 13.6 || f > 1.0)));
-    if (mostra !== miniVisivel) { miniVisivel = mostra; mini.classList.toggle('mostra', mostra); }
+    if (mostra !== miniVisivel) {
+      miniVisivel = mostra; mini.classList.toggle('mostra', mostra);
+      if (mostra && !reduz) ondaInicio = t + 0.12; // quando o pop da bolinha chega no tamanho cheio
+    }
   }
-  let miniVisivel = false;
+  let miniVisivel = false, ondaInicio = -99;
 
   if (reduz) { desenhar(performance.now()); new ResizeObserver(() => requestAnimationFrame(desenhar)).observe(hero); return; }
   let impar = false;
