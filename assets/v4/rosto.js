@@ -39,11 +39,14 @@ async function iniciar() {
     // desfazendo: na roupa, mais forte nos cantos de baixo, os pontos se soltam, fogem e somem, em ciclo
     float lado = smoothstep(0.3, 0.75, abs(aAlvo.x));
     float zona = smoothstep(-0.5, -0.95, aAlvo.y) * lado;
+    // ombros: as beiradas de cima da roupa também se soltam um pouco
+    float ombro = smoothstep(0.42, 0.72, abs(aAlvo.x)) * smoothstep(0.02, -0.25, aAlvo.y);
+    zona = max(zona, ombro * 0.85);
     float solto = step(1.0 - zona * 0.4, fract(aInfo.y * 7.31)); // poucos pontos, só nos cantos
     float fase = fract(uTempo * (0.05 + 0.06 * fract(aInfo.y * 13.7)) + aInfo.y * 3.17);
     float voo = fase * fase * solto * k;
     float ang = (fract(aInfo.y * 29.3) - 0.5) * 1.6;
-    vec3 rumo = normalize(vec3(sign(aAlvo.x + 1e-4) * (0.7 + lado), -0.35 + ang, (fract(aInfo.y * 5.9) - 0.5) * 1.2));
+    vec3 rumo = normalize(vec3(sign(aAlvo.x + 1e-4) * (0.7 + lado), -0.35 + ang + ombro * 0.55, (fract(aInfo.y * 5.9) - 0.5) * 1.2));
     p += rumo * voo * (0.1 + 0.16 * fract(aInfo.y * 17.1));
     p.y += voo * 0.03 * sin(uTempo * 1.5 + aInfo.y * 50.0);
     // dispersão ao rolar: os pontos sobem e se abrem
