@@ -164,7 +164,7 @@
       "Gemini / OpenAI"
     ],
     "demo": "https://davicjc.github.io/AudicomHub/",
-    "repo": "https://github.com/Davicjc/AudicomHub",
+    "repo": "",
     "nota_demo": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
     "destaque": true
   },
@@ -1165,7 +1165,7 @@
       "JavaScript"
     ],
     "demo": "https://davicjc.github.io/AudicomSiteReuniao/",
-    "repo": "https://github.com/Davicjc/AudicomSiteReuniao",
+    "repo": "",
     "destaque": false
   },
   {
@@ -1186,7 +1186,7 @@
       "JavaScript"
     ],
     "demo": "https://davicjc.github.io/QRCodeAudicomSite/",
-    "repo": "https://github.com/Davicjc/QRCodeAudicomSite",
+    "repo": "",
     "destaque": false
   },
   {
