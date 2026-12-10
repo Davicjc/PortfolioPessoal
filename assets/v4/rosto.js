@@ -1,0 +1,251 @@
+// Rosto em 3D feito de partículas, montado a partir da foto (fotos/me/davi.webp), em WebGL2 puro.
+// A foto tem fundo branco: o fundo sai por preenchimento a partir das bordas, a profundidade vem de um
+// elipsoide por linha (a cabeça é "redonda") mais um pouco da luz da própria foto. Pontos escuros ficam
+// maiores, como meio-tom. As partículas chegam espalhadas e se juntam; a cabeça segue o mouse.
+// Sem WebGL2 fica a foto. Com "reduzir movimento", desenha o rosto pronto, parado.
+
+const caixa = document.querySelector('.rosto-3d');
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (caixa) iniciar().catch(() => caixa.classList.remove('rosto-ligado'));
+
+async function iniciar() {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
+  if (!gl) return;
+
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = caixa.dataset.foto;
+  await img.decode();
+
+  const celular = matchMedia('(max-width: 820px)').matches;
+  const pontos = amostrar(img, celular ? 140 : 210);
+  if (!pontos) return;
+
+  // ---------- shaders ----------
+  const vs = `#version 300 es
+  in vec3 aAlvo; in vec3 aInicio; in vec2 aInfo; // info: escuro (0..1), semente (0..1)
+  uniform float uTempo, uEntrada, uEscala, uAspecto, uPx;
+  uniform vec2 uGiro, uMouse; uniform float uMouseForca, uDispersa;
+  out float vEscuro; out float vSemente; out float vAlfa;
+  float suave(float t) { t = clamp(t, 0.0, 1.0); return 1.0 + 2.2 * pow(t - 1.0, 3.0) + 1.2 * pow(t - 1.0, 2.0); }
+  void main() {
+    float atraso = aInfo.y * 0.55 + (1.0 - aAlvo.y) * 0.12;
+    float k = suave((uEntrada - atraso) / 0.9);
+    vec3 p = mix(aInicio, aAlvo, k);
+    // respiração: cada ponto oscila um pouco
+    p += 0.006 * vec3(sin(uTempo * 1.3 + aInfo.y * 40.0), cos(uTempo * 1.1 + aInfo.y * 31.0), sin(uTempo * 0.9 + aInfo.y * 23.0)) * k;
+    // dispersão ao rolar: os pontos sobem e se abrem
+    p += vec3((aInfo.y - 0.5) * 0.9, 0.6 + aInfo.y * 0.5, (aInfo.y - 0.5)) * uDispersa * uDispersa;
+    // giro da cabeça
+    float cy = cos(uGiro.x), sy = sin(uGiro.x), cx = cos(uGiro.y), sx = sin(uGiro.y);
+    p = vec3(cy * p.x + sy * p.z, p.y, -sy * p.x + cy * p.z);
+    p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z);
+    // perspectiva
+    float cam = 3.2;
+    float persp = cam / (cam - p.z);
+    vec2 tela = p.xy * persp * uEscala;
+    tela.x /= uAspecto;
+    // o cursor afasta os pontos por perto
+    vec2 d = tela - uMouse;
+    d.x *= uAspecto;
+    float dist = length(d);
+    float empurra = uMouseForca * exp(-dist * dist / 0.018) * 0.09;
+    tela += normalize(d + 1e-5) * vec2(1.0 / uAspecto, 1.0) * empurra;
+    gl_Position = vec4(tela, 0.0, 1.0);
+    float tamanho = mix(1.0, 3.4, pow(aInfo.x, 1.6)) * persp;
+    gl_PointSize = tamanho * uPx * mix(1.8, 1.0, k);
+    vEscuro = aInfo.x; vSemente = aInfo.y;
+    // o corpo some suave embaixo, sem corte reto
+    float baixo = smoothstep(-0.98, -0.45, aAlvo.y);
+    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(baixo, 1.0, 1.0 - k);
+  }`;
+  const fs = `#version 300 es
+  precision mediump float;
+  in float vEscuro; in float vSemente; in float vAlfa;
+  out vec4 cor;
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    float r = length(c);
+    float a = smoothstep(0.5, 0.36, r) * vAlfa;
+    vec3 tinta = vec3(0.122, 0.110, 0.090);
+    vec3 verde = vec3(0.118, 0.482, 0.282);
+    bool acento = vSemente > 0.965 && vEscuro < 0.6;
+    vec3 base = acento ? verde : mix(vec3(0.30, 0.36, 0.31), tinta, smoothstep(0.1, 0.65, vEscuro));
+    float alfa = a * mix(0.5, 0.95, vEscuro);
+    if (acento) alfa = a;
+    cor = vec4(base * alfa, alfa);
+  }`;
+
+  const prog = programa(gl, vs, fs);
+  gl.useProgram(prog);
+  const n = pontos.alvo.length / 3;
+  const buf = (dados, nome, tam) => {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, nome);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, tam, gl.FLOAT, false, 0, 0);
+  };
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  buf(pontos.alvo, 'aAlvo', 3);
+  buf(pontos.inicio, 'aInicio', 3);
+  buf(pontos.info, 'aInfo', 2);
+  const u = {};
+  for (const nome of ['uTempo', 'uEntrada', 'uEscala', 'uAspecto', 'uPx', 'uGiro', 'uMouse', 'uMouseForca', 'uDispersa']) u[nome] = gl.getUniformLocation(prog, nome);
+
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  caixa.prepend(canvas);
+  caixa.classList.add('rosto-ligado');
+
+  // ---------- tamanho ----------
+  let largura = 1, altura = 1, px = 1;
+  const medir = () => {
+    const r = canvas.getBoundingClientRect();
+    px = Math.min(devicePixelRatio || 1, 2);
+    largura = Math.max(1, Math.round(r.width * px));
+    altura = Math.max(1, Math.round(r.height * px));
+    canvas.width = largura; canvas.height = altura;
+    gl.viewport(0, 0, largura, altura);
+  };
+  new ResizeObserver(medir).observe(canvas);
+  medir();
+
+  // ---------- interação ----------
+  const giro = [0, 0], mouse = [9, 9]; // o rosto fica de frente, sem girar
+  let forca = 0, forcaAlvo = 0;
+  addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const mx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const my = -(((e.clientY - r.top) / r.height) * 2 - 1);
+    mouse[0] = mx; mouse[1] = my;
+    forcaAlvo = Math.abs(mx) < 1.1 && Math.abs(my) < 1.1 ? 1 : 0;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { forcaAlvo = 0; });
+
+  let visivel = true;
+  new IntersectionObserver((e) => { visivel = e.some((x) => x.isIntersecting); }).observe(caixa);
+
+  const hero = caixa.closest('.hero') || caixa;
+  const inicio = performance.now();
+  const ENTRADA = reduz ? 0 : 3.2;
+
+  function desenhar(agora) {
+    const t = (agora - inicio) / 1000;
+    const entrada = reduz ? 2 : Math.min(2, t / ENTRADA * 1.6);
+    forca += (forcaAlvo - forca) * 0.08;
+    const rh = hero.getBoundingClientRect();
+    const dispersa = Math.max(0, Math.min(1, -rh.top / (rh.height * 0.9)));
+
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(u.uTempo, reduz ? 0 : t);
+    gl.uniform1f(u.uEntrada, entrada);
+    gl.uniform1f(u.uEscala, 0.76);
+    gl.uniform1f(u.uAspecto, largura / altura);
+    gl.uniform1f(u.uPx, px * (largura / px > 380 ? 1.15 : 0.95));
+    gl.uniform2f(u.uGiro, giro[0], giro[1]);
+    gl.uniform2f(u.uMouse, mouse[0], mouse[1]);
+    gl.uniform1f(u.uMouseForca, reduz ? 0 : forca);
+    gl.uniform1f(u.uDispersa, reduz ? 0 : dispersa);
+    gl.drawArrays(gl.POINTS, 0, n);
+  }
+
+  if (reduz) { desenhar(performance.now()); new ResizeObserver(() => desenhar(performance.now())).observe(canvas); return; }
+  const laco = (agora) => { if (visivel) desenhar(agora); requestAnimationFrame(laco); };
+  requestAnimationFrame(laco);
+}
+
+// ---------- foto → pontos ----------
+function amostrar(img, colunas) {
+  const linhas = Math.round(colunas * img.naturalHeight / img.naturalWidth);
+  const c = document.createElement('canvas');
+  c.width = colunas; c.height = linhas;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, colunas, linhas);
+  const px = ctx.getImageData(0, 0, colunas, linhas).data;
+  const N = colunas * linhas;
+  const lum = new Float32Array(N);
+  const claro = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+    lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    claro[i] = lum[i] > 0.9 && sat < 28 ? 1 : 0;
+  }
+  // fundo = claro e ligado à borda (preenchimento), para não apagar o branco dos olhos
+  const fundo = new Uint8Array(N);
+  const fila = [];
+  for (let x = 0; x < colunas; x++) { fila.push(x, (linhas - 1) * colunas + x); }
+  for (let y = 0; y < linhas; y++) { fila.push(y * colunas, y * colunas + colunas - 1); }
+  while (fila.length) {
+    const i = fila.pop();
+    if (fundo[i] || !claro[i]) continue;
+    fundo[i] = 1;
+    const x = i % colunas, y = (i / colunas) | 0;
+    if (x > 0) fila.push(i - 1);
+    if (x < colunas - 1) fila.push(i + 1);
+    if (y > 0) fila.push(i - colunas);
+    if (y < linhas - 1) fila.push(i + colunas);
+  }
+  // extensão de cada linha (centro e meia largura), suavizada
+  const centro = new Float32Array(linhas), meia = new Float32Array(linhas);
+  for (let y = 0; y < linhas; y++) {
+    let a = -1, b = -1;
+    for (let x = 0; x < colunas; x++) if (!fundo[y * colunas + x]) { if (a < 0) a = x; b = x; }
+    centro[y] = a < 0 ? colunas / 2 : (a + b) / 2;
+    meia[y] = a < 0 ? 0 : (b - a) / 2 + 0.5;
+  }
+  const suavizar = (v, raio) => { const o = new Float32Array(v.length); for (let i = 0; i < v.length; i++) { let s = 0, q = 0; for (let j = -raio; j <= raio; j++) { const k = i + j; if (k >= 0 && k < v.length && v[k] > 0) { s += v[k]; q++; } } o[i] = q ? s / q : 0; } return o; };
+  const meiaS = suavizar(meia, 4), centroS = suavizar(centro, 4);
+
+  // níveis: estica o contraste entre os percentis 4% e 96% do que não é fundo
+  const vals = [];
+  for (let i = 0; i < N; i++) if (!fundo[i]) vals.push(lum[i]);
+  vals.sort((a, b) => a - b);
+  const lo = vals[Math.floor(vals.length * 0.04)] ?? 0, hi = vals[Math.floor(vals.length * 0.96)] ?? 1;
+  const nivel = (v) => Math.max(0, Math.min(1, (v - lo) / Math.max(0.05, hi - lo)));
+  const escala = linhas / 2;
+  const alvo = [], inicio = [], info = [];
+  let semente = 1337;
+  const aleatorio = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
+  for (let y = 0; y < linhas; y++) {
+    for (let x = 0; x < colunas; x++) {
+      const i = y * colunas + x;
+      if (fundo[i]) continue;
+      let escuro = Math.pow(1 - nivel(lum[i]), 1.1);
+      // contorno: perto do fundo o ponto escurece um pouco, para o rosto não se perder no verde
+      const x0 = Math.max(0, x - 2), x1 = Math.min(colunas - 1, x + 2), y0 = Math.max(0, y - 2), y1 = Math.min(linhas - 1, y + 2);
+      if (fundo[y * colunas + x0] || fundo[y * colunas + x1] || fundo[y0 * colunas + x] || fundo[y1 * colunas + x]) escuro = Math.max(escuro, 0.5);
+      // pontilhado: quanto mais escuro, mais chance de virar ponto (os traços do rosto aparecem)
+      if (aleatorio() > 0.3 + 0.7 * escuro) continue;
+      const jx = (aleatorio() - 0.5) * 0.5, jy = (aleatorio() - 0.5) * 0.5;
+      const w = Math.max(1, meiaS[y]);
+      const u = Math.max(-1, Math.min(1, (x - centroS[y]) / w));
+      const prof = Math.sqrt(Math.max(0, 1 - u * u)) * Math.min(w, colunas * 0.3) / escala;
+      const z = prof * 0.85 + (lum[i] - 0.45) * 0.05;
+      alvo.push((x + jx - colunas / 2) / escala, -(y + jy - linhas / 2) / escala, z);
+      // começo: uma nuvem larga em volta, mais para os lados e para trás
+      const ang = aleatorio() * Math.PI * 2, raio = 0.55 + aleatorio() * 0.55, alt = (aleatorio() - 0.5) * 1.9;
+      inicio.push(Math.cos(ang) * raio, alt, Math.sin(ang) * raio * 1.4 - 0.4);
+      info.push(escuro, aleatorio());
+    }
+  }
+  if (!alvo.length) return null;
+  return { alvo: new Float32Array(alvo), inicio: new Float32Array(inicio), info: new Float32Array(info) };
+}
+
+function programa(gl, vsrc, fsrc) {
+  const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, vsrc));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fsrc));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}

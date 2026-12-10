@@ -60,7 +60,7 @@ const MENU = [
   ['cafe/', 'Café', 'cafe'],
 ];
 
-function pagina({ caminho, titulo, descricao, atual, corpo, scripts = [], imagemOg = 'brand/og.png', jsonld = null, semContato = false }) {
+function pagina({ caminho, titulo, descricao, atual, corpo, scripts = [], imagemOg = 'brand/og.png', jsonld = null, semContato = false, classe = '' }) {
   const prof = caminho ? caminho.split('/').filter(Boolean).length : 0;
   const r = '../'.repeat(prof);
   const url = SITE + '/' + caminho;
@@ -96,7 +96,7 @@ function pagina({ caminho, titulo, descricao, atual, corpo, scripts = [], imagem
 <script>document.documentElement.classList.add('js')</script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
-<body>
+<body${classe ? ` class="${classe}"` : ''}>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="caixa">
@@ -198,7 +198,7 @@ function home() {
       </div>
     </div>
     <dl class="fatos">${fatos}</dl>
-    <figure class="retrato">
+    <figure class="retrato rosto-3d" data-foto="fotos/me/davi.webp">
       <span class="fita" aria-hidden="true"></span>
       <div class="moldura">
         <img src="fotos/me/davi.webp" srcset="fotos/me/davi-360.webp 360w, fotos/me/davi.webp 539w" sizes="(max-width: 820px) 280px, 360px" alt="Foto do Davi Castro, de camiseta preta e mochila" width="539" height="718" fetchpriority="high">
@@ -268,7 +268,7 @@ function home() {
       sameAs: ['https://github.com/Davicjc', 'https://linkedin.com/in/davicjc', sobre.orcid],
     },
   };
-  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js'] });
+  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js', 'rosto.js'], classe: 'tem-hero' });
 }
 
 // ---------- 2. Trabalhos ----------
