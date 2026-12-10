@@ -159,6 +159,61 @@ async function iniciar() {
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
 
+  // ---------- pó da foto real: branco e da cor da pele, junta para formar a bolinha e se desfaz ----------
+  const vsPo = `#version 300 es
+  in vec2 aDisco; in vec3 aCor; in float aSem;
+  uniform vec2 uTela, uMini; uniform float uRaio, uForma, uDesfaz, uPx, uTempo;
+  out vec3 vCor; out float vA;
+  void main() {
+    vec2 alvo = uMini + aDisco * uRaio;
+    float g = aSem * 6.2832;
+    vec2 dir = vec2(cos(g), sin(g));
+    vec2 p = alvo; float a = 0.0;
+    if (uForma >= 0.0) {
+      // chega de longe, cada grão na sua hora, e assenta no círculo
+      float k = clamp(uForma * 1.45 - fract(aSem * 7.3) * 0.45, 0.0, 1.0);
+      k = 1.0 - pow(1.0 - k, 3.0);
+      vec2 longe = alvo + (dir * (1.6 + 2.2 * fract(aSem * 3.1)) + vec2(0.0, 0.8)) * uRaio;
+      p = mix(longe, alvo, k);
+      a = smoothstep(0.0, 0.35, k) * (1.0 - smoothstep(0.82, 1.0, uForma));
+    } else if (uDesfaz >= 0.0) {
+      // se solta das bordas para dentro, sobe e se espalha até sumir
+      float borda = length(aDisco);
+      float k = clamp(uDesfaz * 1.5 - (1.0 - borda) * 0.35 - fract(aSem * 5.7) * 0.15, 0.0, 1.0);
+      vec2 voo = (dir * 1.4 + vec2(0.35, -1.6)) * uRaio * k * (0.6 + 0.8 * fract(aSem * 11.3));
+      voo += vec2(sin(uTempo * 3.0 + aSem * 40.0), cos(uTempo * 2.6 + aSem * 30.0)) * uRaio * 0.12 * k;
+      p = alvo + voo;
+      a = smoothstep(0.0, 0.08, uDesfaz) * (1.0 - smoothstep(0.35, 1.0, k));
+    }
+    vec2 tela = p / uTela * 2.0 - 1.0;
+    gl_Position = vec4(tela.x, -tela.y, 0.0, 1.0);
+    gl_PointSize = uPx * (2.0 + 1.3 * fract(aSem * 13.1));
+    vCor = aCor; vA = a;
+  }`;
+  const fsPo = `#version 300 es
+  precision mediump float;
+  in vec3 vCor; in float vA; out vec4 cor;
+  void main() {
+    float a = smoothstep(0.5, 0.3, length(gl_PointCoord - 0.5)) * vA;
+    cor = vec4(vCor * a, a);
+  }`;
+  const progPo = programa(gl, vsPo, fsPo);
+  const po = poDaFoto(img, aparelhoFraco ? 600 : 1100);
+  const vaoPo = gl.createVertexArray();
+  gl.bindVertexArray(vaoPo);
+  for (const [dados, nome, tam] of [[po.disco, 'aDisco', 2], [po.cor, 'aCor', 3], [po.sem, 'aSem', 1]]) {
+    const b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(progPo, nome);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, tam, gl.FLOAT, false, 0, 0);
+  }
+  const uPo = {};
+  for (const nome of ['uTela', 'uMini', 'uRaio', 'uForma', 'uDesfaz', 'uPx', 'uTempo']) uPo[nome] = gl.getUniformLocation(progPo, nome);
+  gl.useProgram(prog);
+  gl.bindVertexArray(vao);
+
   // o canvas cobre o topo inteiro: o rosto fica ancorado no lugar da foto e, ao rolar, desce até a divisa
   const hero = caixa.closest('.hero') || caixa;
   // fica no <main>, por cima da borda do topo: o topo corta o que passa dele, e a linha fica metade em cada lado
@@ -283,15 +338,38 @@ async function iniciar() {
     gl.uniform2f(u.uOndaPos, centro[0] + 0.74 * unid, centro[1] + 0.9 * unid);
     gl.uniform1f(u.uOnda, t - ondaInicio);
     gl.drawArrays(gl.POINTS, 0, n);
-    // foto real: aparece quando o rosto já se montou e some um pouco antes de virar o D
+    // foto real: aparece (o pó se junta) quando o rosto já se montou e se desfaz em pó antes de virar o D
     const c = t - 5, f = c < 0 ? -1 : c % 13.6;
-    const mostra = reduz || (linha === 0 && alvoLinha === 0 && (c < 0 ? t > 4.2 : f < 6.3 && (c < 13.6 || f > 1.0)));
+    const mostra = reduz || (linha === 0 && alvoLinha === 0 && (c < 0 ? t > 4.0 : f < 5.9 && (c < 13.6 || f > 0.8)));
     if (mostra !== miniVisivel) {
-      miniVisivel = mostra; mini.classList.toggle('mostra', mostra);
-      if (mostra && !reduz) ondaInicio = t + 0.12; // quando o pop da bolinha chega no tamanho cheio
+      miniVisivel = mostra;
+      if (mostra) { formaInicio = t; desfazInicio = -99; ondaInicio = t + FORMA * 0.8; }
+      else { desfazInicio = t; formaInicio = -99; }
+    }
+    if (reduz) { mini.style.opacity = '1'; return; }
+    const forma = t - formaInicio < FORMA ? (t - formaInicio) / FORMA : -1;
+    const desfaz = t - desfazInicio < DESFAZ ? (t - desfazInicio) / DESFAZ : -1;
+    // a foto em si só aparece no fim da junção e some logo no começo do pó
+    const op = miniVisivel ? (forma >= 0 ? Math.max(0, (forma - 0.72) / 0.28) : 1) : (desfaz >= 0 ? Math.max(0, 1 - desfaz / 0.18) : 0);
+    mini.style.opacity = op.toFixed(3);
+    mini.style.transform = `scale(${(0.92 + 0.08 * op).toFixed(3)})`;
+    if (forma >= 0 || desfaz >= 0) {
+      gl.useProgram(progPo);
+      gl.bindVertexArray(vaoPo);
+      gl.uniform2f(uPo.uTela, largura, altura);
+      gl.uniform2f(uPo.uMini, centro[0] + 0.74 * unid, centro[1] + 0.9 * unid);
+      gl.uniform1f(uPo.uRaio, (mini.offsetWidth / 2) * px);
+      gl.uniform1f(uPo.uForma, forma);
+      gl.uniform1f(uPo.uDesfaz, desfaz);
+      gl.uniform1f(uPo.uPx, px);
+      gl.uniform1f(uPo.uTempo, t);
+      gl.drawArrays(gl.POINTS, 0, po.n);
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
     }
   }
-  let miniVisivel = false, ondaInicio = -99;
+  const FORMA = 1.0, DESFAZ = 1.5;
+  let miniVisivel = false, ondaInicio = -99, formaInicio = -99, desfazInicio = -99;
 
   if (reduz) { desenhar(performance.now()); new ResizeObserver(() => requestAnimationFrame(desenhar)).observe(hero); return; }
   let impar = false;
@@ -425,4 +503,33 @@ function pontosDoLogo(n, aleatorio) {
     out[i * 4 + 3] = verde ? 1 : 0;
   }
   return out;
+}
+
+// ---------- foto → grãos de pó (posição no círculo e cor: branco e tons de pele da própria foto) ----------
+function poDaFoto(img, n) {
+  const W = 48, H = Math.round(48 * img.naturalHeight / img.naturalWidth);
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, W, H);
+  const d = ctx.getImageData(0, 0, W, H).data;
+  // pele: média dos pixels de meio-tom da região do rosto
+  let r = 0, g = 0, b = 0, k = 0;
+  for (let y = Math.round(H * 0.12); y < H * 0.32; y++) for (let x = Math.round(W * 0.36); x < W * 0.64; x++) {
+    const i = (y * W + x) * 4, l = (d[i] + d[i + 1] + d[i + 2]) / 765;
+    if (l > 0.28 && l < 0.85) { r += d[i]; g += d[i + 1]; b += d[i + 2]; k++; }
+  }
+  const pele = k ? [r / k / 255, g / k / 255, b / k / 255] : [0.72, 0.52, 0.4];
+  let s = 7;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const disco = new Float32Array(n * 2), cor = new Float32Array(n * 3), sem = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = rnd() * Math.PI * 2, raio = Math.sqrt(rnd());
+    disco[i * 2] = Math.cos(a) * raio; disco[i * 2 + 1] = Math.sin(a) * raio;
+    const branco = rnd() < 0.42, v = 0.88 + rnd() * 0.24;
+    const base = branco ? [0.98, 0.97, 0.94] : pele.map((x) => Math.min(1, x * v));
+    cor.set(base, i * 3);
+    sem[i] = rnd();
+  }
+  return { disco, cor, sem, n };
 }
