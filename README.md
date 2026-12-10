@@ -49,6 +49,8 @@ python3 -m http.server 8000
 
 Estilo em `assets/v4/v4.css`, scripts em `assets/v4/*.js` (o QR/Pix é o `qr.js`, o mesmo no build e no navegador). Os endereços antigos (`/projetos/…`, `/coffee/`, `/pedido/`) redirecionam pelo `_redirects`.
 
+O fundo animado do topo é o [Aero Shards](https://reactbits.dev/backgrounds/aero-shards) do React Bits (MIT + Commons Clause), portado para JS puro em `tools/v4/aero/` e empacotado com a `vgpu@0.3.1` em `assets/v4/aero-shards.js` (`npx esbuild tools/v4/aero/entrada.js --bundle --format=esm --minify --legal-comments=inline --outfile=assets/v4/aero-shards.js`). Usa WebGPU: onde não tem (Firefox, Chrome no Linux sem a flag) ou com "reduzir movimento", o topo fica no verde liso.
+
 ## Decisões
 
 - **Conteúdo honesto.** Cargos e datas seguem o ORCID. Todo projeto declara a situação, e projeto parado não some. Telas de sistemas internos usam dados fictícios, gerados rodando o próprio sistema.

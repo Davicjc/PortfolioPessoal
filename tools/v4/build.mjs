@@ -186,6 +186,7 @@ function home() {
 
   const corpo = `
 <section class="hero" aria-labelledby="oi">
+  <div class="hero-fundo" aria-hidden="true"></div>
   <div class="caixa">
     <div class="hero-texto">
       <p class="chapeu">${esc(sobre.cargo)} · ${esc(sobre.local)}</p>
@@ -267,7 +268,7 @@ function home() {
       sameAs: ['https://github.com/Davicjc', 'https://linkedin.com/in/davicjc', sobre.orcid],
     },
   };
-  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld });
+  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js'] });
 }
 
 // ---------- 2. Trabalhos ----------
