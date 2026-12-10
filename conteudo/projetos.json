@@ -261,7 +261,7 @@
     "periodo": "nov 2026 — hoje",
     "imagem": "fotos/projetos/cjctune.webp",
     "contexto": "No Linux, equalizar o som do sistema inteiro costuma exigir montar filtros à mão. Os apps que fazem isso precisam conviver com o servidor de áudio: um erro e a interface trava na abertura, o som sai dobrado com eco ou some quando o fone muda.",
-    "descricao": "App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT) e virou um app próprio, com interface nova.",
+    "descricao": "App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT do Rahul Biswas, onde também contribuí) e virou um app próprio, com interface nova.",
     "impacto": "Um equalizador para o Linux inteiro que dá para deixar ligado o dia todo: os problemas que mais aparecem nesse tipo de app são testados em servidores de áudio reais antes de qualquer versão sair.",
     "papel": "Autor do app, a partir do código MIT do FXSound for Linux: interface nova, equalizador em gráfico, atualização pelo app, reinício do serviço de áudio, correções, empacotamento e site.",
     "decisoes": [
@@ -311,6 +311,91 @@
     "demo": "https://tune.cjc.pics/",
     "repo": "https://github.com/Davicjc/cjc-tune",
     "destaque": false
+  },
+  {
+    "id": "fxsound",
+    "titulo": "FXSound for Linux",
+    "contribuicao": true,
+    "tagline": "Minha contribuição no equalizador de código aberto do Rahul Biswas: ideias que viraram a versão 1.3.0 e o arquivo de configuração da 1.4.0",
+    "categoria": "open-source",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "periodo": "nov — dez 2026",
+    "cliente": "Rahul Biswas (Raul909), autor e mantenedor",
+    "imagem": "fotos/projetos/fxsound.webp",
+    "descricao": "O FXSound for Linux é um equalizador e realçador de som para o sistema inteiro, com 10 bandas, reforço de grave, surround e presets, para PipeWire e PulseAudio. O projeto é do Rahul Biswas, com código aberto sob licença MIT; eu não sou o dono, sou um contribuidor de fora. Usava o app todo dia, senti falta de algumas coisas, programei e mandei para ele. Parte virou ideia e crédito na versão 1.3.0, e o arquivo de configuração entrou na 1.4.0 com os meus commits.",
+    "contexto": "O app resolvia o principal, mas no meu uso faltava o básico de um programa que fica aberto o dia inteiro: ícone na bandeja, abrir junto com o sistema, uma aba de configurações e levar os ajustes para outro computador. E a janela parada consumia de 70 a 90% de um núcleo do processador, o que no Linux To Go que eu uso em três máquinas pesava.",
+    "impacto": "Duas versões oficiais levam o meu nome: a 1.3.0 agradece a proposta que inspirou bandeja, início com o sistema, aba de configurações e traduções, e a 1.4.0 traz o arquivo de configuração com a minha autoria mantida.",
+    "papel": "O projeto, as decisões e as versões são do Rahul Biswas: ele revisou, adaptou e integrou. Eu propus, programei e testei as mudanças, respondi às revisões e refiz a parte que ele pediu num formato menor. Os textos em português são meus. E o que aprendi nesse código, aberto sob MIT, foi a inspiração para o CJC Tune, um app meu com interface nova.",
+    "decisoes": [
+      {
+        "titulo": "Primeiro medir, depois mexer",
+        "texto": "Na primeira proposta (#515) achei três motivos para a janela pesar: o desenho forçado no processador em toda máquina, brilhos animados que redesenhavam a tela a cada quadro e um visualizador que nunca parava. Com a placa de vídeo só onde ela funciona bem, com proteção contra travar, e o visualizador parando quando a janela some, o consumo parado caiu de 70–90% para 3–6% de um núcleo."
+      },
+      {
+        "titulo": "Ouvir o dono do projeto",
+        "texto": "O Rahul preferiu fazer a 1.3.0 do jeito dele, por causa do Snap e do Wayland, usou as ideias da proposta e me deu o crédito. Ele pediu PRs pequenos e focados, então refiz só o exportar e importar em cima da 1.3.0 (#520), do jeito que ele sugeriu."
+      },
+      {
+        "titulo": "O arquivo nunca escolhe o caminho",
+        "texto": "A janela de salvar e abrir é aberta pelo lado em Rust; a página só manda o título traduzido. O arquivo tem nome de formato e versão, então um JSON qualquer ou de uma versão mais nova é recusado com aviso. A saída de áudio fica de fora, porque é de cada máquina, e os valores passam pela mesma limpeza das configurações."
+      },
+      {
+        "titulo": "Testado e traduzido",
+        "texto": "Sete testes novos em Rust, lint e build limpos e teste de verdade com as janelas do sistema: exportar, editar o arquivo, importar e conferir. Os textos novos foram para os 12 idiomas do app."
+      }
+    ],
+    "metricas": [
+      {
+        "valor": "3–6%",
+        "rotulo": "de um núcleo com a janela parada, antes 70–90% (proposta #515)"
+      },
+      {
+        "valor": "2",
+        "rotulo": "versões oficiais com crédito: 1.3.0 e 1.4.0"
+      },
+      {
+        "valor": "12",
+        "rotulo": "idiomas com os textos novos"
+      },
+      {
+        "valor": "+632",
+        "rotulo": "linhas no arquivo de configuração, em 10 arquivos (#520)"
+      }
+    ],
+    "stack": [
+      "Rust",
+      "Tauri",
+      "JavaScript",
+      "React",
+      "PipeWire",
+      "GitHub"
+    ],
+    "galeria": [
+      {
+        "src": "fotos/projetos/fxsound/v140.webp",
+        "legenda": "Notas da versão 1.4.0: o arquivo de configuração, \"contribuído por @Davicjc em #520\""
+      },
+      {
+        "src": "fotos/projetos/fxsound/v130.webp",
+        "legenda": "Notas da versão 1.3.0: o agradecimento à proposta #515"
+      }
+    ],
+    "destaque": false,
+    "links": [
+      {
+        "rotulo": "Versão 1.4.0",
+        "url": "https://github.com/Raul909/FXSound_For_Linux/releases/tag/v1.4.0"
+      },
+      {
+        "rotulo": "PR #520",
+        "url": "https://github.com/Raul909/FXSound_For_Linux/pull/520"
+      },
+      {
+        "rotulo": "Projeto do Rahul",
+        "url": "https://github.com/Raul909/FXSound_For_Linux"
+      }
+    ]
   },
   {
     "id": "speedtest",

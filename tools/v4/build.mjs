@@ -258,18 +258,6 @@ function home() {
   return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js', 'rosto.js'], classe: 'tem-hero' });
 }
 
-// contribuições em projetos dos outros: entram na grade de Trabalhos como card com print e etiqueta no canto
-const cardsContribuicao = (r) => sobre.contribuicoes.map((c) => ({ depoisDe: c.ligado, html: `<li data-cat="open-source" class="surge">
-      <a class="card card-contrib" href="${esc(c.release || c.url)}" target="_blank" rel="noopener">
-        <div class="foto">${foto(c.imagem, `Notas da versão do ${c.projeto} com a contribuição`, r)}<span class="etiqueta">contribuição</span></div>
-        <div>
-          <h3>${esc(c.projeto)} ↗</h3>
-          <p>${esc(c.resumo || c.texto)}</p>
-          <div class="meta"><span class="situacao">${esc(c.rotulo)}</span><span>open source${c.ano ? ' · ' + esc(c.ano) : ''}</span></div>
-        </div>
-      </a>
-    </li>` }));
-
 // ---------- 2. Trabalhos ----------
 function trabalhos() {
   const r = '../';
@@ -277,24 +265,21 @@ function trabalhos() {
   const notas = ['nexusatlas', 'rainbowpub', 'cjctune'].filter((id) => id !== manchete.id).slice(0, 2).map((id) => porId[id]).filter(Boolean);
   const contagem = {};
   for (const p of projetos) contagem[p.categoria] = (contagem[p.categoria] || 0) + 1;
-  contagem['open-source'] = (contagem['open-source'] || 0) + sobre.contribuicoes.length;
-  const filtros = [['todos', 'Todos', projetos.length + sobre.contribuicoes.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
+  const filtros = [['todos', 'Todos', projetos.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
     .map(([k, t, n], i) => `<button type="button" data-filtro="${k}" aria-pressed="${i === 0}">${t}<span class="n">${n}</span></button>`).join('');
-  const lista = projetos.map((p) => `<li data-cat="${p.categoria}" class="surge">
+  const cards = projetos.map((p) => `<li data-cat="${p.categoria}" class="surge">
       <a class="card" href="${p.id}/">
-        <div class="foto">${foto(p.imagem, `Tela do ${p.titulo}`, r)}</div>
+        <div class="foto">${foto(p.imagem, `Tela do ${p.titulo}`, r)}${p.contribuicao ? '<span class="etiqueta">contribuição</span>' : ''}</div>
         <div>
           <h3>${esc(p.titulo)}</h3>
           <p>${esc(p.tagline)}</p>
           <div class="meta">${situacao(p)}<span>${esc(CATEGORIAS[p.categoria]?.curto || '')}${p.ano ? ' · ' + esc(p.ano) : ''}</span></div>
         </div>
       </a>
-    </li>`);
-  for (const c of cardsContribuicao(r)) { const k = projetos.findIndex((p) => p.id === c.depoisDe); lista.splice(k < 0 ? lista.length : k + 1, 0, c.html); }
-  const cards = lista.join('');
+    </li>`).join('');
 
   const base = {
-    total: projetos.length,
+    total: projetos.filter((p) => !p.contribuicao).length,
     sugestoes: perguntas.sugestoes,
     respostas: perguntas.respostas,
     projetos: projetos.map((p) => ({ id: p.id, t: p.titulo, l: p.tagline, c: CATEGORIAS[p.categoria]?.curto, s: SITUACAO[p.situacao]?.[0], k: p.stack || [], cl: p.cliente || '' })),
@@ -307,7 +292,7 @@ function trabalhos() {
       <h1>Trabalhos</h1>
       <p class="lema">Tudo o que eu construí, contado como notícia: o que é, para quem e o que mudou.</p>
     </div>
-    <div class="edicao"><span>${esc(dataLonga)}</span><span>${projetos.length} projetos</span><span>Uberlândia, MG</span></div>
+    <div class="edicao"><span>${esc(dataLonga)}</span><span>${projetos.filter((p) => !p.contribuicao).length} projetos</span><span>Uberlândia, MG</span></div>
   </header>
 
   <section class="capa" aria-label="Destaques">
@@ -361,7 +346,7 @@ function trabalhos() {
     <ul class="grade">${cards}</ul>
   </div>
 </section>`;
-  return pagina({ caminho: 'trabalhos/', atual: 'trabalhos', titulo: 'Trabalhos · Davi Castro', descricao: `${projetos.length} projetos de Davi Castro: sistemas, sites, apps e ferramentas open source, cada um contado como notícia.`, corpo, scripts: ['trabalhos.js'] });
+  return pagina({ caminho: 'trabalhos/', atual: 'trabalhos', titulo: 'Trabalhos · Davi Castro', descricao: `${projetos.filter((p) => !p.contribuicao).length} projetos de Davi Castro: sistemas, sites, apps e ferramentas open source, cada um contado como notícia.`, corpo, scripts: ['trabalhos.js'] });
 }
 
 // ---------- 3. Página de cada projeto ----------
@@ -370,22 +355,23 @@ function projeto(p, i) {
   const ant = projetos[(i - 1 + projetos.length) % projetos.length];
   const prox = projetos[(i + 1) % projetos.length];
   const cat = CATEGORIAS[p.categoria]?.curto || '';
-  const links = [
+  const links = p.links ? p.links.map((l, k) => `<a class="botao ${k ? 'leve' : 'verde'}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.rotulo)} ↗</a>`).join('') : [
     p.demo && `<a class="botao verde" href="${esc(p.demo)}" target="_blank" rel="noopener">Ver no ar ↗</a>`,
     p.repo && `<a class="botao leve" href="${esc(p.repo)}" target="_blank" rel="noopener">Código no GitHub ↗</a>`,
   ].filter(Boolean).join('');
+  const ct = !!p.contribuicao;
 
   const blocos = [];
-  blocos.push(`<h2>Para que serve</h2><p class="abre">${esc(p.descricao)}</p>`);
-  if (p.contexto) blocos.push(`<h2>O problema</h2><p>${esc(p.contexto)}</p>`);
+  blocos.push(`<h2>${ct ? 'O projeto' : 'Para que serve'}</h2><p class="abre">${esc(p.descricao)}</p>`);
+  if (p.contexto) blocos.push(`<h2>${ct ? 'Por que eu entrei' : 'O problema'}</h2><p>${esc(p.contexto)}</p>`);
   if (p.impacto) blocos.push(`<p class="destaque-frase">${esc(p.impacto)}</p>`);
   if (p.decisoes?.length) blocos.push(`<h2>Como eu fiz</h2><ol class="decisoes">${p.decisoes.map((d) => `<li><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></li>`).join('')}</ol>`);
   if (p.metricas?.length) blocos.push(`<h2>Em números</h2><div class="numeros">${p.metricas.map((m) => `<div><b>${esc(m.valor)}</b><span>${esc(m.rotulo)}</span></div>`).join('')}</div>`);
-  if (p.papel) blocos.push(`<h2>O que eu fiz</h2><p>${esc(p.papel)}</p>`);
+  if (p.papel) blocos.push(`<h2>${ct ? 'De quem é o quê' : 'O que eu fiz'}</h2><p>${esc(p.papel)}</p>`);
 
   const ficha = `<aside class="ficha">
       <dl>
-        ${p.cliente ? `<dt>para</dt><dd>${esc(p.cliente)}</dd>` : ''}
+        ${p.cliente ? `<dt>${ct ? 'projeto de' : 'para'}</dt><dd>${esc(p.cliente)}</dd>` : ''}
         <dt>tipo</dt><dd>${esc(CATEGORIAS[p.categoria]?.nome || '')}</dd>
         <dt>situação</dt><dd>${situacao(p)}</dd>
         ${p.periodo || p.ano ? `<dt>quando</dt><dd>${esc(p.periodo || p.ano)}</dd>` : ''}
@@ -403,7 +389,7 @@ function projeto(p, i) {
 <div class="estreita">
   <nav class="migalhas" aria-label="Você está em"><a href="../">Trabalhos</a> / ${esc(CATEGORIAS[p.categoria]?.nome || '')}</nav>
   <header class="materia-topo">
-    <p class="chapeu">${esc(cat)}${p.ano ? ' · ' + esc(p.ano) : ''}</p>
+    <p class="chapeu">${ct ? 'contribuição · ' : ''}${esc(cat)}${p.ano ? ' · ' + esc(p.ano) : ''}</p>
     <h1>${esc(p.titulo)}</h1>
     <p class="linha-fina">${esc(p.tagline)}</p>
     <div class="assina"><span class="autor"><img src="${r}fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>${minutos(p)} min de leitura</span>${situacao(p)}</div>

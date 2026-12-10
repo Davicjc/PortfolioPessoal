@@ -27,7 +27,7 @@
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/v4/v4.css?v=5cc5549b">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CJC Tune: Equalizador e efeitos para todo o som do Linux, com cara de app de Mac","description":"App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT) e virou um app próprio, com interface nova.","image":"https://davicjc.com/fotos/projetos/cjctune.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CJC Tune: Equalizador e efeitos para todo o som do Linux, com cara de app de Mac","description":"App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT do Rahul Biswas, onde também contribuí) e virou um app próprio, com interface nova.","image":"https://davicjc.com/fotos/projetos/cjctune.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -53,7 +53,7 @@
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/cjctune.webp" srcset="../../fotos/projetos/cjctune-800.webp 800w, ../../fotos/projetos/cjctune.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do CJC Tune" width="1200" height="750"></figure>
 <article class="estreita materia">
-  <h2>Para que serve</h2><p class="abre">App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT) e virou um app próprio, com interface nova.</p>
+  <h2>Para que serve</h2><p class="abre">App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT do Rahul Biswas, onde também contribuí) e virou um app próprio, com interface nova.</p>
   <h2>O problema</h2><p>No Linux, equalizar o som do sistema inteiro costuma exigir montar filtros à mão. Os apps que fazem isso precisam conviver com o servidor de áudio: um erro e a interface trava na abertura, o som sai dobrado com eco ou some quando o fone muda.</p>
   <p class="destaque-frase">Um equalizador para o Linux inteiro que dá para deixar ligado o dia todo: os problemas que mais aparecem nesse tipo de app são testados em servidores de áudio reais antes de qualquer versão sair.</p>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Testes contra servidores de áudio de verdade</h3><p>A cada push, o GitHub Actions sobe um PipeWire e um PulseAudio reais, com saídas falsas, e confere que o som chega uma vez só, sem eco, depois de trocar e tirar o fone, abrir uma segunda cópia, reiniciar o serviço ou travar o servidor.</p></li><li><h3>A curva na tela é a que você ouve</h3><p>O gráfico do equalizador usa a mesma fórmula, o mesmo Q e a mesma taxa dos filtros do processador, então o desenho é a resposta real, não uma ilustração.</p></li><li><h3>Atualização que confere o arquivo</h3><p>No AppImage, o app baixa a release nova do GitHub, confere o SHA-256 publicado e só então troca o arquivo e reabre. É a única coisa que acessa a internet, e dá para desligar.</p></li><li><h3>Reiniciar o áudio sem fechar nada</h3><p>Um item na bandeja (ou um sinal, para pôr num atalho) recria o dispositivo e zera os filtros: resolve som estalando, travado ou sumido sem reiniciar o computador.</p></li></ol>
@@ -74,7 +74,7 @@
 <div class="estreita">
   <nav class="vizinhos" aria-label="Outros trabalhos">
     <a href="../rainbowpub/"><span>← anterior</span><b>Rainbow Pub</b></a>
-    <a class="prox" href="../speedtest/"><span>próximo →</span><b>Teste de Velocidade Audicom</b></a>
+    <a class="prox" href="../fxsound/"><span>próximo →</span><b>FXSound for Linux</b></a>
   </nav>
 </div>
 </main>
