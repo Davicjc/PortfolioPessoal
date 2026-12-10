@@ -74,35 +74,35 @@ async function iniciar() {
     bool traco = fract(aInfo.y * 53.3) < 0.28;
     float r = fract(aInfo.y * 91.7);
     vec2 pd;
+    float dentro = 0.0;
     if (traco) {
-      // traço: do lado direito do D anterior até o pacote verde (entra pela abertura da haste)
-      float idx = floor(r * (uNumD + 1.0));
-      float t = fract(aInfo.y * 37.9);
-      float x0 = -0.423, x1 = -0.423 - (uSlot / uDpx - 0.929);
-      pd = vec2((idx + 0.5) * uSlot + mix(x0, x1, t) * uDpx, uLinhaY + (fract(aInfo.y * 7.7) - 0.5) * 0.9 * uPx);
+      // fio contínuo de ponta a ponta, cravado na divisa; some só dentro do D (entra pelo pacote, sai pela curva)
+      float x = fract(aInfo.y * 37.9 + aInfo.x * 0.13) * uTela.x;
+      float loc = (x - (floor(x / uSlot) + 0.5) * uSlot) / uDpx;
+      dentro = step(-0.43, loc) * step(loc, 0.5);
+      pd = vec2(x, uLinhaY + (fract(aInfo.y * 7.7) - 0.5) * 0.5 * uPx);
     } else {
       float idx = floor(r * uNumD);
       pd = vec2((idx + 0.5) * uSlot + aLogo.x * uDpx, uLinhaY - (aLogo.y - 0.08) * uDpx);
     }
-    pd += vec2(sin(uTempo * 1.1 + aInfo.y * 70.0), cos(uTempo * 0.9 + aInfo.y * 50.0)) * 0.35 * uPx;
     float g = aInfo.y * 6.2832;
     vec2 poeira = vec2(cos(g) * 0.5, 0.35 + 0.65 * abs(sin(g))) * sin(l * 3.14159) * uUnid * (0.3 + 0.4 * fract(aInfo.y * 9.1));
     px = mix(px, pd, l) + poeira;
     // só parte dos pontos fica na linha; o resto se desfaz no caminho
-    float fica = step(fract(aInfo.y * 71.1), traco ? 0.85 : 0.55);
+    float fica = traco ? 1.0 - dentro : step(fract(aInfo.y * 71.1), 0.8);
     vec2 tela = px / uTela * 2.0 - 1.0;
     tela.y = -tela.y;
     gl_Position = vec4(tela, 0.0, 1.0);
     float escuro = mix(aInfo.x, 0.5, m);
-    float tamanho = mix(mix(1.0, 3.4, pow(escuro, 1.6)) * persp, traco ? 1.1 : 1.35, l);
+    float tamanho = mix(mix(1.0, 3.4, pow(escuro, 1.6)) * persp, traco ? 1.7 : 1.2, l);
     gl_PointSize = tamanho * uPx * mix(1.8, 1.0, k);
-    vEscuro = mix(escuro, traco ? 0.35 : 0.8, l); vSemente = aInfo.y; vLogo = max(m, l); vVerde = aLogo.w * max(m, l) * (traco ? 0.0 : 1.0);
+    vEscuro = mix(escuro, traco ? 0.85 : 0.9, l); vSemente = aInfo.y; vLogo = max(m, l); vVerde = aLogo.w * max(m, l) * (traco ? 0.0 : 1.0);
     // o corpo some suave embaixo, sem corte reto; quem se solta vai sumindo enquanto foge
     float baixo = smoothstep(-1.0, -0.62, aAlvo.y);
     float someVoo = 1.0 - smoothstep(0.05, 0.8, fase) * solto;
     float rostoAlfa = mix(baixo, 1.0, 1.0 - k) * mix(1.0, someVoo, k);
     vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * mix(rostoAlfa, 1.0, m);
-    vAlfa *= mix(1.0, fica * (traco ? 0.7 : 1.0), smoothstep(0.55, 1.0, l)) * (1.0 - (1.0 - fica) * sin(l * 3.14159) * 0.5);
+    vAlfa *= mix(1.0, fica, smoothstep(0.55, 1.0, l)) * (1.0 - (1.0 - fica) * sin(l * 3.14159) * 0.5);
     gl_PointSize *= 1.0 - voo * 0.3 * (1.0 - max(m, l));
   }`;
   const fs = `#version 300 es
@@ -152,8 +152,10 @@ async function iniciar() {
 
   // o canvas cobre o topo inteiro: o rosto fica ancorado no lugar da foto e, ao rolar, desce até a divisa
   const hero = caixa.closest('.hero') || caixa;
+  // fica no <main>, por cima da borda do topo: o topo corta o que passa dele, e a linha fica metade em cada lado
   canvas.className = 'rosto-tela';
-  hero.appendChild(canvas);
+  hero.after(canvas);
+  const SOBRA = 48;
   caixa.classList.add('rosto-ligado');
 
   // ---------- medidas (só no resize, nunca a cada quadro) ----------
@@ -162,8 +164,10 @@ async function iniciar() {
   const medir = () => {
     const rh = hero.getBoundingClientRect(), rf = caixa.getBoundingClientRect();
     px = Math.min(devicePixelRatio || 1, aparelhoFraco ? 1.25 : 2);
+    canvas.style.top = hero.offsetTop + 'px';
+    canvas.style.height = rh.height + SOBRA + 'px';
     largura = Math.max(1, Math.round(rh.width * px));
-    altura = Math.max(1, Math.round(rh.height * px));
+    altura = Math.max(1, Math.round((rh.height + SOBRA) * px));
     canvas.width = largura; canvas.height = altura;
     gl.viewport(0, 0, largura, altura);
     heroTopo = rh.top + scrollY; heroAltura = rh.height;
@@ -171,11 +175,12 @@ async function iniciar() {
     centro = [(rf.left - rh.left + rf.width / 2) * px, (rf.top - rh.top + rf.height / 2) * px];
     unid = 0.76 * 0.62 * rf.height * px;
     ptam = px * (rf.width * 1.4 > 380 ? 1.15 : 0.95);
-    // linha: D de ~22 px de altura, um a cada ~4,5 larguras, a 26 px do fim do topo
-    dpx = (22 / 1.195) * px;
-    numD = Math.max(3, Math.round(rh.width / 86));
+    // linha: exatamente na divisa entre o topo e o resto; D de 30 px (26 no celular), espaçados como contas num fio
+    const estreito = rh.width < 700;
+    dpx = ((estreito ? 26 : 30) / 1.195) * px;
+    numD = Math.max(3, Math.round(rh.width / (estreito ? 120 : 175)));
     slot = largura / numD;
-    linhaY = altura - 26 * px;
+    linhaY = rh.height * px;
     rolar();
   };
   let linha = 0;
