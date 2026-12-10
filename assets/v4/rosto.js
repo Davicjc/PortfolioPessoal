@@ -36,6 +36,16 @@ async function iniciar() {
     vec3 p = mix(aInicio, aAlvo, k);
     // respiração: cada ponto oscila um pouco
     p += 0.006 * vec3(sin(uTempo * 1.3 + aInfo.y * 40.0), cos(uTempo * 1.1 + aInfo.y * 31.0), sin(uTempo * 0.9 + aInfo.y * 23.0)) * k;
+    // desfazendo: na roupa, mais forte nos cantos de baixo, os pontos se soltam, fogem e somem, em ciclo
+    float lado = smoothstep(0.3, 0.75, abs(aAlvo.x));
+    float zona = smoothstep(-0.5, -0.95, aAlvo.y) * lado;
+    float solto = step(1.0 - zona * 0.4, fract(aInfo.y * 7.31)); // poucos pontos, só nos cantos
+    float fase = fract(uTempo * (0.05 + 0.06 * fract(aInfo.y * 13.7)) + aInfo.y * 3.17);
+    float voo = fase * fase * solto * k;
+    float ang = (fract(aInfo.y * 29.3) - 0.5) * 1.6;
+    vec3 rumo = normalize(vec3(sign(aAlvo.x + 1e-4) * (0.7 + lado), -0.35 + ang, (fract(aInfo.y * 5.9) - 0.5) * 1.2));
+    p += rumo * voo * (0.1 + 0.16 * fract(aInfo.y * 17.1));
+    p.y += voo * 0.03 * sin(uTempo * 1.5 + aInfo.y * 50.0);
     // dispersão ao rolar: os pontos sobem e se abrem
     p += vec3((aInfo.y - 0.5) * 0.9, 0.6 + aInfo.y * 0.5, (aInfo.y - 0.5)) * uDispersa * uDispersa;
     // giro da cabeça
@@ -57,9 +67,11 @@ async function iniciar() {
     float tamanho = mix(1.0, 3.4, pow(aInfo.x, 1.6)) * persp;
     gl_PointSize = tamanho * uPx * mix(1.8, 1.0, k);
     vEscuro = aInfo.x; vSemente = aInfo.y;
-    // o corpo some suave embaixo, sem corte reto
-    float baixo = smoothstep(-0.98, -0.45, aAlvo.y);
-    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(baixo, 1.0, 1.0 - k);
+    // o corpo some suave embaixo, sem corte reto; quem se solta vai sumindo enquanto foge
+    float baixo = smoothstep(-1.0, -0.62, aAlvo.y);
+    float someVoo = 1.0 - smoothstep(0.05, 0.8, fase) * solto;
+    vAlfa = smoothstep(0.0, 0.25, uEntrada - atraso) * (1.0 - uDispersa * 0.8) * mix(baixo, 1.0, 1.0 - k) * mix(1.0, someVoo, k);
+    gl_PointSize *= 1.0 - voo * 0.3;
   }`;
   const fs = `#version 300 es
   precision mediump float;
