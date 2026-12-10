@@ -1,0 +1,477 @@
+{
+  "$descricao": "Textos da página Sobre mim (a home). Mude aqui e rode: node tools/v4/build.mjs",
+  "nome": "Davi Castro",
+  "nome_completo": "Davi Castro Jorge da Costa",
+  "cargo": "Desenvolvedor full stack",
+  "local": "Uberlândia, MG",
+  "saudacao": "Oi, eu sou o Davi.",
+  "lead": "Faço sites e sistemas do começo ao fim — da tela ao servidor — e cuido da rede de um provedor de internet. Gosto de coisa que funciona bem e é gostosa de usar.",
+  "resumo": [
+    "Trabalho como programador na Audicom Telecom, um provedor de internet aqui de Uberlândia. Lá eu faço os sistemas que a equipe usa todo dia e também mexo na rede: roteadores, servidores, monitoramento. Por isso os meus sistemas já nascem pensando onde vão rodar.",
+    "Fora da empresa, faço sites e plataformas para gente de verdade: clínica de estética, bar, cooperativa de crédito, clube de futebol, professor. Termino Sistemas de Informação na Uniube em dezembro de 2026."
+  ],
+  "fatos": [
+    {
+      "rotulo": "Hoje",
+      "valor": "Programador Júnior na Audicom Telecom"
+    },
+    {
+      "rotulo": "Estudo",
+      "valor": "Sistemas de Informação · Uniube · dez 2026"
+    },
+    {
+      "rotulo": "Moro em",
+      "valor": "Uberlândia, Minas Gerais"
+    },
+    {
+      "rotulo": "Falo",
+      "valor": "Português e inglês avançado"
+    }
+  ],
+  "trajetoria": [
+    {
+      "empresa": "Audicom Telecom",
+      "cargo": "Programador Júnior",
+      "periodo": "jul 2026 — hoje",
+      "texto": "Desenvolvo os sistemas internos da operação — o NexusAtlas, o Audicom Hub, o teste de velocidade próprio e as ferramentas de monitoramento de OSPF/BFD, RPKI e POPs — e administro servidores VMware ESXi, túneis WireGuard e equipamentos MikroTik, Cisco, Ubiquiti e Datacom, monitorados em Grafana e Zabbix. Sigo ajudando a supervisionar as equipes de NOC, HelpDesk e CGR.",
+      "progressao": "",
+      "atual": true
+    },
+    {
+      "empresa": "Audicom Telecom",
+      "cargo": "Atendente de Suporte — atuando como Desenvolvedor Full Stack, Técnico de Redes e Vice Supervisor",
+      "periodo": "set 2025 — jul 2026",
+      "texto": "Entrei no suporte e, em poucos meses, passei a desenvolver os sistemas internos, integrar biometria e reconhecimento facial ao controle de acesso por catracas e cuidar da infraestrutura de rede. Implantei um LMS com login único via SSO (SAML/OIDC) e ajudei a supervisionar NOC, HelpDesk e CGR.",
+      "progressao": "Suporte → Desenvolvimento → Supervisão",
+      "atual": false
+    },
+    {
+      "empresa": "Algar Telecom",
+      "cargo": "Gerente de Relacionamento Empresarial Bilíngue (Analista de Suporte Computacional)",
+      "periodo": "dez 2023 — jun 2025",
+      "texto": "Atendi em inglês o segmento de atacado da operadora, com clientes internacionais como Verizon, BT e China Telecom. Conduzi incidentes críticos de conectividade até a resolução e acompanhei a infraestrutura desses clientes em Grafana e Zabbix.",
+      "progressao": "Atendente → Time Premium → Atacado · Gerência Empresarial",
+      "atual": false
+    },
+    {
+      "empresa": "Callink · operação Bradesco",
+      "cargo": "Agente de Atendimento · SAC Alô Bradesco",
+      "periodo": "out — dez 2023",
+      "texto": "Atendimento a clientes da operação Bradesco, usando técnicas de sondagem para entender e resolver demandas complexas.",
+      "progressao": "",
+      "atual": false
+    },
+    {
+      "empresa": "Web pra Você · negócio próprio",
+      "cargo": "Fundador e Desenvolvedor Web",
+      "periodo": "2023 — encerrado",
+      "texto": "Criação de sites para pequenas e médias empresas, cuidando de proposta, design, desenvolvimento e publicação. O negócio foi encerrado.",
+      "progressao": "",
+      "atual": false
+    }
+  ],
+  "formacao": [
+    {
+      "escola": "Universidade de Uberaba (Uniube)",
+      "curso": "Bacharelado em Sistemas de Informação",
+      "periodo": "fev 2023 — dez 2026 (previsão)",
+      "texto": "O Face Safety, meu sistema de controle de acesso por reconhecimento facial, ficou em 1º lugar entre 60 projetos acadêmicos do curso (mai 2023)."
+    }
+  ],
+  "depoimentos": [
+    {
+      "nome": "Reginaldo Junior",
+      "cargo": "Gerente de Redes de TI · Audicom Telecom",
+      "foto": "fotos/v4/reginaldo-junior.webp",
+      "linkedin": "https://www.linkedin.com/in/reginaldo-junior-800078121/",
+      "texto": "Davi demonstra comprometimento, foco e postura profissional exemplar, enfrenta novos desafios com coragem e rapidez de aprendizado, sempre buscando soluções eficientes e seguras para NOC, HelpDesk e CGR. Sua seriedade e disponibilidade fazem dele um recurso valioso: participa de projetos críticos, apoia colegas em demandas emergenciais e contribui para a melhoria contínua dos processos. Acompanho com orgulho seu crescimento e confio plenamente em sua capacidade de assumir responsabilidades maiores.",
+      "projeto": ""
+    },
+    {
+      "nome": "Geisa Paula",
+      "cargo": "Coordenadora de Relacionamento · Algar Telecom",
+      "foto": "fotos/v4/geisa-paula.webp",
+      "linkedin": "https://www.linkedin.com/in/geisa-paula-1a66a0175/",
+      "texto": "Davi demonstra alto nível de comprometimento, competência e proatividade, entregando todas as demandas com qualidade e excelência.",
+      "projeto": ""
+    },
+    {
+      "nome": "Dennis Wilber",
+      "cargo": "Supervisor de Loja · Xiaomi Brasil",
+      "foto": "fotos/v4/dennis-wilber.webp",
+      "linkedin": "https://www.linkedin.com/in/dennis-wilber-10aa33259/",
+      "texto": "Graças ao site que você fez sobre minhas experiências profissionais, consegui crescer, ser reconhecido e hoje sou supervisor.",
+      "projeto": "Portfólio Dennis Wilber"
+    },
+    {
+      "nome": "Fábio Marques Barbosa",
+      "cargo": "Analista de Processos · Lyon Engenharia",
+      "foto": "fotos/v4/fabio-marques.webp",
+      "linkedin": "https://www.linkedin.com/in/fabiomarquesbarbosa/",
+      "texto": "Ele une conhecimentos sólidos em programação e hardware com atendimento profissional. Diagnostica problemas com precisão e entrega soluções consistentes.",
+      "projeto": ""
+    },
+    {
+      "nome": "Stéfano Schwenck",
+      "cargo": "Coordenador de TI · Uniube",
+      "foto": "fotos/v4/stefano-schwenck.webp",
+      "linkedin": "https://www.linkedin.com/in/stefanosbvvita/",
+      "texto": "Sempre demonstrou facilidade em transformar requisitos complexos em soluções funcionais estruturadas. Um profissional que não se contenta com o básico.",
+      "projeto": ""
+    },
+    {
+      "nome": "Rodrigo Bastos",
+      "cargo": "Professor · Funcionário público",
+      "foto": "fotos/v4/rodrigo-bastos.webp",
+      "linkedin": "https://www.linkedin.com/in/rodrigo-bastos-718116144/",
+      "texto": "Na colaboração para o desenvolvimento de um site baseado em um problema cotidiano de um professor, Davi, com seus conhecimentos avançados na área, demonstrou agilidade e cuidado, resultando em um projeto incrível.",
+      "projeto": "Quiz da Turma"
+    }
+  ],
+  "certificados": [
+    {
+      "titulo": "Fundamentos de Azure Copilot",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20ao%20Azure%20Copilot.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Fundamentos de GitHub Copilot",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20ao%20GitHub%20Copilot.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Java para Soluções em Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20ao%20Java%20no%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Linux para Ambientes Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20ao%20Linux%20no%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Agentes Inteligentes com Azure Copilot",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20aos%20agentes%20do%20Azure%20Copilot.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Modernização de Aplicações com GitHub Copilot",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Introdu%C3%A7%C3%A3o%20%C3%A0%20moderniza%C3%A7%C3%A3o%20do%20aplicativo%20GitHub%20Copilot.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Migrar cargas do SQL Server para Azure SQL",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Migrar%20cargas%20de%20trabalho%20do%20SQL%20Server%20para%20o%20Banco%20de%20Dados%20SQL%20do%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Migrar cargas locais para Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Migrar%20de%20cargas%20de%20trabalho%20locais%20para%20o%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Manter bancos SQL Server no Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Preparar%20para%20manter%20bancos%20de%20dados%20baseados%20no%20SQL%20Server%20no%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Desenvolver soluções de IA no Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Conquistas/Preparar-se%20para%20desenvolver%20solu%C3%A7%C3%B5es%20de%20IA%20no%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Migrate & Modernize Challenge",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Desafios/Migrate%20%26%20Modernize%20Challenge.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Administração de Banco de Dados no Azure",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Roteiro%20de%20aprendizagem/Introdu%C3%A7%C3%A3o%20%C3%A0%20administra%C3%A7%C3%A3o%20do%20banco%20de%20dados%20do%20Azure.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Trilha de Engenharia de IA",
+      "emissor": "Microsoft",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Microsoft/Roteiro%20de%20aprendizagem/Preparar%20para%20engenharia%20de%20IA.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://learn.microsoft.com/pt-br/users/davicastro-8836/transcript/v0gp9felmpm9xnn?tab=tab-other"
+        }
+      ]
+    },
+    {
+      "titulo": "Finanças Pessoais",
+      "emissor": "Sicoob",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Sicoob/Finan%C3%A7as%20Pessoais.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://se-liga-financas-online.memberkit.com.br/certificates/G6DyWX"
+        }
+      ]
+    },
+    {
+      "titulo": "Finanças para MEI",
+      "emissor": "Sicoob",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Sicoob/Finan%C3%A7as%20para%20MEI.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://se-liga-financas-online.memberkit.com.br/certificates/QA02el"
+        }
+      ]
+    },
+    {
+      "titulo": "Finanças para Investidores",
+      "emissor": "Sicoob",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Sicoob/Finan%C3%A7as%20para%20Investidores.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://se-liga-financas-online.memberkit.com.br/certificates/bdJkV3"
+        }
+      ]
+    },
+    {
+      "titulo": "Lei Geral de Proteção de Dados",
+      "emissor": "Algar Telecom",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Algar/Lei%20Geral%20de%20Prote%C3%A7%C3%A3o%20de%20Dados.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Código de Conduta",
+      "emissor": "Algar Telecom",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Algar/C%C3%B3digo%20de%20Conduta.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Python para Desenvolvimento e Automação",
+      "emissor": "Alura",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Alura/Python.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Linha de Comando no Windows",
+      "emissor": "Alura",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Alura/Prompt%20do%20Windows.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "https://cursos.alura.com.br/formalCertificate/928718ae-78bf-470c-8a9f-3f0eb90de3e2"
+        }
+      ]
+    },
+    {
+      "titulo": "Inglês para Tecnologia e Carreira",
+      "emissor": "Alura",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Alura/Ingl%C3%AAs.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Segurança da Informação",
+      "emissor": "Hacker Rangers",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Hacker%20Rangers/Seguran%C3%A7a%20da%20Informa%C3%A7%C3%A3o.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Certificado de Participação em Webinar",
+      "emissor": "TP-Link",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/TPLink/Certificado%20de%20Participa%C3%A7%C3%A3o%20em%20Webinar.pdf"
+        },
+        {
+          "label": "validar",
+          "url": "certificados/TPLink/Comprovante%20de%20Valida%C3%A7%C3%A3o%20do%20Certificado.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Inglês Avançado para Comunicação Profissional",
+      "emissor": "Wizard",
+      "links": [
+        {
+          "label": "pdf",
+          "url": "certificados/Wizard/Ingl%C3%AAs.pdf"
+        }
+      ]
+    }
+  ],
+  "contribuicoes": [
+    {
+      "projeto": "FXSound for Linux",
+      "texto": "Exportar e importar a configuração do equalizador. Entrou na versão 1.4.0, com a minha autoria mantida. O CJC Tune nasceu desse mesmo código.",
+      "url": "https://github.com/Raul909/FXSound_For_Linux/pull/520",
+      "rotulo": "PR #520 · v1.4.0",
+      "ligado": "cjctune"
+    }
+  ],
+  "contatos": [
+    {
+      "rotulo": "E-mail",
+      "valor": "contato@davicjc.com",
+      "url": "mailto:contato@davicjc.com"
+    },
+    {
+      "rotulo": "WhatsApp",
+      "valor": "(34) 99333-6186",
+      "url": "https://wa.me/5534993336186"
+    },
+    {
+      "rotulo": "GitHub",
+      "valor": "Davicjc",
+      "url": "https://github.com/Davicjc"
+    },
+    {
+      "rotulo": "LinkedIn",
+      "valor": "in/davicjc",
+      "url": "https://linkedin.com/in/davicjc"
+    }
+  ],
+  "orcid": "https://orcid.org/0009-0005-8485-455X"
+}

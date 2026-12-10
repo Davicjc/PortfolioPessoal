@@ -1,0 +1,84 @@
+{
+  "$descricao": "Página Contratar (/contratar/). Mude aqui e rode: node tools/v4/build.mjs",
+  "titulo": "Vamos tirar a sua ideia do papel?",
+  "lead": "Faço o projeto inteiro com você: entendo o que precisa, desenho, programo, coloco no ar e continuo por perto depois.",
+  "servicos": [
+    {
+      "id": "site",
+      "nome": "Site",
+      "resumo": "Para a sua empresa ou o seu trabalho aparecer bem no Google e no celular.",
+      "itens": [
+        "Página única ou site com várias páginas",
+        "Pronto para celular e para o Google",
+        "Domínio, hospedagem e e-mail configurados",
+        "Painel para editar, se precisar"
+      ],
+      "exemplos": [
+        "elora",
+        "rainbowpub",
+        "audicomtelecom"
+      ]
+    },
+    {
+      "id": "sistema",
+      "nome": "Sistema",
+      "resumo": "Para organizar o que hoje vive em planilha, papel ou WhatsApp.",
+      "itens": [
+        "Agenda, pedidos, estoque, chamados, área do cliente",
+        "Login com níveis de acesso",
+        "Funciona no navegador, no Windows e no Android",
+        "Integração com o sistema que você já usa"
+      ],
+      "exemplos": [
+        "nexusatlas",
+        "audicomhub",
+        "alpa"
+      ]
+    },
+    {
+      "id": "identidade",
+      "nome": "Identidade visual",
+      "resumo": "Para a sua marca ter a mesma cara em todo lugar.",
+      "itens": [
+        "Logo e versões para fundo claro e escuro",
+        "Manual da marca com cores e fontes",
+        "Papel timbrado, cartão e modelos de documento",
+        "Tabelas e apresentações com a sua marca"
+      ],
+      "exemplos": []
+    }
+  ],
+  "passos": [
+    {
+      "titulo": "A gente conversa",
+      "texto": "Você conta o que precisa pelo formulário aqui embaixo, pelo WhatsApp ou por e-mail."
+    },
+    {
+      "titulo": "Você recebe a proposta",
+      "texto": "Com o que vai ser feito, o prazo e o valor, tudo por escrito. Sem letra miúda."
+    },
+    {
+      "titulo": "Eu faço e mostro no caminho",
+      "texto": "Você acompanha uma prévia no ar enquanto eu faço e pede ajustes antes da entrega."
+    },
+    {
+      "titulo": "Fica no ar e eu continuo junto",
+      "texto": "Depois da entrega, dá para seguir com a manutenção mensal: atualizações, backup e ajustes pequenos."
+    }
+  ],
+  "manutencao": {
+    "titulo": "Manutenção mensal",
+    "texto": "Para quem não quer se preocupar com o site ou o sistema depois que ele fica pronto. Eu cuido das atualizações, do backup, do domínio e dos ajustes pequenos do mês. O valor sai na proposta, de acordo com o tamanho do projeto, e a cobrança é todo mês por Pix.",
+    "itens": [
+      "Atualizações e correções",
+      "Backup e domínio em dia",
+      "Ajustes pequenos de texto e imagem",
+      "Atendimento direto comigo"
+    ]
+  },
+  "pix": {
+    "chave": "pix@davicjc.com",
+    "nome": "Davi Castro",
+    "cidade": "Uberlandia"
+  }
+}
