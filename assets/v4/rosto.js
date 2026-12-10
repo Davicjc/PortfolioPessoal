@@ -183,10 +183,13 @@ async function iniciar() {
     linhaY = rh.height * px;
     rolar();
   };
-  let linha = 0;
+  // gatilho, não acompanha a rolagem: passou do ponto, o rosto vai inteiro para a divisa sozinho;
+  // voltou para cima do ponto, ele volta a ser rosto (com folga entre os dois pontos para não ficar indo e vindo)
+  let linha = 0, alvoLinha = 0;
   const rolar = () => {
     const f = (scrollY - heroTopo) / heroAltura;
-    linha = Math.max(0, Math.min(1, (f - 0.02) / 0.5));
+    if (f > 0.18) alvoLinha = 1;
+    else if (f < 0.1) alvoLinha = 0;
   };
   addEventListener('scroll', rolar, { passive: true });
   new ResizeObserver(medir).observe(hero);
@@ -221,8 +224,13 @@ async function iniciar() {
     return 1 - (f - 11.8) / 1.8;
   };
 
+  let antes = 0;
   function desenhar(agora) {
     const t = (agora - inicio) / 1000;
+    const dt = antes ? Math.min(0.1, (agora - antes) / 1000) : 0;
+    antes = agora;
+    // a viagem leva ~1,6 s (cada ponto sai na sua hora no shader)
+    linha += Math.sign(alvoLinha - linha) * Math.min(Math.abs(alvoLinha - linha), dt / 1.6);
     const entrada = reduz ? 2 : Math.min(2, t / ENTRADA * 1.6);
     forca += (forcaAlvo - forca) * 0.08;
 
