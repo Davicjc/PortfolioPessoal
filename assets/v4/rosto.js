@@ -10,12 +10,14 @@ import { aoMudar, aparelhoFraco } from './ritmo.js';
 const caixa = document.querySelector('.rosto-3d');
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (caixa) iniciar().catch(() => caixa.classList.remove('rosto-ligado'));
+// sem WebGL (ou se der erro) volta a foto de sempre
+const semRosto = () => { caixa.classList.remove('rosto-ligado'); caixa.classList.add('rosto-sem'); };
+if (caixa) iniciar().then((ok) => { if (ok === false) semRosto(); }).catch(semRosto);
 
 async function iniciar() {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, preserveDrawingBuffer: false, powerPreference: 'low-power' });
-  if (!gl) return;
+  if (!gl) return false;
 
   const img = new Image();
   img.decoding = 'async';
@@ -24,7 +26,7 @@ async function iniciar() {
 
   const celular = matchMedia('(max-width: 820px)').matches;
   const pontos = amostrar(img, celular || aparelhoFraco ? 140 : 210);
-  if (!pontos) return;
+  if (!pontos) return false;
 
   // ---------- shaders ----------
   const vs = `#version 300 es
