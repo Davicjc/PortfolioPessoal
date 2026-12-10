@@ -5,9 +5,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { pixPayload, qrSvg } from '../../assets/v4/qr.js';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+// carimbo de versão pelo conteúdo: arquivo mudou, o navegador baixa de novo
+const ver = (arq) => createHash('sha1').update(readFileSync(join(RAIZ, 'assets/v4', arq))).digest('hex').slice(0, 8);
+const asset = (r, arq) => `${r}assets/v4/${arq}?v=${ver(arq)}`;
 const ler = (f) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', f), 'utf8'));
 const sobre = ler('sobre.json');
 const projetos = ler('projetos.json');
@@ -92,7 +96,7 @@ function pagina({ caminho, titulo, descricao, atual, corpo, scripts = [], imagem
 <link rel="manifest" href="${r}site.webmanifest">
 <link rel="preload" href="${r}assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}assets/v4/v4.css">
+<link rel="stylesheet" href="${asset(r, 'v4.css')}">
 <script>document.documentElement.classList.add('js')</script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
 </head>
@@ -111,8 +115,8 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 ${corpo}
 </main>
 ${semContato ? '' : contato(r)}
-<script type="module" src="${r}assets/v4/site.js"></script>
-${scripts.map((s) => `<script type="module" src="${r}assets/v4/${s}"></script>`).join('\n')}
+<script type="module" src="${asset(r, 'site.js')}"></script>
+${scripts.map((s) => `<script type="module" src="${asset(r, s)}"></script>`).join('\n')}
 ${FOOTER}
 </body>
 </html>
@@ -274,8 +278,8 @@ function home() {
 // ---------- 2. Trabalhos ----------
 function trabalhos() {
   const r = '../';
-  const manchete = projetos.find((p) => p.destaque) || projetos[0];
-  const notas = ['rainbowpub', 'cjctune'].map((id) => porId[id]).filter(Boolean);
+  const manchete = projetos.find((p) => p.manchete) || projetos.find((p) => p.destaque) || projetos[0];
+  const notas = ['nexusatlas', 'rainbowpub', 'cjctune'].filter((id) => id !== manchete.id).slice(0, 2).map((id) => porId[id]).filter(Boolean);
   const contagem = {};
   for (const p of projetos) contagem[p.categoria] = (contagem[p.categoria] || 0) + 1;
   const filtros = [['todos', 'Todos', projetos.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
@@ -330,15 +334,17 @@ function trabalhos() {
         </a>
       </article>`).join('')}
       <aside class="pergunte" aria-labelledby="pergunte-titulo">
-        <h2 id="pergunte-titulo"><img src="${r}fotos/me/davi-360.webp" alt="" width="34" height="34">Pergunte sobre mim</h2>
-        <p class="dica">Projetos, tecnologias, onde trabalho, como me contratar. Respondo com o que está neste site.</p>
-        <div class="conversa" aria-live="polite"></div>
+        <header class="pergunte-topo">
+          <img src="${r}fotos/me/davi-360.webp" alt="" width="40" height="40">
+          <div><h2 id="pergunte-titulo">Pergunte sobre mim</h2><p><span class="online" aria-hidden="true"></span>responde na hora, com o que está neste site</p></div>
+        </header>
+        <div class="conversa" role="log" aria-live="polite"></div>
+        <div class="sugestoes" aria-label="Sugestões de pergunta"></div>
         <form autocomplete="off">
           <label class="pular" for="pergunta">Sua pergunta</label>
-          <input id="pergunta" name="pergunta" type="text" placeholder="Ex.: você faz app?" maxlength="200">
-          <button type="submit" aria-label="Perguntar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <input id="pergunta" name="pergunta" type="text" placeholder="Escreva sua pergunta…" maxlength="200" enterkeyhint="send">
+          <button type="submit" aria-label="Enviar pergunta"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
         </form>
-        <div class="sugestoes"></div>
         <script type="application/json" id="base-pergunte">${JSON.stringify(base).replace(/</g, '\\u003c')}</script>
       </aside>
     </div>

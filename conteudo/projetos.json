@@ -171,43 +171,47 @@
   {
     "id": "rainbowpub",
     "titulo": "Rainbow Pub",
-    "tagline": "Cardápio no celular com pedido da mesa, conferido por GPS, e painel ao vivo para a equipe do bar",
+    "tagline": "A jukebox em que o bar inteiro escolhe a música pelo celular, com mais de 400 pedidos por semana",
     "categoria": "cliente",
     "situacao": "no_ar",
     "ano": "2026",
     "periodo": "nov 2026 — hoje",
     "cliente": "Rainbow Pub",
     "imagem": "fotos/projetos/rainbowpub.webp",
-    "contexto": "Num bar cheio, o pedido se perde entre a mesa e o balcão, e um cardápio online que aceita pedido de qualquer lugar vira porta aberta para trote. Quem pede está no celular, muitas vezes no 4G fraco de dentro do bar, e não vai instalar aplicativo nenhum.",
-    "descricao": "Sistema de atendimento de um bar no Centro de Uberlândia. O cliente abre o cardápio no celular, monta a comanda e pede da mesa; o pedido ganha número e mostra o andamento ao vivo (recebido, preparando, pronto, entregue). No balcão, a equipe recebe os pedidos em tempo real com alerta sonoro, liga e desliga o recebimento, cuida do cardápio e dos preços e fecha a noite com relatório.",
-    "impacto": "O pedido sai da mesa direto para o balcão, com número e andamento à vista, e o bar não recebe pedido de quem não está lá.",
-    "papel": "Desenvolvedor do projeto inteiro: conceito visual, cardápio, regras do banco, painel da equipe e publicação.",
+    "contexto": "Num bar cheio, todo mundo quer escolher a música, e o som fica na mão de quem está no balcão. Abrir o Spotify do bar para os clientes é pedir trote: música repetida, zoeira e fila travada. E ninguém vai instalar aplicativo para isso, ainda mais no 4G fraco de dentro do bar.",
+    "descricao": "Sistema de um bar no Centro de Uberlândia, e a parte que mais faz sucesso é a jukebox. O cliente abre a página de música no celular, busca a música e pede da mesa; ela entra numa fila e toca no Spotify do bar, com o que está tocando agora e o que vem a seguir na tela. A equipe controla tudo pelo painel: libera, pede aprovação ou desliga, escolhe se vale o Spotify inteiro ou só as playlists da casa, e bloqueia música, artista ou quem pediu. O mesmo sistema tem o cardápio com pedido da mesa, acompanhado ao vivo até a entrega, e o painel do balcão com alerta sonoro, preços e relatório da noite.",
+    "impacto": "A pista passou a ser do público, sem a equipe perder o controle do som: quem está no bar escolhe a música, e a equipe decide o que toca.",
+    "papel": "Desenvolvedor do projeto inteiro: conceito visual, jukebox com a API do Spotify, servidor no Cloudflare, cardápio, regras do banco, painel da equipe e publicação.",
     "decisoes": [
       {
-        "titulo": "GPS conferido duas vezes",
-        "texto": "O navegador mede a distância até o bar e as regras do Firestore conferem de novo se a posição está dentro da área do bar. Pedido feito de longe é recusado pelo próprio banco, não só pela tela."
+        "titulo": "Uma fila própria, uma música por vez no Spotify",
+        "texto": "A API do Spotify não deixa tirar música da fila. Por isso a fila de verdade fica num banco próprio e só a próxima vai para o Spotify, com trava para nunca mandar duas ao mesmo tempo. A equipe tira ou bloqueia antes de tocar, a playlist da casa segue no fundo e a fila zera sozinha todo dia."
       },
       {
-        "titulo": "Tempo real que aguenta 4G fraco",
-        "texto": "Tudo escuta o banco ao vivo, com cache local nas páginas públicas: o cardápio não some quando o sinal cai e o pedido aparece no painel sem ninguém atualizar a página. O painel se reconecta sozinho e mostra se está ao vivo."
+        "titulo": "Só pede quem está no bar",
+        "texto": "A posição é conferida no servidor, não só na tela, e há verificação contra robôs. Cada pedido leva o nome de quem pediu, tem intervalo mínimo entre um pedido e outro e limite de músicas do mesmo artista. O mesmo GPS protege o cardápio: pedido feito de longe é recusado pelo próprio banco."
       },
       {
-        "titulo": "Feito para quem está no bar",
-        "texto": "Uma categoria por vez, botões grandes e escritos, pedido em dois passos e o número do pedido bem grande no fim."
+        "titulo": "Noite cheia sem estourar a cota",
+        "texto": "Buscas e o que está tocando ficam guardados num banco no próprio servidor, e toda música já pedida vira acervo local. Se o Spotify limitar as buscas numa noite cheia, o pedido continua funcionando pelo acervo, sem a tela travar."
       },
       {
-        "titulo": "O sistema é do bar",
-        "texto": "O Firebase fica na conta da dona, o painel só abre para a equipe cadastrada e o pagamento continua no balcão, como sempre foi."
+        "titulo": "O sistema é do bar, e custa zero",
+        "texto": "Tudo roda no plano grátis do Cloudflare e do Firebase, na conta da própria dona. A chave do Spotify nunca vai para o navegador, o painel só abre para a equipe cadastrada e o pagamento continua no balcão, como sempre foi."
       }
     ],
     "metricas": [
       {
-        "valor": "2",
-        "rotulo": "conferências da posição: no navegador e no banco"
+        "valor": "400+",
+        "rotulo": "pedidos de música por semana"
       },
       {
-        "valor": "4",
-        "rotulo": "etapas do pedido acompanhadas ao vivo"
+        "valor": "1",
+        "rotulo": "música por vez enviada ao Spotify, com a fila no controle da equipe"
+      },
+      {
+        "valor": "R$ 0",
+        "rotulo": "de servidor: tudo no plano grátis, na conta do bar"
       },
       {
         "valor": "0",
@@ -216,14 +220,36 @@
     ],
     "stack": [
       "JavaScript",
+      "Spotify Web API",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Cloudflare Turnstile",
       "Firebase Auth",
       "Firestore",
-      "Firestore Rules",
       "Geolocation API",
       "Cloudflare Pages"
     ],
-    "demo": "https://rainbowpub.cjc.pics/",
-    "destaque": false
+    "demo": "https://rainbowpub.cjc.pics/musica/",
+    "destaque": true,
+    "manchete": true,
+    "galeria": [
+      {
+        "src": "fotos/projetos/rainbowpub/pedir.webp",
+        "legenda": "Busca no Spotify, pede da mesa e vê o que vem a seguir"
+      },
+      {
+        "src": "fotos/projetos/rainbowpub/guia.webp",
+        "legenda": "O combinado da noite, lido uma vez antes de escolher, e o que está tocando agora"
+      },
+      {
+        "src": "fotos/projetos/rainbowpub/cardapio.webp",
+        "legenda": "Cardápio no celular: a entrada do bar e uma categoria por vez"
+      },
+      {
+        "src": "fotos/projetos/rainbowpub/painel.webp",
+        "legenda": "Painel da equipe com os pedidos ao vivo (dados fictícios)"
+      }
+    ]
   },
   {
     "id": "cjctune",

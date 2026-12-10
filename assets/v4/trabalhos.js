@@ -90,21 +90,36 @@ function responder(pergunta) {
   return `Essa eu não sei responder por aqui. Me pergunta direto no <a href="https://wa.me/5534993336186">WhatsApp</a> ou no <a href="mailto:contato@davicjc.com">e-mail</a> que eu respondo.`;
 }
 
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rolar = () => conversa.scrollTo({ top: conversa.scrollHeight, behavior: reduz ? 'auto' : 'smooth' });
 function mensagem(quem, conteudo) {
   const m = document.createElement('div');
   m.className = 'msg ' + quem;
   if (quem === 'voce') m.textContent = conteudo; else m.innerHTML = conteudo;
   conversa.append(m);
-  conversa.scrollTop = conversa.scrollHeight;
+  rolar();
+  return m;
 }
+let ocupado = false;
 function perguntar(texto) {
   texto = texto.trim();
-  if (!texto) return;
+  if (!texto || ocupado) return;
+  ocupado = true;
   mensagem('voce', texto);
   campo.value = '';
-  setTimeout(() => mensagem('davi', responder(texto)), 260);
+  // depois da primeira pergunta as sugestões viram uma fileira que desliza, sem empurrar o chat
+  sugestoes.classList.add('compacta');
+  for (const b of sugestoes.querySelectorAll('button')) if (b.textContent === texto) b.remove();
+  const digitando = mensagem('davi digitando', '<i></i><i></i><i></i>');
+  digitando.setAttribute('aria-label', 'Davi está digitando');
+  setTimeout(() => {
+    digitando.remove();
+    mensagem('davi', responder(texto));
+    ocupado = false;
+  }, reduz ? 0 : 520 + Math.min(500, texto.length * 6));
 }
 form.addEventListener('submit', (e) => { e.preventDefault(); perguntar(campo.value); });
+mensagem('davi', 'Oi! Pode perguntar dos meus projetos, das tecnologias que eu uso, de onde trabalho ou de como me contratar.');
 for (const s of base.sugestoes) {
   const b = document.createElement('button');
   b.type = 'button';
