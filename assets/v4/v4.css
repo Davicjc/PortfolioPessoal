@@ -146,6 +146,8 @@ main { padding-top: 68px; }
 
 .hero-texto { grid-area: texto; align-self: end; }
 .hero .fatos { grid-area: fatos; align-self: start; }
+/* no computador o topo ocupa a tela inteira, com o conteúdo centrado na altura */
+@media (min-width: 821px) { .hero { min-height: 100svh; display: grid; align-content: center; } }
 .retrato { grid-area: retrato; position: relative; justify-self: center; width: min(100%, 360px); }
 .retrato .moldura {
   background: var(--cartao); padding: 12px 12px 18px; border-radius: 22px; transform: rotate(2.4deg);
