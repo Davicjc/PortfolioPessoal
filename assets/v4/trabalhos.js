@@ -87,7 +87,7 @@ function responder(pergunta) {
     return `Uso ${escapa(rotulo.get(t) || t)}, sim. Estes projetos usam: <ul>${lista.map((p) => `<li>${linkProj(p)} · ${escapa(p.l)}</li>`).join('')}</ul>`;
   }
   if (melhor) return html(melhor.resposta);
-  return `Essa eu não sei responder por aqui. Me pergunta direto no <a href="https://wa.me/5534993336186">WhatsApp</a> ou no <a href="mailto:contato@davicjc.com">e-mail</a> que eu respondo.`;
+  return `Essa eu não sei responder por aqui. Me pergunta direto no <a href="mailto:contato@davicjc.com">e-mail</a> que eu respondo.`;
 }
 
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;

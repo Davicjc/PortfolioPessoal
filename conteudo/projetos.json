@@ -169,6 +169,61 @@
     "destaque": true
   },
   {
+    "id": "giro",
+    "titulo": "Giro",
+    "tagline": "Gestão das catracas dos clientes da Audicom, da etiqueta QR ao relatório",
+    "categoria": "corporativo",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "cliente": "Audicom Telecom",
+    "imagem": "fotos/projetos/giro.webp",
+    "contexto": "As manutenções de catraca eram controladas pelas Rondas, um módulo do Audicom Hub que não identificava cada equipamento nem guardava o histórico por aparelho. Era difícil saber o que já tinha sido trocado e quando.",
+    "descricao": "Sistema para cadastrar e manter as catracas instaladas nos clientes da Audicom. Cada catraca ganha um código próprio e uma etiqueta QR em PDF. Em campo, o técnico escaneia, registra o atendimento com fotos e peças trocadas, e o gestor tira relatórios em PDF ou planilha. O cliente acompanha a própria empresa e abre ocorrências.",
+    "impacto": "Cada catraca tem histórico próprio, o técnico registra o atendimento no local mesmo sem sinal, e o cliente vê o que foi feito sem precisar ligar.",
+    "papel": "Criador e único desenvolvedor: produto, interface, regras de segurança, testes automatizados e vídeo tutorial.",
+    "decisoes": [
+      {
+        "titulo": "Um código próprio para cada catraca",
+        "texto": "Cada catraca nasce com um código de 6 caracteres, sem letras que se confundem, que vira a etiqueta QR. O número de série real é associado depois, em campo, e pode mudar sem quebrar o histórico."
+      },
+      {
+        "titulo": "Permissões nas regras do banco",
+        "texto": "Master, funcionário e cliente têm papéis definidos nas regras do Firestore, cobertas por 23 testes automatizados. A interface só esconde botões; quem protege os dados é o banco."
+      },
+      {
+        "titulo": "Funciona sem sinal",
+        "texto": "O Firestore guarda os atendimentos no aparelho e sincroniza quando a internet volta, porque catraca costuma ficar em lugar com sinal fraco."
+      }
+    ],
+    "stack": [
+      "JavaScript",
+      "Firebase",
+      "Firestore Rules",
+      "jsPDF",
+      "Cloudflare Pages"
+    ],
+    "nota_demo": "Telas com dados fictícios.",
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/giro/atendimento.webp",
+        "legenda": "Registro do atendimento: tipo, estado da catraca, peças trocadas e fotos"
+      },
+      {
+        "src": "fotos/projetos/giro/etiquetas.webp",
+        "legenda": "Etiquetas QR em PDF, em três tamanhos, para colar em cada catraca"
+      },
+      {
+        "src": "fotos/projetos/giro/relatorios.webp",
+        "legenda": "Relatórios por período, empresa e local, em PDF ou planilha"
+      },
+      {
+        "src": "fotos/projetos/giro/celular.webp",
+        "legenda": "No celular do técnico: início, ficha da catraca e registro em campo"
+      }
+    ]
+  },
+  {
     "id": "rainbowpub",
     "titulo": "Rainbow Pub",
     "tagline": "A jukebox em que o bar inteiro escolhe a música pelo celular, com mais de 400 pedidos por semana",
@@ -252,6 +307,47 @@
     ]
   },
   {
+    "id": "cards2u",
+    "titulo": "CARDS 2U",
+    "tagline": "Identidade visual completa e site para uma fabricante de cartões comanda",
+    "categoria": "cliente",
+    "situacao": "desenvolvimento",
+    "ano": "2026",
+    "cliente": "CARDS 2U",
+    "imagem": "fotos/projetos/cards2u.webp",
+    "contexto": "A CARDS 2U vendia com uma tabela antiga em PDF e um logo gerado por IA, sem arquivo vetorial nem regras de uso. Cada material saía com uma cara diferente.",
+    "descricao": "Identidade visual criada para a CARDS 2U, fabricante de cartões comanda: logotipo em versões positiva, negativa e monocromática, manual de marca, papel timbrado e a tabela de preços para parceiros, com os seis modelos de cartão ilustrados. O site da marca, com um cartão em 3D e um configurador de pedido, está em fase final.",
+    "impacto": "A marca passou a ter um padrão único: logo vetorial pronto para a gráfica, manual com cores, tipografia e usos proibidos, e uma tabela de parceiros que explica a tecnologia de cada cartão.",
+    "papel": "Identidade visual, manual de marca, papelaria, tabela comercial e desenvolvimento do site.",
+    "stack": [
+      "Identidade visual",
+      "SVG",
+      "HTML5",
+      "CSS",
+      "JavaScript",
+      "Cloudflare Pages"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/cards2u/configurador.webp",
+        "legenda": "Configurador do cartão: cor, chip, acabamento e numeração"
+      },
+      {
+        "src": "fotos/projetos/cards2u/manual.webp",
+        "legenda": "Capa do manual de identidade visual"
+      },
+      {
+        "src": "fotos/projetos/cards2u/versoes.webp",
+        "legenda": "As versões do logo previstas no manual"
+      },
+      {
+        "src": "fotos/projetos/cards2u/celular.webp",
+        "legenda": "O site no celular"
+      }
+    ]
+  },
+  {
     "id": "cjctune",
     "titulo": "CJC Tune",
     "tagline": "Equalizador e efeitos para todo o som do Linux, com cara de app de Mac",
@@ -310,7 +406,25 @@
     ],
     "demo": "https://tune.cjc.pics/",
     "repo": "https://github.com/Davicjc/cjc-tune",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/cjctune/equalizador.webp",
+        "legenda": "Equalizador de 10 bandas com curva ao vivo e predefinições"
+      },
+      {
+        "src": "fotos/projetos/cjctune/efeitos.webp",
+        "legenda": "Efeitos: clareza, ambiência, graves e realce para fone ou caixa"
+      },
+      {
+        "src": "fotos/projetos/cjctune/saida.webp",
+        "legenda": "Saída virtual: cada programa toca pelo CJC Tune sem configurar nada"
+      },
+      {
+        "src": "fotos/projetos/cjctune/celular.webp",
+        "legenda": "O site no celular"
+      }
+    ]
   },
   {
     "id": "fxsound",
@@ -394,6 +508,49 @@
       {
         "rotulo": "Projeto do Rahul",
         "url": "https://github.com/Raul909/FXSound_For_Linux"
+      }
+    ]
+  },
+  {
+    "id": "toquepad",
+    "titulo": "ToquePad Linux",
+    "tagline": "O celular vira um controle de Xbox 360 sem fio no Linux, direto do navegador",
+    "categoria": "open-source",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/toquepad.webp",
+    "repo": "https://github.com/Davicjc/toquepad-linux",
+    "contexto": "Os apps que transformam o celular em controle para PC ou só têm servidor para Windows, ou cobram e limitam o tempo de uso. Os projetos abertos eram só para Android ou estavam parados.",
+    "descricao": "O celular abre uma página pelo QR code e vira um controle completo, com analógicos, gatilhos e multitoque. No PC, um servidor em Python cria um controle virtual com a identidade de fábrica do Xbox 360, então jogos, Steam e emuladores reconhecem sem nenhuma configuração. Até quatro celulares jogam ao mesmo tempo.",
+    "impacto": "Aberto e gratuito, funciona até no iPhone pelo Safari, sem instalar nada no celular.",
+    "papel": "Criador e mantenedor.",
+    "decisoes": [
+      {
+        "titulo": "Um controle que o sistema já conhece",
+        "texto": "O dispositivo virtual usa o mesmo ID do controle de Xbox 360 com fio (045e:028e). O SDL o reconhece como controle de Xbox e nenhum jogo precisa ser configurado."
+      },
+      {
+        "titulo": "Nunca deixa botão preso",
+        "texto": "Se o celular bloquear, sair da página ou a rede cair, o servidor solta todos os botões em 1,5 segundo."
+      }
+    ],
+    "stack": [
+      "Python",
+      "aiohttp",
+      "evdev",
+      "uinput",
+      "WebSocket",
+      "JavaScript"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/toquepad/jogando.webp",
+        "legenda": "Vários dedos ao mesmo tempo: analógico, A e gatilho direito"
+      },
+      {
+        "src": "fotos/projetos/toquepad/controle.webp",
+        "legenda": "O controle completo no navegador do celular, sem app"
       }
     ]
   },
@@ -685,7 +842,25 @@
     ],
     "demo": "https://davicjc.github.io/ROAs-Monitor-Status/",
     "repo": "https://github.com/Davicjc/ROAs-Monitor-Status",
-    "destaque": true
+    "destaque": true,
+    "galeria": [
+      {
+        "src": "fotos/projetos/roasmonitor/recursos.webp",
+        "legenda": "Console interativo, bot no Telegram e alertas instantâneos"
+      },
+      {
+        "src": "fotos/projetos/roasmonitor/api.webp",
+        "legenda": "Duas fontes de validação: a API pública do RIPEstat ou um Routinator local"
+      },
+      {
+        "src": "fotos/projetos/roasmonitor/comandos.webp",
+        "legenda": "Comandos do console e do bot do Telegram"
+      },
+      {
+        "src": "fotos/projetos/roasmonitor/celular.webp",
+        "legenda": "A página do projeto no celular"
+      }
+    ]
   },
   {
     "id": "ecolyra",
@@ -737,7 +912,25 @@
       "WebView2"
     ],
     "repo": "https://github.com/Davicjc/Ecolyra",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/ecolyra/musica.webp",
+        "legenda": "A letra completa da música, traduzida linha a linha"
+      },
+      {
+        "src": "fotos/projetos/ecolyra/busca.webp",
+        "legenda": "Busca de músicas na plataforma"
+      },
+      {
+        "src": "fotos/projetos/ecolyra/post.webp",
+        "legenda": "Um trecho da letra vira post para compartilhar"
+      },
+      {
+        "src": "fotos/projetos/ecolyra/overlay.webp",
+        "legenda": "O overlay que fica por cima de qualquer janela no Windows"
+      }
+    ]
   },
   {
     "id": "facesafety",
@@ -830,7 +1023,25 @@
       "Firebase"
     ],
     "demo": "https://davicjc.github.io/InstitutoElora/",
-    "destaque": true
+    "destaque": true,
+    "galeria": [
+      {
+        "src": "fotos/projetos/elora/filosofia.webp",
+        "legenda": "A filosofia do instituto, com os quatro pilares do atendimento"
+      },
+      {
+        "src": "fotos/projetos/elora/protocolos.webp",
+        "legenda": "Protocolos em destaque, com valor de referência e duração"
+      },
+      {
+        "src": "fotos/projetos/elora/ambiente.webp",
+        "legenda": "O espaço da clínica apresentado em fotos"
+      },
+      {
+        "src": "fotos/projetos/elora/celular.webp",
+        "legenda": "No celular: abertura, filosofia e pilares"
+      }
+    ]
   },
   {
     "id": "alpa",
@@ -874,6 +1085,40 @@
     "destaque": false
   },
   {
+    "id": "brunofilho",
+    "titulo": "Bruno Filho",
+    "tagline": "Portfólio de um estrategista de marketing, com vídeos dos projetos",
+    "categoria": "cliente",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "cliente": "Bruno Filho",
+    "imagem": "fotos/projetos/brunofilho.webp",
+    "demo": "https://davicjc.github.io/BrunoFilhoPortifolio/",
+    "descricao": "Site de apresentação do Bruno Filho, estrategista de marketing e posicionamento. Mostra as três frentes de trabalho dele, os bastidores do processo criativo em vídeo, a agência Creation com manifesto e cases, e uma página de projeto.",
+    "impacto": "Um endereço próprio para enviar a clientes, com os vídeos de portfólio organizados num só lugar.",
+    "papel": "Design e desenvolvimento a partir do briefing do cliente.",
+    "stack": [
+      "HTML5",
+      "CSS",
+      "JavaScript"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/brunofilho/sobre.webp",
+        "legenda": "Quem é o Bruno e as frentes de atuação"
+      },
+      {
+        "src": "fotos/projetos/brunofilho/bastidores.webp",
+        "legenda": "As páginas, os bastidores em vídeo e o contato"
+      },
+      {
+        "src": "fotos/projetos/brunofilho/celular.webp",
+        "legenda": "O site no celular"
+      }
+    ]
+  },
+  {
     "id": "cooperbant",
     "titulo": "Cooperbant",
     "tagline": "Novo site e painel de conteúdo de uma cooperativa de crédito",
@@ -893,8 +1138,22 @@
       "Cloudflare Pages",
       "Turnstile"
     ],
-    "demo": "https://davicjc.github.io/Site_Cooperbant/",
-    "destaque": false
+    "demo": "https://cooperbant.com.br/",
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/cooperbant/historia.webp",
+        "legenda": "A história da cooperativa e os números que ela tem para mostrar"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/como-funciona.webp",
+        "legenda": "Como o dinheiro circula na cooperativa, passo a passo"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/celular.webp",
+        "legenda": "O site no celular"
+      }
+    ]
   },
   {
     "id": "diariodoverdao",
@@ -916,7 +1175,25 @@
       "Cloudflare Pages Functions"
     ],
     "demo": "https://davicjc.github.io/DiarioDoVerdao/",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/diariodoverdao/manchete.webp",
+        "legenda": "A edição do dia, com manchete e as histórias em destaque"
+      },
+      {
+        "src": "fotos/projetos/diariodoverdao/arquivo.webp",
+        "legenda": "O arquivo de todas as histórias, filtrado por tema"
+      },
+      {
+        "src": "fotos/projetos/diariodoverdao/linha-do-tempo.webp",
+        "legenda": "A linha do tempo do clube, lance a lance desde 1922"
+      },
+      {
+        "src": "fotos/projetos/diariodoverdao/celular.webp",
+        "legenda": "No celular: abertura, manchete e histórias"
+      }
+    ]
   },
   {
     "id": "uec",
@@ -938,7 +1215,25 @@
       "CSS3"
     ],
     "demo": "https://davicjc.github.io/UberlandiaEsporte/",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/uec/placar.webp",
+        "legenda": "O placar de LED do Sabiá como vitrine do clube"
+      },
+      {
+        "src": "fotos/projetos/uec/noticias.webp",
+        "legenda": "Notícias e o aniversário de 104 anos"
+      },
+      {
+        "src": "fotos/projetos/uec/clube.webp",
+        "legenda": "O que é do clube: patrimônio e espaços"
+      },
+      {
+        "src": "fotos/projetos/uec/celular.webp",
+        "legenda": "No celular: abertura, placar e notícias"
+      }
+    ]
   },
   {
     "id": "socioverdao",
@@ -958,8 +1253,22 @@
       "CSS3",
       "PWA"
     ],
-    "demo": "https://davicjc.github.io/SocioVerdao/",
-    "destaque": false
+    "demo": "https://socioverdao.cjc.pics/",
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/socioverdao/inicio.webp",
+        "legenda": "O início do sócio: situação do título, carteirinha e o que fazer agora"
+      },
+      {
+        "src": "fotos/projetos/socioverdao/dia-de-jogo.webp",
+        "legenda": "Dia de jogo: ingresso, como chegar e escalação"
+      },
+      {
+        "src": "fotos/projetos/socioverdao/contas.webp",
+        "legenda": "As contas do clube abertas para o sócio, por período"
+      }
+    ]
   },
   {
     "id": "cotabar",
@@ -1030,7 +1339,25 @@
       "Canvas"
     ],
     "repo": "https://github.com/Davicjc/extensao-verso",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/verso/substituir.webp",
+        "legenda": "Modo substituir: a tradução no lugar da letra original"
+      },
+      {
+        "src": "fotos/projetos/verso/popup.webp",
+        "legenda": "O popup com idioma, modo de exibição e atalhos"
+      },
+      {
+        "src": "fotos/projetos/verso/selecionar.webp",
+        "legenda": "Selecionar trechos da letra para compartilhar"
+      },
+      {
+        "src": "fotos/projetos/verso/post.webp",
+        "legenda": "O trecho escolhido vira imagem pronta para story ou post"
+      }
+    ]
   },
   {
     "id": "banda",
@@ -1067,7 +1394,17 @@
       "systemd"
     ],
     "repo": "https://github.com/Davicjc/banda-monitor",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/banda/janela.webp",
+        "legenda": "Quanto cada programa baixa e envia, ao vivo"
+      },
+      {
+        "src": "fotos/projetos/banda/configuracoes.webp",
+        "legenda": "Configurações de alertas, limites e histórico"
+      }
+    ]
   },
   {
     "id": "audicomtecnologia",
@@ -1088,7 +1425,17 @@
       "Firebase"
     ],
     "demo": "https://davicjc.github.io/AudicomTecnologia/",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/audicomtecnologia/catraca-3d.webp",
+        "legenda": "A catraca em 3D na abertura, que gira e se desmonta conforme a rolagem"
+      },
+      {
+        "src": "fotos/projetos/audicomtecnologia/catalogo.webp",
+        "legenda": "O catálogo de produtos, filtrado por marca, tipo e busca"
+      }
+    ]
   },
   {
     "id": "audicomtelecom",
@@ -1108,7 +1455,25 @@
       "JavaScript"
     ],
     "demo": "https://audicomtelecom.com.br/",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/audicomtelecom/historia.webp",
+        "legenda": "Nossa história, missão, valores e visão"
+      },
+      {
+        "src": "fotos/projetos/audicomtelecom/produtos.webp",
+        "legenda": "Os principais produtos em cartões que giram"
+      },
+      {
+        "src": "fotos/projetos/audicomtelecom/diferenciais.webp",
+        "legenda": "Os diferenciais da rede, sobre o céu de constelações do site"
+      },
+      {
+        "src": "fotos/projetos/audicomtelecom/celular.webp",
+        "legenda": "O site no celular"
+      }
+    ]
   },
   {
     "id": "quizturma",
@@ -1128,7 +1493,26 @@
       "Firebase",
       "Firestore Rules"
     ],
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/quizturma/entrar.webp",
+        "legenda": "A entrada: PIN da sala no telão, nome e avatar da equipe"
+      },
+      {
+        "src": "fotos/projetos/quizturma/acertos.webp",
+        "legenda": "Depois do jogo, os acertos por pergunta mostram o que a turma não aprendeu"
+      },
+      {
+        "src": "fotos/projetos/quizturma/celular.webp",
+        "legenda": "No celular do aluno: entrar, responder e o pódio"
+      },
+      {
+        "src": "fotos/projetos/quizturma/resultado.webp",
+        "legenda": "O cartão de resultado que cada equipe recebe no fim"
+      }
+    ],
+    "nota_demo": "Telas com equipes e perguntas de exemplo."
   },
   {
     "id": "gestorapi",
@@ -1147,7 +1531,22 @@
       "Cloudflare Workers",
       "Firestore Rules"
     ],
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/gestorapi/clientes.webp",
+        "legenda": "Cada cliente com o seu token: copiar, bloquear o acesso ou cortar a comunicação na hora"
+      },
+      {
+        "src": "fotos/projetos/gestorapi/cadastro.webp",
+        "legenda": "O cadastro de uma API nova, com tokens espelhados e quatro formatos de configuração"
+      },
+      {
+        "src": "fotos/projetos/gestorapi/celular.webp",
+        "legenda": "O painel no celular"
+      }
+    ],
+    "nota_demo": "Telas com clientes e chaves fictícios."
   },
   {
     "id": "footer",
@@ -1168,7 +1567,25 @@
     ],
     "demo": "https://footer.davicjc.com/",
     "repo": "https://github.com/Davicjc/FooterDavicjc",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/footer/card.webp",
+        "legenda": "Um clique no selo abre o cartão, sem sair do site do cliente"
+      },
+      {
+        "src": "fotos/projetos/footer/detalhe.webp",
+        "legenda": "O cartão de perto: portfólio, \"buy me a coffee\" e contato"
+      },
+      {
+        "src": "fotos/projetos/footer/teste.webp",
+        "legenda": "A página de teste: o mesmo selo em fundo claro, escuro e com CSS agressivo"
+      },
+      {
+        "src": "fotos/projetos/footer/celular.webp",
+        "legenda": "No celular, fechado e aberto"
+      }
+    ]
   },
   {
     "id": "ddwilber",
@@ -1189,74 +1606,23 @@
       "GitHub Pages",
       "Google Analytics"
     ],
-    "demo": "https://davicjc.github.io/PortifolioDDWilber/",
+    "demo": "https://ddwilber.cjc.pics/",
     "repo": "https://github.com/Davicjc/PortifolioDDWilber",
-    "destaque": false
-  },
-  {
-    "id": "sanctorum",
-    "titulo": "Grupo Sanctorum",
-    "tagline": "Landing page de contabilidade com visual de alto padrão",
-    "categoria": "cliente",
-    "situacao": "aguardando",
-    "ano": "2026",
-    "cliente": "Grupo Sanctorum",
-    "imagem": "fotos/projetos/sanctorum.webp",
-    "descricao": "Landing page do Grupo Sanctorum, contabilidade em Uberlândia. Apresenta seis competências (contábil, fiscal, DP, BPO financeiro, legalização e recuperação de tributos), explica a recuperação de PIS/COFINS monofásico no Simples Nacional e leva o visitante direto ao WhatsApp. Visual escuro e dourado, com um cristal como símbolo.",
-    "impacto": "Dá ao escritório uma porta de entrada sofisticada, focada em gerar contato.",
-    "papel": "Design e desenvolvimento da página",
-    "stack": [
-      "HTML5",
-      "CSS3",
-      "JavaScript"
-    ],
-    "demo": "https://davicjc.github.io/Pagina_Sanctorum/",
-    "destaque": false
-  },
-  {
-    "id": "capile",
-    "titulo": "Capilé Drinks",
-    "tagline": "Cardápio interativo e painel de gestão para bar de drinks autorais",
-    "categoria": "cliente",
-    "situacao": "aguardando",
-    "ano": "2026",
-    "cliente": "Capilé Drinks",
-    "imagem": "fotos/projetos/capile.webp",
-    "descricao": "O bar anotava pedidos e controlava o cardápio manualmente, sem registro de vendas. O sistema entrega um cardápio mobile em que o cliente monta o pedido pelo celular, com carrinho e checkout, e um painel administrativo com CRUD do cardápio, aprovação de pedidos e gráficos de faturamento. Persistência em LocalStorage, sem backend para operar.",
-    "impacto": "Substitui a anotação manual de pedidos por autoatendimento e dá ao dono visibilidade de vendas sem exigir servidor.",
-    "papel": "Desenvolvedor único: interface, modelo de dados em LocalStorage e painel administrativo",
-    "stack": [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "LocalStorage",
-      "Chart.js"
-    ],
-    "demo": "https://davicjc.github.io/CapileSite/",
-    "repo": "https://github.com/Davicjc/CapileSite",
-    "destaque": false
-  },
-  {
-    "id": "barbearia",
-    "titulo": "Barbearia Soares",
-    "tagline": "Site de vitrine para barbearia local, em HTML e CSS puros",
-    "categoria": "cliente",
-    "situacao": "aguardando",
-    "ano": "2026",
-    "cliente": "Barbearia Soares",
-    "imagem": "fotos/projetos/barbearia.webp",
-    "descricao": "Site de apresentação para uma barbearia local, entregue como demo para um cliente real. A página é escrita apenas em HTML e CSS, sem framework nem etapa de build: carrega rápido no celular, roda em qualquer hospedagem estática e cada ajuste de conteúdo é uma edição direta na marcação.",
-    "impacto": "Dá ao negócio uma vitrine própria na web, com custo de hospedagem e manutenção próximo de zero.",
-    "papel": "Desenvolvedor front-end responsável por layout, marcação e entrega ao cliente",
-    "stack": [
-      "HTML5",
-      "CSS3",
-      "Git",
-      "GitHub"
-    ],
-    "demo": "https://davicjc.github.io/BarbeariaSoares/",
-    "repo": "https://github.com/Davicjc/BarbeariaSoares",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/ddwilber/sobre.webp",
+        "legenda": "Quem é o Dennis, com os números da carreira"
+      },
+      {
+        "src": "fotos/projetos/ddwilber/trajetoria.webp",
+        "legenda": "A trajetória profissional em linha do tempo"
+      },
+      {
+        "src": "fotos/projetos/ddwilber/celular.webp",
+        "legenda": "No celular: abertura, números e contato"
+      }
+    ]
   },
   {
     "id": "audicomreuniao",
@@ -1277,7 +1643,18 @@
     ],
     "demo": "https://davicjc.github.io/AudicomSiteReuniao/",
     "repo": "",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/audicomreuniao/em-reuniao.webp",
+        "legenda": "Um toque no selo e a sala passa para \"em reunião\"; o nome do cliente se edita direto na tela"
+      },
+      {
+        "src": "fotos/projetos/audicomreuniao/configuracoes.webp",
+        "legenda": "Espaço duas vezes abre as configurações: cada parte da tela liga e desliga"
+      }
+    ],
+    "nota_demo": "Data, cliente e Wi-Fi fictícios nas telas."
   },
   {
     "id": "qrcodeaudicom",
@@ -1298,7 +1675,58 @@
     ],
     "demo": "https://davicjc.github.io/QRCodeAudicomSite/",
     "repo": "",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/qrcodeaudicom/celular.webp",
+        "legenda": "No celular, onde o QR Code abre: vendas, central, suporte e teste de velocidade"
+      }
+    ]
+  },
+  {
+    "id": "confra",
+    "titulo": "Confra Audicom",
+    "tagline": "Convite digital da confraternização, com dependentes e convite numerado",
+    "categoria": "corporativo",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "cliente": "Audicom Telecom",
+    "imagem": "fotos/projetos/confra.webp",
+    "descricao": "Página de convite da confraternização de fim de ano da Audicom. O funcionário coloca o nome, adiciona dependentes, confirma presença e baixa o convite em imagem com o número da inscrição. Um painel com senha mostra a lista e permite editar os dados do evento.",
+    "impacto": "A organização da festa recebeu a lista de convidados pronta, sem planilha e sem nome repetido.",
+    "papel": "Desenvolvimento completo: página, painel e regras de segurança.",
+    "decisoes": [
+      {
+        "titulo": "Numeração sem repetir",
+        "texto": "O número da inscrição avança dentro da mesma transação que grava o convidado, então dois cadastros ao mesmo tempo nunca recebem o mesmo número."
+      }
+    ],
+    "stack": [
+      "JavaScript",
+      "Firebase",
+      "Firestore Rules",
+      "Cloudflare Workers"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/confra/inscricao.webp",
+        "legenda": "O funcionário coloca o nome e adiciona os dependentes, marcando quem é menor"
+      },
+      {
+        "src": "fotos/projetos/confra/confirmado.webp",
+        "legenda": "Presença confirmada: carimbo com o número da inscrição e QR Code para a entrada"
+      },
+      {
+        "src": "fotos/projetos/confra/painel.webp",
+        "legenda": "O painel da organização: inscritos, dependentes, quem já entrou e os dados do evento"
+      },
+      {
+        "src": "fotos/projetos/confra/celular.webp",
+        "legenda": "No celular, do convite à confirmação"
+      }
+    ],
+    "nota_demo": "Telas com evento e convidados fictícios."
   },
   {
     "id": "patricia",
@@ -1322,6 +1750,153 @@
     ],
     "demo": "https://davicjc.github.io/PatriciaMouraLashDesign/",
     "repo": "https://github.com/Davicjc/PatriciaMouraLashDesign",
-    "destaque": false
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/patricia/sobre.webp",
+        "legenda": "Quem é a Patricia, contado em anotações à mão"
+      },
+      {
+        "src": "fotos/projetos/patricia/proposito.webp",
+        "legenda": "O propósito do estúdio"
+      },
+      {
+        "src": "fotos/projetos/patricia/catalogo.webp",
+        "legenda": "O catálogo de técnicas, com preço e manutenção"
+      },
+      {
+        "src": "fotos/projetos/patricia/celular.webp",
+        "legenda": "No celular: abertura, sobre e catálogo"
+      }
+    ]
+  },
+  {
+    "id": "redepessoal",
+    "titulo": "Rede pessoal",
+    "tagline": "O servidor e a rede que eu montei e mantenho em casa",
+    "categoria": "pessoal",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/redepessoal.webp",
+    "descricao": "Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com bloqueio de anúncios e a Skyhazy, uma IA que conhece a casa e responde sobre ela. Na frente de tudo fica um MikroTik com VPN WireGuard, rede de visitas isolada e alertas no Telegram.",
+    "papel": "Tudo: hardware, rede, containers, páginas e automações.",
+    "stack": [
+      "Proxmox",
+      "Linux",
+      "MikroTik RouterOS",
+      "WireGuard",
+      "Prometheus",
+      "Grafana",
+      "nginx",
+      "Python",
+      "FastAPI"
+    ],
+    "destaque": false,
+    "linha": [
+      {
+        "src": "fotos/projetos/redepessoal/hub.webp",
+        "titulo": "Ninho, a central da casa",
+        "texto": "A página inicial do servidor: cada serviço num cartão com a tela ao vivo e uma busca no topo. Só abre em casa ou pela VPN."
+      },
+      {
+        "src": "fotos/projetos/redepessoal/rede.webp",
+        "titulo": "A rede, da fibra ao container",
+        "texto": "O MikroTik na frente, o mini PC com Proxmox e 13 containers, cada um com o seu endereço e o atalho para entrar nele."
+      },
+      {
+        "src": "fotos/projetos/redepessoal/dispositivos.webp",
+        "titulo": "Tudo o que está ligado",
+        "texto": "O estado de cada aparelho da casa, do PC ao Xbox e às lâmpadas, atualizado a cada minuto, com o histórico do que aconteceu na rede."
+      },
+      {
+        "src": "fotos/projetos/redepessoal/backups.webp",
+        "titulo": "Backups que eu confiro",
+        "texto": "Todos os repositórios do GitHub copiados toda madrugada, cópias semanais guardadas à parte e o histórico de cada execução."
+      },
+      {
+        "src": "fotos/projetos/redepessoal/minecraft.webp",
+        "titulo": "Servidores de jogo com painel",
+        "texto": "Minecraft Bedrock e Terraria em containers próprios, com painel para liberar amigos, ver quem tentou entrar e controlar o mundo."
+      }
+    ]
+  },
+  {
+    "id": "fitia",
+    "titulo": "FitAI",
+    "tagline": "A câmera do computador vira personal trainer: reconhece o exercício e conta as repetições",
+    "categoria": "pessoal",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/fitia.webp",
+    "descricao": "Aplicação web que acompanha um treino pela câmera. O MediaPipe Pose encontra 33 pontos do corpo, o sistema calcula os ângulos das articulações, identifica o exercício, conta as repetições e dá uma nota para a execução, com dicas em português. Um boneco em 3D demonstra cada movimento, e dá para gravar um exercício novo para ele passar a reconhecer.",
+    "impacto": "Roda inteiro no navegador, sem instalar nada e sem enviar o vídeo para servidor: a análise acontece no próprio computador.",
+    "papel": "Idealização e desenvolvimento: visão computacional, lógica de contagem, 3D e interface.",
+    "stack": [
+      "JavaScript",
+      "MediaPipe",
+      "Three.js",
+      "Firebase"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/fitia/treino.webp",
+        "legenda": "O treino em andamento: o esqueleto detectado conta cada polichinelo e mede a forma"
+      },
+      {
+        "src": "fotos/projetos/fitia/contagem.webp",
+        "legenda": "A cada repetição sobe a contagem, a precisão e a pontuação"
+      },
+      {
+        "src": "fotos/projetos/fitia/plano.webp",
+        "legenda": "O treino do dia, montado a partir do perfil"
+      },
+      {
+        "src": "fotos/projetos/fitia/demonstracao.webp",
+        "legenda": "Antes de cada exercício, um boneco 3D mostra o movimento"
+      },
+      {
+        "src": "fotos/projetos/fitia/relatorio.webp",
+        "legenda": "O relatório no fim: repetições, qualidade, pontos e conquistas"
+      },
+      {
+        "src": "fotos/projetos/fitia/biblioteca.webp",
+        "legenda": "A biblioteca de exercícios, com filtro por casa e academia"
+      }
+    ],
+    "nota_demo": "Nas telas de treino, a câmera recebe uma simulação: um voluntário desenhado fazendo polichinelo. A contagem e a nota são do sistema de verdade."
+  },
+  {
+    "id": "cronologia",
+    "titulo": "Cronologia Pokémon",
+    "tagline": "Guia da ordem para assistir o anime Pokémon: temporadas, filmes e especiais",
+    "categoria": "pessoal",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/cronologia.webp",
+    "demo": "https://davicjc.github.io/CronologiaPokemon/",
+    "descricao": "Guia interativo com a ordem cronológica do universo Pokémon no anime: temporadas, filmes, especiais e OVAs, da Liga Índigo até Horizontes. Tema escuro com as cores da série, partículas animadas no fundo e navegação rápida para achar qualquer temporada.",
+    "impacto": "Resolve a dúvida de quem quer começar ou voltar à série e não sabe a ordem.",
+    "papel": "Projeto pessoal: pesquisa, design e desenvolvimento.",
+    "stack": [
+      "HTML5",
+      "CSS",
+      "JavaScript"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/cronologia/temporadas.webp",
+        "legenda": "Cada geração com as temporadas, filmes e especiais na ordem"
+      },
+      {
+        "src": "fotos/projetos/cronologia/filmes.webp",
+        "legenda": "Os filmes encaixados entre as temporadas, com marcador de assistido"
+      },
+      {
+        "src": "fotos/projetos/cronologia/celular.webp",
+        "legenda": "No celular"
+      }
+    ]
   }
 ]

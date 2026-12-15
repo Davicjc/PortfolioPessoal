@@ -569,7 +569,7 @@
    "id": "cli-12",
    "nome": "Dennis Wilber",
    "ordem": 12,
-   "site": "https://davicjc.github.io/PortifolioDDWilber/"
+   "site": "https://ddwilber.cjc.pics/"
   },
   {
    "_atualizado": "2026-09-11T01:11:30.016827Z",
@@ -633,16 +633,6 @@
    "rotulo_pt": "orcid",
    "url": "https://orcid.org/0009-0005-8485-455X",
    "valor": "0009-0005-8485-455X"
-  },
-  {
-   "_atualizado": "2026-09-20T17:19:39.599909Z",
-   "id": "ct-whatsapp",
-   "ordem": 2,
-   "publicado": true,
-   "rotulo_en": "whatsapp",
-   "rotulo_pt": "whatsapp",
-   "url": "https://wa.me/5534993336186",
-   "valor": "+55 34 99333-6186"
   }
  ],
  "depoimentos": [
@@ -1568,7 +1558,7 @@
    "ativo": true,
    "categoria": "cliente",
    "cliente": "Cooperbant",
-   "demo": "https://davicjc.github.io/Site_Cooperbant/",
+   "demo": "https://cooperbant.com.br/",
    "descricao_en": "Full rebuild of the website and admin panel of Cooperbant, a credit union for bank workers in the Triângulo Mineiro region. Server-rendered public site (Cloudflare Pages Functions) and a CMS for the team to update copy, banners, news, files and galleries, with a real-time database and a spam-protected contact form.",
    "descricao_pt": "Reconstrução completa do site e do painel da Cooperbant, cooperativa de crédito dos bancários do Triângulo Mineiro. Site público com páginas renderizadas no servidor (Cloudflare Pages Functions) e um CMS para a equipe atualizar textos, banners, notícias, arquivos e galerias, com banco em tempo real e formulário protegido contra spam.",
    "destaque": false,
@@ -1660,7 +1650,7 @@
    "ativo": false,
    "categoria": "cliente",
    "cliente": "Dennis Wilber",
-   "demo": "https://davicjc.github.io/PortifolioDDWilber/",
+   "demo": "https://ddwilber.cjc.pics/",
    "descricao_en": "Dennis needed a web presence of his own that presented his sales career in one consolidated place for the people who decide promotions. I built a single-page site in plain HTML, CSS and JavaScript, covering his career path, skills and contact. There is no backend: the form serializes its fields into a WhatsApp deep link, keeping hosting static and replies immediate.",
    "descricao_pt": "Dennis precisava de uma presença própria na web que apresentasse sua trajetória comercial de forma consolidada a quem decide promoções. Construí um site de página única em HTML, CSS e JavaScript puro, com seções de carreira, competências e contato. Sem backend: o formulário serializa os campos em um deep link do WhatsApp, mantendo hospedagem estática e resposta imediata.",
    "destaque": false,
@@ -3015,7 +3005,7 @@
    "ativo": true,
    "categoria": "cliente",
    "cliente": "Uberlândia Esporte Clube",
-   "demo": "https://davicjc.github.io/SocioVerdao/",
+   "demo": "https://socioverdao.cjc.pics/",
    "descricao_en": "A demo with fictitious data: an Apple Wallet-style member card with a QR code that changes every 30 seconds, each player's performance, the club's balance sheet, member proposals that force the board to respond once they reach 5% support, and assemblies with face-confirmed voting.",
    "descricao_pt": "Demonstração com dados fictícios: credencial no estilo Apple Wallet com QR que muda a cada 30 segundos, desempenho de cada jogador, balanço do clube, projetos dos sócios que obrigam a Diretoria a responder quando atingem 5% de apoio e assembleia com voto confirmado pelo rosto.",
    "destaque": false,

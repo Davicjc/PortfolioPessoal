@@ -5,10 +5,11 @@
   "cargo": "Desenvolvedor full stack",
   "local": "Uberlândia, MG",
   "saudacao": "Oi, eu sou o Davi.",
-  "lead": "Faço sites e sistemas do começo ao fim — da tela ao servidor — e cuido da rede de um provedor de internet. Gosto de coisa que funciona bem e é gostosa de usar.",
+  "lead": "Prazer! Sou full stack: crio sistemas, sites e apps, e gosto de ir fundo em visão computacional, 3D com WebGL, redes, eBPF no kernel do Linux e IA.\nTem um desafio aí? Me conta.",
   "resumo": [
-    "Trabalho como programador na Audicom Telecom, um provedor de internet aqui de Uberlândia. Lá eu faço os sistemas que a equipe usa todo dia e também mexo na rede: roteadores, servidores, monitoramento. Por isso os meus sistemas já nascem pensando onde vão rodar.",
-    "Fora da empresa, faço sites e plataformas para gente de verdade: clínica de estética, bar, cooperativa de crédito, clube de futebol, professor. Termino Sistemas de Informação na Uniube em dezembro de 2026."
+    "Sou programador na Audicom Telecom, um provedor de internet aqui de Uberlândia. Entrei no suporte e, em poucos meses, já estava criando os sistemas que a operação inteira usa todo dia.",
+    "Fora de lá, faço sites e sistemas para clínica, bar, cooperativa de crédito e clube de futebol. E quando bate a curiosidade, eu construo: já fiz equalizador em Rust, monitor de rede em eBPF, extensão que traduz o Spotify e meus próprios agentes de IA, rodando num servidor aqui em casa.",
+    "Ah, e termino Sistemas de Informação na Uniube em dezembro de 2026."
   ],
   "fatos": [
     {
@@ -31,6 +32,7 @@
   "trajetoria": [
     {
       "empresa": "Audicom Telecom",
+      "logo": "fotos/empresas/audicom.webp",
       "cargo": "Programador Júnior",
       "periodo": "jul 2026 — hoje",
       "texto": "Desenvolvo os sistemas internos da operação — o NexusAtlas, o Audicom Hub, o teste de velocidade próprio e as ferramentas de monitoramento de OSPF/BFD, RPKI e POPs — e administro servidores VMware ESXi, túneis WireGuard e equipamentos MikroTik, Cisco, Ubiquiti e Datacom, monitorados em Grafana e Zabbix. Sigo ajudando a supervisionar as equipes de NOC, HelpDesk e CGR.",
@@ -39,33 +41,37 @@
     },
     {
       "empresa": "Audicom Telecom",
-      "cargo": "Atendente de Suporte — atuando como Desenvolvedor Full Stack, Técnico de Redes e Vice Supervisor",
+      "logo": "fotos/empresas/audicom.webp",
+      "cargo": "Analista de Suporte, atuando como Desenvolvedor Full Stack, Técnico de Redes e Vice Supervisor",
       "periodo": "set 2025 — jul 2026",
       "texto": "Entrei no suporte e, em poucos meses, passei a desenvolver os sistemas internos, integrar biometria e reconhecimento facial ao controle de acesso por catracas e cuidar da infraestrutura de rede. Implantei um LMS com login único via SSO (SAML/OIDC) e ajudei a supervisionar NOC, HelpDesk e CGR.",
       "progressao": "Suporte → Desenvolvimento → Supervisão",
       "atual": false
     },
     {
-      "empresa": "Algar Telecom",
-      "cargo": "Gerente de Relacionamento Empresarial Bilíngue (Analista de Suporte Computacional)",
-      "periodo": "dez 2023 — jun 2025",
-      "texto": "Atendi em inglês o segmento de atacado da operadora, com clientes internacionais como Verizon, BT e China Telecom. Conduzi incidentes críticos de conectividade até a resolução e acompanhei a infraestrutura desses clientes em Grafana e Zabbix.",
-      "progressao": "Atendente → Time Premium → Atacado · Gerência Empresarial",
-      "atual": false
-    },
-    {
-      "empresa": "Callink · operação Bradesco",
-      "cargo": "Agente de Atendimento · SAC Alô Bradesco",
-      "periodo": "out — dez 2023",
-      "texto": "Atendimento a clientes da operação Bradesco, usando técnicas de sondagem para entender e resolver demandas complexas.",
+      "empresa": "Web pra Você · negócio próprio",
+      "logo": "fotos/empresas/wpv.webp",
+      "cargo": "Fundador e Desenvolvedor Web",
+      "periodo": "ago 2025 — mai 2026",
+      "texto": "Criação de sites para pequenas e médias empresas, cuidando de proposta, design, desenvolvimento e publicação. O negócio foi encerrado.",
       "progressao": "",
       "atual": false
     },
     {
-      "empresa": "Web pra Você · negócio próprio",
-      "cargo": "Fundador e Desenvolvedor Web",
-      "periodo": "2023 — encerrado",
-      "texto": "Criação de sites para pequenas e médias empresas, cuidando de proposta, design, desenvolvimento e publicação. O negócio foi encerrado.",
+      "empresa": "Algar Telecom",
+      "logo": "fotos/empresas/algar.webp",
+      "cargo": "Gerente de Relacionamento Empresarial Bilíngue (Analista de Suporte Computacional)",
+      "periodo": "dez 2023 — jun 2025",
+      "texto": "Atendi em inglês o segmento de atacado da operadora, com clientes internacionais como Verizon, BT e China Telecom. Conduzi incidentes críticos de conectividade até a resolução e acompanhei a infraestrutura desses clientes em Grafana e Zabbix.",
+      "progressao": "Analista → Time Premium → Atacado · Gerência Empresarial",
+      "atual": false
+    },
+    {
+      "empresa": "Callink · operação Bradesco",
+      "logo": "fotos/empresas/callink.webp",
+      "cargo": "Analista de Atendimento · SAC Alô Bradesco",
+      "periodo": "out — dez 2023",
+      "texto": "Atendimento a clientes da operação Bradesco, usando técnicas de sondagem para entender e resolver demandas complexas.",
       "progressao": "",
       "atual": false
     }
@@ -447,11 +453,6 @@
       "rotulo": "E-mail",
       "valor": "contato@davicjc.com",
       "url": "mailto:contato@davicjc.com"
-    },
-    {
-      "rotulo": "WhatsApp",
-      "valor": "(34) 99333-6186",
-      "url": "https://wa.me/5534993336186"
     },
     {
       "rotulo": "GitHub",

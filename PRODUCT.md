@@ -49,7 +49,7 @@ A single engineer who writes the application software, integrates physical turns
 - 30+ real projects documented in the Firestore content and `fotos/projetos/*.webp`.
 - 24+ verified certificates in `certificados/`.
 - 5 real colleague and client testimonials in `fotos/sobremimterceiros/`.
-- Contact channels: `contato@davicjc.com`, `+55 34 99333-6186`, `github.com/Davicjc`, `linkedin.com/in/davicjc`.
+- Contact channels: `contato@davicjc.com`, `github.com/Davicjc`, `linkedin.com/in/davicjc`.
 
 ## Product Principles
 

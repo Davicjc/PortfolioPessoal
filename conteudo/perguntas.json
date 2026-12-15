@@ -42,8 +42,8 @@
       "resposta": "O que mais me orgulha é o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>: a operação da Audicom usa todo dia para agenda dos técnicos, mapa em tempo real e assinatura do cliente, no navegador, no Windows e no Android. Tem 63 mil linhas, e custa uns R$ 1 de nuvem por mês."
     },
     {
-      "chaves": ["contato", "whatsapp", "email", "e-mail", "falar com", "telefone", "zap", "linkedin"],
-      "resposta": "Pode me chamar no <a href=\"https://wa.me/5534993336186\">WhatsApp (34) 99333-6186</a> ou no e-mail <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>. Também estou no <a href=\"https://linkedin.com/in/davicjc\">LinkedIn</a>."
+      "chaves": ["contato", "email", "e-mail", "falar com", "telefone", "zap", "linkedin"],
+      "resposta": "Pode me escrever no e-mail <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>. Também estou no <a href=\"https://linkedin.com/in/davicjc\">LinkedIn</a>."
     },
     {
       "chaves": ["open source", "codigo aberto", "github", "contribuicao", "contribui", "fxsound"],
@@ -59,7 +59,7 @@
     },
     {
       "chaves": ["mora", "cidade", "uberlandia", "onde voce e", "de onde", "remoto", "presencial"],
-      "resposta": "Moro em Uberlândia, Minas Gerais. Para projetos de fora, faço tudo a distância: conversa por WhatsApp ou chamada e prévia no ar para você acompanhar."
+      "resposta": "Moro em Uberlândia, Minas Gerais. Para projetos de fora, faço tudo a distância: conversa por e-mail ou chamada e prévia no ar para você acompanhar."
     },
     {
       "chaves": ["ingles", "idioma", "idiomas", "fala ingles", "english"],

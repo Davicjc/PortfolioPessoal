@@ -15,6 +15,7 @@ const asset = (r, arq) => `${r}assets/v4/${arq}?v=${ver(arq)}`;
 const ler = (f) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', f), 'utf8'));
 const sobre = ler('sobre.json');
 const projetos = ler('projetos.json');
+const parceiros = ler('parceiros.json');
 const servicos = ler('servicos.json');
 const cafe = ler('cafe.json');
 const perguntas = ler('perguntas.json');
@@ -32,6 +33,7 @@ const CATEGORIAS = {
   'open-source': { nome: 'Open source', curto: 'open source' },
   produto: { nome: 'Produtos', curto: 'produto' },
   academico: { nome: 'Faculdade', curto: 'faculdade' },
+  pessoal: { nome: 'Projetos pessoais', curto: 'pessoal' },
 };
 const SITUACAO = {
   no_ar: ['No ar', ''],
@@ -138,20 +140,107 @@ function contato(r) {
 </footer>`;
 }
 
+
+// Faixa "Parceiros": marcas que passam devagar; cada uma abre um cartão (dialog) com como foi e os projetos.
+function parceirosSecao() {
+  // "rotulo": logo que é só ícone ganha o nome da empresa escrito ao lado.
+  const marca = (p) => p.logo
+    ? `<img src="${p.logo}" alt="" loading="lazy" decoding="async">${p.rotulo ? `<span class="marca-nome">${esc(p.rotulo)}</span>` : ''}`
+    : `<span class="marca-texto ${p.fonte === 'serif' ? 'serif' : 'display'}">${esc(p.marca || p.nome)}</span>`;
+  const botao = (p, copia) => `<li${copia ? ' aria-hidden="true"' : ''}><button type="button" class="parceiro" data-parceiro="${p.id}"${copia ? ' tabindex="-1"' : ''} aria-label="${esc(p.nome)}: ver como foi">${marca(p)}</button></li>`;
+  // Só entra o que já foi aprovado ou está no ar/em beta: projeto "aguardando" (cliente ainda não aprovou)
+  // ou "abandonado" não aparece, e o parceiro que só tem projetos assim sai da faixa.
+  const visivel = (x) => !['aguardando', 'abandonado'].includes(x.situacao);
+  // "sempre": parceiro que o Davi quer na faixa mesmo com projeto fora do ar.
+  const projsDe = (p) => (p.projetos || []).map((id) => projetos.find((x) => x.id === id)).filter((x) => x && (p.sempre || visivel(x)));
+  const lista = parceiros.parceiros.filter((p) => !(p.projetos || []).length || projsDe(p).length);
+  const cartoes = lista.map((p) => {
+    const projs = projsDe(p);
+    const capa = projs.find((x) => x.imagem);
+    const itens = projs.map((x) => `<li><a href="trabalhos/${x.id}/"${x.imagem ? ` data-foto="${x.imagem}" data-titulo="${esc(x.titulo)}"` : ''}>${x.imagem ? `<img src="${x.imagem.replace(/\.webp$/, '-800.webp')}" onerror="this.onerror=null;this.src='${x.imagem}'" alt="" loading="lazy">` : '<i></i>'}<span><b>${esc(x.titulo)}</b><small>${esc(x.tagline)}</small></span>${SETA}</a></li>`).join('');
+    const vitrine = capa
+      ? `<figure class="cp-vitrine"><img src="${capa.imagem}" alt="Tela do projeto ${esc(capa.titulo)}" class="cp-foto"></figure>`
+      : `<div class="cp-vitrine sem-foto"><div class="cp-logo">${marca(p)}</div></div>`;
+    return `<template id="parceiro-${p.id}">
+      <article class="cartao-parceiro${itens ? '' : ' sem-projetos'}" style="--marca:${esc(p.cor || '#1f1c17')}">
+        ${vitrine}
+        <div class="cp-corpo">
+          <div class="cp-sobre">
+            <header class="cp-cab">
+              ${capa ? `<div class="cp-selo">${marca(p)}</div>` : ''}
+              <div><h3 id="cp-titulo">${esc(p.nome)}</h3><p class="cp-meta">${esc(p.relacao)}<span aria-hidden="true">·</span>${esc(p.quando)}</p></div>
+            </header>
+            <p class="cp-texto">${esc(p.texto)}</p>
+          </div>
+          ${itens ? `<div class="cp-entregas"><h4 class="cp-sub">${projs.length > 1 ? `Projetos <span>${projs.length}</span>` : 'Projeto'}</h4><ul class="cp-projetos">${itens}</ul></div>` : ''}
+        </div>
+      </article>
+    </template>`;
+  }).join('');
+  return `<section class="secao parceiros" aria-labelledby="parceiros-t">
+  <div class="caixa parceiros-cab">
+    <div>
+      <p class="chapeu">parceiros</p>
+      <h2 class="secao-titulo" id="parceiros-t">${esc(parceiros.titulo)}</h2>
+      <p class="secao-sub">${esc(parceiros.sub)}</p>
+    </div>
+    <button type="button" class="ver-grade" aria-pressed="false" aria-controls="trilho-parceiros" aria-label="Ver todas as marcas" title="Ver todas as marcas"><span class="ico-grade" aria-hidden="true">${'<i></i>'.repeat(9)}</span></button>
+  </div>
+  <div class="faixa-marcas">
+    <ul class="trilho" id="trilho-parceiros">${lista.map((p) => botao(p)).join('')}${lista.map((p) => botao(p, true)).join('')}</ul>
+  </div>
+  ${cartoes}
+  <dialog class="dialogo-parceiro" aria-labelledby="cp-titulo">
+    <button type="button" class="cp-fechar" aria-label="Fechar">×</button>
+    <div class="cp-alvo"></div>
+  </dialog>
+</section>`;
+}
+
 // ---------- 1. Sobre mim (home) ----------
 function home() {
   const r = '';
   const fatos = sobre.fatos.map((f) => `<div><dt>${esc(f.rotulo)}</dt><dd>${esc(f.valor)}</dd></div>`).join('');
   const resumo = sobre.resumo.map((p) => `<p>${esc(p)}</p>`).join('');
-  const trajetoria = sobre.trajetoria.map((e) => `<li class="surge">
-      <div class="quando">${esc(e.periodo)}${e.atual ? '<br><span class="agora">agora</span>' : ''}</div>
-      <div>
-        <h3>${esc(e.cargo)}</h3>
-        <div class="onde">${esc(e.empresa)}</div>
-        ${e.progressao ? `<div class="progressao">${esc(e.progressao)}</div>` : ''}
-        <p>${esc(e.texto)}</p>
+  // Trajetória agrupada por empresa: logo e período total na esquerda, cargos (e os degraus dentro de cada um) na direita.
+  const periodo = (t) => esc(t).replace(/\s*—\s*/g, ' – ');
+  const empresas = [];
+  for (const e of sobre.trajetoria) {
+    const ultima = empresas[empresas.length - 1];
+    if (ultima && ultima.empresa === e.empresa) ultima.cargos.push(e);
+    else empresas.push({ empresa: e.empresa, logo: e.logo, cargos: [e] });
+  }
+  const sigla = (nome) => nome.split(/\s+/).filter((w) => /^[A-ZÀ-Ú]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+  const trajetoria = empresas.map((g) => {
+    const fim = g.cargos[0].periodo.split('—').pop().trim();
+    const inicio = g.cargos[g.cargos.length - 1].periodo.split('—')[0].trim();
+    const total = g.cargos.length > 1 ? `${inicio} — ${fim}` : g.cargos[0].periodo;
+    const [nome, detalhe] = g.empresa.split(' · ');
+    const logo = g.logo
+      ? `<img src="${g.logo}" alt="Logo da ${esc(nome)}" loading="lazy" decoding="async">`
+      : `<span aria-hidden="true">${esc(sigla(nome))}</span>`;
+    const cargos = g.cargos.map((c) => {
+      const degraus = c.progressao
+        ? `<ol class="degraus" aria-label="Como foi a evolução">${c.progressao.split('→').map((d, i, a) => `<li${i === a.length - 1 ? ' class="fim"' : ''}>${esc(d.trim())}</li>`).join('')}</ol>`
+        : '';
+      return `<li class="cargo${c.atual ? ' atual' : ''}">
+          <div class="cargo-topo"><h4>${esc(c.cargo)}</h4><span class="quando">${periodo(c.periodo)}</span>${c.atual ? '<span class="agora">agora</span>' : ''}</div>
+          ${degraus}
+          <p>${esc(c.texto)}</p>
+        </li>`;
+    }).join('');
+    return `<li class="empresa surge">
+      <div class="empresa-cab">
+        <div class="empresa-logo${g.logo ? '' : ' sigla'}">${logo}</div>
+        <div>
+          <h3>${esc(nome)}</h3>
+          ${detalhe ? `<div class="empresa-detalhe">${esc(detalhe)}</div>` : ''}
+          <div class="quando">${periodo(total)}</div>
+        </div>
       </div>
-    </li>`).join('');
+      <ol class="cargos">${cargos}</ol>
+    </li>`;
+  }).join('');
 
   const [primeiro, ...resto] = sobre.depoimentos;
   const dep = (d, grande) => {
@@ -186,7 +275,7 @@ function home() {
     <div class="hero-texto">
       <p class="chapeu">${esc(sobre.cargo)} · ${esc(sobre.local)}</p>
       <h1 id="oi">Oi, eu sou o Davi<span class="aceno" aria-hidden="true">.</span></h1>
-      <p class="lead">${esc(sobre.lead)}</p>
+      <p class="lead">${sobre.lead.split('\n').map(esc).join('<br>')}</p>
       <div class="botoes">
         <a class="botao" href="trabalhos/">Ver meus trabalhos ${SETA}</a>
         <a class="botao leve" href="contratar/">Contratar</a>
@@ -215,10 +304,12 @@ function home() {
   <div class="caixa">
     <p class="chapeu">trajetória</p>
     <h2 class="secao-titulo" id="caminho">Por onde eu passei</h2>
-    <p class="secao-sub">Comecei no atendimento, passei pelo suporte e cheguei ao desenvolvimento. Cada lugar me ensinou a ouvir quem usa o sistema.</p>
+    <p class="secao-sub">Passei por suporte, relacionamento com clientes e desenvolvimento. Cada lugar me ensinou a ouvir quem usa o sistema.</p>
     <ol class="linha-tempo">${trajetoria}</ol>
   </div>
 </section>
+
+${parceirosSecao()}
 
 <section class="secao faixa" id="depoimentos" aria-labelledby="dizem">
   <div class="caixa">
@@ -255,7 +346,7 @@ function home() {
       sameAs: ['https://github.com/Davicjc', 'https://linkedin.com/in/davicjc', sobre.orcid],
     },
   };
-  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead, corpo, jsonld, scripts: ['inicio.js', 'rosto.js'], classe: 'tem-hero' });
+  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead.replace(/\s*\n\s*/g, ' '), corpo, jsonld, scripts: ['inicio.js', 'rosto.js', 'parceiros.js'], classe: 'tem-hero' });
 }
 
 // ---------- 2. Trabalhos ----------
@@ -380,6 +471,11 @@ function projeto(p, i) {
       ${links ? `<div class="botoes">${links}</div>` : `<p style="margin:0;color:var(--tinta-3);font-size:15px">Sistema interno ou de cliente: o acesso é restrito, então as telas daqui são o que dá para mostrar.</p>`}
     </aside>`;
 
+  // "linha": página contada em fotos numa linha do tempo que corre para o lado (usada na Rede pessoal)
+  const linha = p.linha?.length ? `<section class="linha-fotos" aria-label="${esc(p.titulo)} em fotos">
+    <p class="lf-dica" aria-hidden="true">arraste para o lado →</p>
+    <ol class="lf-trilho" tabindex="0">${p.linha.map((f, i) => `<li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure>${foto(f.src, f.titulo, r, { sizes: '(max-width: 640px) 86vw, 620px', lazy: i > 1 })}<figcaption><span class="lf-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></figcaption></figure></li>`).join('')}</ol>
+  </section>` : '';
   const galeria = p.galeria?.length ? `<section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       ${p.galeria.map((g) => `<figure>${foto(g.src, g.legenda, r, { sizes: '(max-width: 640px) 100vw, 520px' })}<figcaption>${esc(g.legenda)}</figcaption></figure>`).join('')}
@@ -395,7 +491,7 @@ function projeto(p, i) {
     <div class="assina"><span class="autor"><img src="${r}fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>${minutos(p)} min de leitura</span>${situacao(p)}</div>
   </header>
 </div>
-<figure class="capa-materia">${foto(p.imagem, `Tela do ${p.titulo}`, r, { sizes: '(max-width: 1080px) 100vw, 1040px', lazy: false })}${p.nota_demo ? `<figcaption>${esc(p.nota_demo)}</figcaption>` : ''}</figure>
+${linha || `<figure class="capa-materia">${foto(p.imagem, `Tela do ${p.titulo}`, r, { sizes: '(max-width: 1080px) 100vw, 1040px', lazy: false })}${p.nota_demo ? `<figcaption>${esc(p.nota_demo)}</figcaption>` : ''}</figure>`}
 <article class="estreita materia">
   ${blocos.join('\n  ')}
   ${ficha}
@@ -435,7 +531,7 @@ function contratar() {
     <p class="chapeu">contratar</p>
     <h1>${esc(s.titulo)}</h1>
     <p class="lead">${esc(s.lead)}</p>
-    <div class="botoes"><a class="botao" href="#pedido">Contar o meu projeto ${SETA}</a><a class="botao leve" href="https://wa.me/5534993336186" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    <div class="botoes"><a class="botao" href="#pedido">Contar o meu projeto ${SETA}</a><a class="botao leve" href="mailto:contato@davicjc.com">contato@davicjc.com</a></div>
   </div>
 </section>
 
@@ -457,7 +553,7 @@ function contratar() {
     <div>
       <p class="chapeu">pedido</p>
       <h2 class="secao-titulo" id="conte">Me conta o que você precisa</h2>
-      <p class="secao-sub">Não precisa saber termo técnico. Escreva do seu jeito, e a mensagem sai pronta no WhatsApp ou no e-mail.</p>
+      <p class="secao-sub">Não precisa saber termo técnico. Escreva do seu jeito, e a mensagem sai pronta no seu e-mail.</p>
     </div>
     <form class="formulario" id="form-pedido" novalidate>
       <fieldset class="campo">
@@ -497,9 +593,8 @@ function contratar() {
       </div>
       <p class="erro-form" id="erro-pedido" role="alert" hidden></p>
       <div class="envio">
-        <button class="botao verde" type="submit" data-via="whatsapp">Enviar pelo WhatsApp ${SETA}</button>
-        <button class="botao leve" type="submit" data-via="email">Enviar por e-mail</button>
-        <p class="aviso">Nada fica salvo aqui: o texto abre pronto no seu WhatsApp ou no seu e-mail para você conferir e enviar.</p>
+        <button class="botao verde" type="submit">Enviar por e-mail ${SETA}</button>
+        <p class="aviso">Nada fica salvo aqui: o texto abre pronto no seu e-mail para você conferir e enviar.</p>
       </div>
     </form>
   </div>
@@ -631,6 +726,8 @@ const redirects = [
   '/pedido/ /contratar/ 301',
   '/depoimento/ /#depoimentos 301',
   '/adm/* / 301',
+  // projetos que saíram da vitrine (não aprovados pelo cliente)
+  ...['sanctorum', 'capile', 'barbearia'].flatMap((id) => [`/projetos/${id}/ /trabalhos/ 301`, `/trabalhos/${id}/ /trabalhos/ 301`]),
 ];
 writeFileSync(join(RAIZ, '_redirects'), redirects.join('\n') + '\n');
 
