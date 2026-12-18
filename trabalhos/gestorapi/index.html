@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gestor de API: Cofre de credenciais Firebase de vários clientes, servidas por uma API na Cloudflare","description":"Cada cliente atendido roda sobre um projeto Firebase próprio, e manter essas credenciais espalhadas por arquivos e repositórios torna qualquer troca ou revogação lenta e arriscada. O painel concentra o cadastro e a consulta dessas chaves em uma única interface Master, escrita em HTML, CSS e JavaScript puro, sem framework nem etapa de build.","image":"https://davicjc.com/fotos/projetos/gestorapi.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,25 +48,28 @@
     <p class="chapeu">produto · 2026</p>
     <h1>Gestor de API</h1>
     <p class="linha-fina">Cofre de credenciais Firebase de vários clientes, servidas por uma API na Cloudflare</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao ">No ar</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 5 nov 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/gestorapi.webp" srcset="../../fotos/projetos/gestorapi-800.webp 800w, ../../fotos/projetos/gestorapi.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Gestor de API" width="1200" height="750"><figcaption>Telas com clientes e chaves fictícios.</figcaption></figure>
 <article class="estreita materia">
   <h2>Para que serve</h2><p class="abre">Cada cliente atendido roda sobre um projeto Firebase próprio, e manter essas credenciais espalhadas por arquivos e repositórios torna qualquer troca ou revogação lenta e arriscada. O painel concentra o cadastro e a consulta dessas chaves em uma única interface Master, escrita em HTML, CSS e JavaScript puro, sem framework nem etapa de build.</p>
   <p class="destaque-frase">As credenciais de todos os clientes passaram a ser consultadas e atualizadas em um só lugar, sem depender de arquivos espalhados por repositórios.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">12 funções em 3 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Credenciais</h3><span>5</span></summary><ul><li>Cofre com as credenciais Firebase de cada cliente</li><li>Tipos: Firebase, campos chave e valor, chave liga e desliga e JSON livre</li><li>Token seguro de 20 caracteres para cada API</li><li>URL REST pronta para copiar</li><li>Visualizador de JSON com destaque, dados e resposta ao vivo</li></ul></details><details class="fn-grupo"><summary><h3>Controle</h3><span>5</span></summary><ul><li>Bloquear acesso: suspende a API</li><li>Cortar na API: devolve 403 na hora</li><li>Lixeira</li><li>Bloqueios valem no servidor pelas regras do banco</li><li>Busca em tempo real e barra com online, bloqueadas, cortadas e lixeira</li></ul></details><details class="fn-grupo"><summary><h3>Servir</h3><span>2</span></summary><ul><li>Worker na Cloudflare que entrega a configuração de cada cliente</li><li>Painel no GitHub Pages, sem servidor próprio</li></ul></details></div>
   <h2>O que eu fiz</h2><p>Desenvolvedor único: arquitetura, interface e integração com o Firebase</p>
   <aside class="ficha">
       <dl>
         
         <dt>tipo</dt><dd>Produtos</dd>
-        <dt>situação</dt><dd><span class="situacao ">No ar</span></dd>
+        <dt>último update</dt><dd>5 nov 2026</dd>
         <dt>quando</dt><dd>2026</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>JavaScript</li><li>Firebase</li><li>Cloudflare Workers</li><li>Firestore Rules</li></ul></dd>
       </dl>
       <p style="margin:0;color:var(--tinta-3);font-size:15px">Sistema interno ou de cliente: o acesso é restrito, então as telas daqui são o que dá para mostrar.</p>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/gestorapi/clientes.webp" srcset="../../fotos/projetos/gestorapi/clientes-800.webp 800w, ../../fotos/projetos/gestorapi/clientes.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Cada cliente com o seu token: copiar, bloquear o acesso ou cortar a comunicação na hora" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Cada cliente com o seu token: copiar, bloquear o acesso ou cortar a comunicação na hora</figcaption></figure><figure><img src="../../fotos/projetos/gestorapi/cadastro.webp" srcset="../../fotos/projetos/gestorapi/cadastro-800.webp 800w, ../../fotos/projetos/gestorapi/cadastro.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="O cadastro de uma API nova, com tokens espelhados e quatro formatos de configuração" width="1200" height="750" loading="lazy" decoding="async"><figcaption>O cadastro de uma API nova, com tokens espelhados e quatro formatos de configuração</figcaption></figure><figure><img src="../../fotos/projetos/gestorapi/celular.webp" srcset="../../fotos/projetos/gestorapi/celular-800.webp 800w, ../../fotos/projetos/gestorapi/celular.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="O painel no celular" width="1200" height="750" loading="lazy" decoding="async"><figcaption>O painel no celular</figcaption></figure>
@@ -89,8 +92,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

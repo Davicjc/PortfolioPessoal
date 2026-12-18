@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ROAs Monitor Status: Daemon em Bash que vigia a validade RPKI dos prefixos e alerta no Telegram","description":"Quando um ROA expira ou o serviço de publicação RPKI (como o Krill) falha, os prefixos do ASN passam a ser vistos como Invalid e operadores que validam RPKI param de aceitar as rotas — sem aviso. O daemon consulta a validade de cada prefixo em intervalo configurável, via RIPEstat ou Routinator local, e alerta no Telegram assim que o status sai de Valid.","image":"https://davicjc.com/fotos/projetos/roasmonitor.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,7 +48,7 @@
     <p class="chapeu">open source · 2026</p>
     <h1>ROAs Monitor Status</h1>
     <p class="linha-fina">Daemon em Bash que vigia a validade RPKI dos prefixos e alerta no Telegram</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao ">No ar</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 5 nov 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/roasmonitor.webp" srcset="../../fotos/projetos/roasmonitor-800.webp 800w, ../../fotos/projetos/roasmonitor.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do ROAs Monitor Status" width="1200" height="750"></figure>
@@ -56,6 +56,7 @@
   <h2>Para que serve</h2><p class="abre">Quando um ROA expira ou o serviço de publicação RPKI (como o Krill) falha, os prefixos do ASN passam a ser vistos como Invalid e operadores que validam RPKI param de aceitar as rotas — sem aviso. O daemon consulta a validade de cada prefixo em intervalo configurável, via RIPEstat ou Routinator local, e alerta no Telegram assim que o status sai de Valid.</p>
   <h2>O problema</h2><p>Se um ROA expira ou o servidor RPKI — o Krill, por exemplo — para, os prefixos do ASN passam a ser vistos como Invalid, e os operadores que validam RPKI descartam as rotas sem avisar ninguém. Normalmente quem avisa é o cliente sem internet.</p>
   <p class="destaque-frase">Substitui a descoberta acidental de um ROA inválido, geralmente via reclamação de cliente, por um alerta automático no Telegram no ciclo de verificação seguinte.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">20 funções em 4 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Monitoramento</h3><span>7</span></summary><ul><li>Daemon em Bash que confere a validade RPKI dos prefixos do provedor</li><li>Dois validadores: a API pública do RIPE ou um Routinator local</li><li>Intervalo configurável, 600 s por padrão</li><li>Vários prefixos IPv4 e IPv6 por ASN</li><li>Alerta só quando o estado muda, sem repetir</li><li>Mensagem de OK opcional a cada ciclo</li><li>Log de tudo que foi checado</li></ul></details><details class="fn-grupo"><summary><h3>Console</h3><span>6</span></summary><ul><li>Forçar verificação agora</li><li>Status com tempo no ar, API em uso e contadores</li><li>Pausar e retomar as verificações</li><li>Mudar o intervalo sem reiniciar</li><li>Mensagem de teste ao Telegram</li><li>Recarregar a configuração e listar os prefixos</li></ul></details><details class="fn-grupo"><summary><h3>Bot no Telegram</h3><span>4</span></summary><ul><li>Alerta RPKI com os detalhes do prefixo</li><li>/status, /check, /pause e /resume pelo celular</li><li>/log envia o log dos últimos 7 dias em arquivo</li><li>/logall envia o histórico completo</li></ul></details><details class="fn-grupo"><summary><h3>Instalação</h3><span>3</span></summary><ul><li>Uma configuração em arquivo .env</li><li>Roda em qualquer Linux, sem cron nem timer</li><li>Página com a documentação no ar</li></ul></details></div>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Duas fontes de validação</h3><p>Consulta a RIPEstat pública ou um Routinator local, escolhido na instalação, para a rede não depender de um serviço externo para se vigiar.</p></li><li><h3>Um daemon que conversa</h3><p>Roda com console, prompt de comandos e log ao vivo, e responde no Telegram a /status, /check e /log — sem cron e sem timer do systemd.</p></li><li><h3>Alerta quando muda</h3><p>Avisa quando um prefixo sai de Valid e quando volta, com prefixo e ASN no texto, no ciclo seguinte de verificação.</p></li></ol>
   <h2>Em números</h2><div class="numeros"><div><b>2</b><span>fontes de validação RPKI</span></div><div><b>600 s</b><span>intervalo padrão, configurável</span></div><div><b>0</b><span>dependências de cron ou timer</span></div></div>
   <h2>O que eu fiz</h2><p>Autor e único desenvolvedor, do desenho da lógica de validação ao empacotamento como serviço systemd</p>
@@ -63,13 +64,15 @@
       <dl>
         <dt>para</dt><dd>Audicom Telecom</dd>
         <dt>tipo</dt><dd>Open source</dd>
-        <dt>situação</dt><dd><span class="situacao ">No ar</span></dd>
+        <dt>último update</dt><dd>5 nov 2026</dd>
         <dt>quando</dt><dd>fev 2026 — hoje</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Bash</li><li>RPKI</li><li>Telegram Bot API</li><li>Routinator</li><li>RIPEstat API</li><li>systemd</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao verde" href="https://davicjc.github.io/ROAs-Monitor-Status/" target="_blank" rel="noopener">Ver no ar ↗</a><a class="botao leve" href="https://github.com/Davicjc/ROAs-Monitor-Status" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/roasmonitor/recursos.webp" srcset="../../fotos/projetos/roasmonitor/recursos-800.webp 800w, ../../fotos/projetos/roasmonitor/recursos.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Console interativo, bot no Telegram e alertas instantâneos" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Console interativo, bot no Telegram e alertas instantâneos</figcaption></figure><figure><img src="../../fotos/projetos/roasmonitor/api.webp" srcset="../../fotos/projetos/roasmonitor/api-800.webp 800w, ../../fotos/projetos/roasmonitor/api.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Duas fontes de validação: a API pública do RIPEstat ou um Routinator local" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Duas fontes de validação: a API pública do RIPEstat ou um Routinator local</figcaption></figure><figure><img src="../../fotos/projetos/roasmonitor/comandos.webp" srcset="../../fotos/projetos/roasmonitor/comandos-800.webp 800w, ../../fotos/projetos/roasmonitor/comandos.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Comandos do console e do bot do Telegram" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Comandos do console e do bot do Telegram</figcaption></figure><figure><img src="../../fotos/projetos/roasmonitor/celular.webp" srcset="../../fotos/projetos/roasmonitor/celular-800.webp 800w, ../../fotos/projetos/roasmonitor/celular.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="A página do projeto no celular" width="1200" height="750" loading="lazy" decoding="async"><figcaption>A página do projeto no celular</figcaption></figure>
@@ -92,8 +95,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

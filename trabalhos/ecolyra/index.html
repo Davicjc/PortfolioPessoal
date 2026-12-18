@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ecolyra: Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela","description":"App de Windows que mostra a letra da música que está tocando — traduzida e sincronizada linha a linha — no Spotify, no YouTube ou em qualquer player. Busca por nome ou link, clipe dentro do app e posts em imagem ou vídeo com a música de fundo.","image":"https://davicjc.com/fotos/projetos/ecolyra.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,7 +48,7 @@
     <p class="chapeu">open source · 2026</p>
     <h1>Ecolyra</h1>
     <p class="linha-fina">Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao dev">Em desenvolvimento</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 5 nov 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/ecolyra.webp" srcset="../../fotos/projetos/ecolyra-800.webp 800w, ../../fotos/projetos/ecolyra.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Ecolyra" width="1200" height="750"></figure>
@@ -56,6 +56,7 @@
   <h2>Para que serve</h2><p class="abre">App de Windows que mostra a letra da música que está tocando — traduzida e sincronizada linha a linha — no Spotify, no YouTube ou em qualquer player. Busca por nome ou link, clipe dentro do app e posts em imagem ou vídeo com a música de fundo.</p>
   <h2>O problema</h2><p>Nenhum app fazia o que eu queria: ver a letra traduzida enquanto a música toca, em qualquer player, sem trocar de janela. Então construí um.</p>
   <p class="destaque-frase">Aprender idioma ouvindo música, sem trocar de app nem procurar a letra.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">30 funções em 5 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Letra ao vivo</h3><span>8</span></summary><ul><li>Lê o que está tocando no Windows: Spotify, YouTube e outros players</li><li>Letra sincronizada por cima de qualquer janela, até de jogos</li><li>Tradução linha a linha, com a frase original liga e desliga</li><li>Escuta o áudio para acertar o tempo da letra</li><li>Adiantar ou atrasar a letra em 0,25 s ou 2 s</li><li>Letra completa numa tecla</li><li>Atalhos de teclado para tocar, pausar e trocar de música</li><li>Esconde na bandeja</li></ul></details><details class="fn-grupo"><summary><h3>Busca</h3><span>4</span></summary><ul><li>Cola o link do Spotify, YouTube, YouTube Music, Deezer, Apple Music ou SoundCloud</li><li>Ou digita o nome: resultados do Deezer e do iTunes juntos, sem repetição</li><li>Acha o nome oficial mesmo com título de vídeo bagunçado</li><li>Prefere o álbum original a coletâneas</li></ul></details><details class="fn-grupo"><summary><h3>Plataforma</h3><span>6</span></summary><ul><li>Modo aba única: uma janela com cara de app de música</li><li>Tocando agora, busca e página da música</li><li>Ouvir a versão de estúdio com a letra batendo certinho</li><li>Ver o clipe oficial, com o tempo da letra acertado pelo áudio</li><li>Vídeo vira mini player quando você navega</li><li>Pausa o Spotify ou o YouTube de fora quando começa a tocar</li></ul></details><details class="fn-grupo"><summary><h3>Posts</h3><span>7</span></summary><ul><li>Imagem para postar com o trecho da letra</li><li>5 estilos: vidro fosco, cartão colorido, capa, minimal e degradê</li><li>Formatos Stories, Feed e Quadrado</li><li>Post em vídeo MP4 com a música de fundo</li><li>Cada linha acende quando é cantada</li><li>Trecho ajustável e fade de 0 a 6 s</li><li>Ouvir o trecho antes de exportar</li></ul></details><details class="fn-grupo"><summary><h3>App</h3><span>5</span></summary><ul><li>Atualização automática: baixa, confere, instala e reinicia</li><li>Instalador para Windows</li><li>Servidor local só para o próprio PC, com token por sessão</li><li>Impressão do som enviada ao Shazam, nunca o áudio</li><li>Reconhecimento por voz rodando no próprio PC</li></ul></details></div>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Sincronizar escutando</h3><p>Clipes têm introdução e cenas, então o tempo do player não bate com a letra. O Ecolyra escuta o áudio (Shazam) e acerta a posição sozinho — no teste, 0,2 s de diferença.</p></li><li><h3>Qualquer player</h3><p>Título, artista, posição e capa vêm dos controles de mídia do Windows, então funciona com Spotify, YouTube, Deezer, VLC e o que mais estiver tocando.</p></li><li><h3>Atualização que o antivírus não estranha</h3><p>Sem .exe: baixa a release do GitHub, confere o SHA-256, compila o código novo antes de trocar, troca de forma atômica, guarda a versão anterior e espera a música acabar para reiniciar.</p></li></ol>
   <h2>Em números</h2><div class="numeros"><div><b>0,2 s</b><span>de erro de sincronia, medido pelo áudio</span></div><div><b>6</b><span>plataformas aceitas por link</span></div><div><b>SHA-256</b><span>conferido em toda atualização</span></div></div>
   <h2>O que eu fiz</h2><p>Projeto pessoal, do zero: ideia, código e distribuição</p>
@@ -63,13 +64,15 @@
       <dl>
         
         <dt>tipo</dt><dd>Open source</dd>
-        <dt>situação</dt><dd><span class="situacao dev">Em desenvolvimento</span></dd>
+        <dt>último update</dt><dd>5 nov 2026</dd>
         <dt>quando</dt><dd>out 2026 — hoje</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Python</li><li>Tkinter</li><li>Shazam</li><li>yt-dlp</li><li>FFmpeg</li><li>WebView2</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao leve" href="https://github.com/Davicjc/Ecolyra" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/ecolyra/musica.webp" srcset="../../fotos/projetos/ecolyra/musica-800.webp 800w, ../../fotos/projetos/ecolyra/musica.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="A letra completa da música, traduzida linha a linha" width="1200" height="750" loading="lazy" decoding="async"><figcaption>A letra completa da música, traduzida linha a linha</figcaption></figure><figure><img src="../../fotos/projetos/ecolyra/busca.webp" srcset="../../fotos/projetos/ecolyra/busca-800.webp 800w, ../../fotos/projetos/ecolyra/busca.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Busca de músicas na plataforma" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Busca de músicas na plataforma</figcaption></figure><figure><img src="../../fotos/projetos/ecolyra/post.webp" srcset="../../fotos/projetos/ecolyra/post-800.webp 800w, ../../fotos/projetos/ecolyra/post.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Um trecho da letra vira post para compartilhar" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Um trecho da letra vira post para compartilhar</figcaption></figure><figure><img src="../../fotos/projetos/ecolyra/overlay.webp" srcset="../../fotos/projetos/ecolyra/overlay-800.webp 800w, ../../fotos/projetos/ecolyra/overlay.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="O overlay que fica por cima de qualquer janela no Windows" width="1200" height="750" loading="lazy" decoding="async"><figcaption>O overlay que fica por cima de qualquer janela no Windows</figcaption></figure>
@@ -92,8 +95,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

@@ -7,13 +7,13 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6f1e7">
 <title>Rede pessoal · Trabalhos de Davi Castro</title>
-<meta name="description" content="O servidor e a rede que eu montei e mantenho em casa. Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com b">
+<meta name="description" content="O servidor, a rede e os sistemas que eu criei para a minha casa. Um mini PC com Proxmox virou o servidor da casa, e em cima dele eu fui criando os sistemas que faltavam: uma central para abrir tudo, uma IA que conhece a casa, uma memória que todas as minhas IAs compartilham, um cofre para as chaves ">
 <link rel="canonical" href="https://davicjc.com/trabalhos/redepessoal/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Davi Castro">
 <meta property="og:title" content="Rede pessoal · Trabalhos de Davi Castro">
-<meta property="og:description" content="O servidor e a rede que eu montei e mantenho em casa. Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com b">
+<meta property="og:description" content="O servidor, a rede e os sistemas que eu criei para a minha casa. Um mini PC com Proxmox virou o servidor da casa, e em cima dele eu fui criando os sistemas que faltavam: uma central para abrir tudo, uma IA que conhece a casa, uma memória que todas as minhas IAs compartilham, um cofre para as chaves ">
 <meta property="og:url" content="https://davicjc.com/trabalhos/redepessoal/">
 <meta property="og:image" content="https://davicjc.com/fotos/projetos/redepessoal.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,9 +25,9 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rede pessoal: O servidor e a rede que eu montei e mantenho em casa","description":"Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com bloqueio de anúncios e a Skyhazy, uma IA que conhece a casa e responde sobre ela. Na frente de tudo fica um MikroTik com VPN WireGuard, rede de visitas isolada e alertas no Telegram.","image":"https://davicjc.com/fotos/projetos/redepessoal.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rede pessoal: O servidor, a rede e os sistemas que eu criei para a minha casa","description":"Um mini PC com Proxmox virou o servidor da casa, e em cima dele eu fui criando os sistemas que faltavam: uma central para abrir tudo, uma IA que conhece a casa, uma memória que todas as minhas IAs compartilham, um cofre para as chaves de API, backups que eu confiro e servidores de jogo com painel. Na frente de tudo fica um MikroTik com VPN, rede de visitas isolada e DNS próprio. Abaixo, cada sistema e o que ele faz.","image":"https://davicjc.com/fotos/projetos/redepessoal.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -47,28 +47,110 @@
   <header class="materia-topo">
     <p class="chapeu">pessoal · 2026</p>
     <h1>Rede pessoal</h1>
-    <p class="linha-fina">O servidor e a rede que eu montei e mantenho em casa</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao ">No ar</span></div>
+    <p class="linha-fina">O servidor, a rede e os sistemas que eu criei para a minha casa</p>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>5 min de leitura</span><span class="situacao">atualizado em 16 dez 2026</span></div>
   </header>
 </div>
-<section class="linha-fotos" aria-label="Rede pessoal em fotos">
-    <p class="lf-dica" aria-hidden="true">arraste para o lado →</p>
-    <ol class="lf-trilho" tabindex="0"><li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure><img src="../../fotos/projetos/redepessoal/hub.webp" srcset="../../fotos/projetos/redepessoal/hub-800.webp 800w, ../../fotos/projetos/redepessoal/hub.webp 1200w" sizes="(max-width: 640px) 86vw, 620px" alt="Ninho, a central da casa" width="1200" height="750"><figcaption><span class="lf-n">01</span><b>Ninho, a central da casa</b><span>A página inicial do servidor: cada serviço num cartão com a tela ao vivo e uma busca no topo. Só abre em casa ou pela VPN.</span></figcaption></figure></li><li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure><img src="../../fotos/projetos/redepessoal/rede.webp" srcset="../../fotos/projetos/redepessoal/rede-800.webp 800w, ../../fotos/projetos/redepessoal/rede.webp 1200w" sizes="(max-width: 640px) 86vw, 620px" alt="A rede, da fibra ao container" width="1200" height="750"><figcaption><span class="lf-n">02</span><b>A rede, da fibra ao container</b><span>O MikroTik na frente, o mini PC com Proxmox e 13 containers, cada um com o seu endereço e o atalho para entrar nele.</span></figcaption></figure></li><li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure><img src="../../fotos/projetos/redepessoal/dispositivos.webp" srcset="../../fotos/projetos/redepessoal/dispositivos-800.webp 800w, ../../fotos/projetos/redepessoal/dispositivos.webp 1200w" sizes="(max-width: 640px) 86vw, 620px" alt="Tudo o que está ligado" width="1200" height="750" loading="lazy" decoding="async"><figcaption><span class="lf-n">03</span><b>Tudo o que está ligado</b><span>O estado de cada aparelho da casa, do PC ao Xbox e às lâmpadas, atualizado a cada minuto, com o histórico do que aconteceu na rede.</span></figcaption></figure></li><li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure><img src="../../fotos/projetos/redepessoal/backups.webp" srcset="../../fotos/projetos/redepessoal/backups-800.webp 800w, ../../fotos/projetos/redepessoal/backups.webp 1200w" sizes="(max-width: 640px) 86vw, 620px" alt="Backups que eu confiro" width="1200" height="750" loading="lazy" decoding="async"><figcaption><span class="lf-n">04</span><b>Backups que eu confiro</b><span>Todos os repositórios do GitHub copiados toda madrugada, cópias semanais guardadas à parte e o histórico de cada execução.</span></figcaption></figure></li><li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure><img src="../../fotos/projetos/redepessoal/minecraft.webp" srcset="../../fotos/projetos/redepessoal/minecraft-800.webp 800w, ../../fotos/projetos/redepessoal/minecraft.webp 1200w" sizes="(max-width: 640px) 86vw, 620px" alt="Servidores de jogo com painel" width="1200" height="750" loading="lazy" decoding="async"><figcaption><span class="lf-n">05</span><b>Servidores de jogo com painel</b><span>Minecraft Bedrock e Terraria em containers próprios, com painel para liberar amigos, ver quem tentou entrar e controlar o mundo.</span></figcaption></figure></li></ol>
-  </section>
+<figure class="capa-materia"><img src="../../fotos/projetos/redepessoal.webp" srcset="../../fotos/projetos/redepessoal-800.webp 800w, ../../fotos/projetos/redepessoal.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Rede pessoal" width="1200" height="750"></figure>
 <article class="estreita materia">
-  <h2>Para que serve</h2><p class="abre">Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com bloqueio de anúncios e a Skyhazy, uma IA que conhece a casa e responde sobre ela. Na frente de tudo fica um MikroTik com VPN WireGuard, rede de visitas isolada e alertas no Telegram.</p>
-  <h2>O que eu fiz</h2><p>Tudo: hardware, rede, containers, páginas e automações.</p>
-  <aside class="ficha">
+  <h2>Para que serve</h2><p class="abre">Um mini PC com Proxmox virou o servidor da casa, e em cima dele eu fui criando os sistemas que faltavam: uma central para abrir tudo, uma IA que conhece a casa, uma memória que todas as minhas IAs compartilham, um cofre para as chaves de API, backups que eu confiro e servidores de jogo com painel. Na frente de tudo fica um MikroTik com VPN, rede de visitas isolada e DNS próprio. Abaixo, cada sistema e o que ele faz.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">38 funções em 8 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Ninho</h3><span>4</span></summary><ul><li>Um cartão por serviço com a tela ao vivo</li><li>Busca no topo</li><li>Barra fixa com CPU, memória, alertas e quem está jogando</li><li>Só abre em casa, pela VPN ou por túnel com login</li></ul></details><details class="fn-grupo"><summary><h3>Rede</h3><span>6</span></summary><ul><li>MikroTik na frente com internet, VPN e rede de visitas</li><li>VPN WireGuard que liga sozinha no notebook fora de casa</li><li>Rede de visitas isolada do resto</li><li>DNS próprio bloqueando anúncios e rastreadores</li><li>Endereço dinâmico com nome fixo</li><li>Proxmox com um container por sistema</li></ul></details><details class="fn-grupo"><summary><h3>Monitoramento</h3><span>5</span></summary><ul><li>Estado de cada aparelho da casa a cada minuto</li><li>Histórico do que entrou e saiu da rede</li><li>Prometheus e Grafana medindo o servidor</li><li>9 alertas no Telegram, com aviso quando resolve</li><li>Resumo da noite todo dia às 8h</li></ul></details><details class="fn-grupo"><summary><h3>Skyhazy</h3><span>5</span></summary><ul><li>Conversa sobre a casa e os projetos, só lendo</li><li>Consulta servidor, monitoramento, GitHub e memória antes de responder</li><li>Modo voz: chama Sky e dá para interromper</li><li>3D que muda de cor com o estado da casa</li><li>IA reserva e modelo local quando a internet cai</li></ul></details><details class="fn-grupo"><summary><h3>Memória das IAs</h3><span>5</span></summary><ul><li>Claude, Gemini e Skyhazy na mesma memória</li><li>Registro diário do que mudou em cada projeto</li><li>Pendências por projeto, riscadas só com o meu ok</li><li>Sugestões do que guardar aprovadas com um clique</li><li>Refino automático a cada 3 dias</li></ul></details><details class="fn-grupo"><summary><h3>Central de Conexões</h3><span>4</span></summary><ul><li>Todas as chaves e tokens fora do código</li><li>Teste de cada conexão a cada hora</li><li>Ordem das IAs com reservas</li><li>Cada sistema com token próprio e permissão mínima</li></ul></details><details class="fn-grupo"><summary><h3>Backups</h3><span>5</span></summary><ul><li>GitHub inteiro copiado toda madrugada</li><li>Containers salvos pelo Proxmox</li><li>Cópia semanal separada da diária</li><li>NAS criptografado</li><li>Histórico de cada execução e métrica no Grafana</li></ul></details><details class="fn-grupo"><summary><h3>Jogos</h3><span>4</span></summary><ul><li>Minecraft Bedrock e Terraria em containers próprios</li><li>Painel para liberar amigos</li><li>Registro de quem tentou entrar</li><li>Jogadores online na barra da casa e no Skyhazy</li></ul></details></div>
+  <h2>O que eu fiz</h2><p>Tudo: o hardware, a rede, os containers, o código de cada sistema, as telas e as automações. É o meu laboratório: o que eu aprendo aqui volta para o trabalho.</p>
+  
+</article>
+<section class="sistemas" aria-label="Sistema por sistema">
+    <div class="estreita"><h2 class="sistemas-titulo">Sistema por sistema</h2></div>
+    <section class="sistema" aria-labelledby="s-0">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/hub.webp" srcset="../../fotos/projetos/redepessoal/hub-800.webp 800w, ../../fotos/projetos/redepessoal/hub.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Ninho" width="1200" height="750"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>01</b> a central</p>
+        <h3 id="s-0">Ninho</h3>
+        <p>A porta de entrada do servidor. Cada serviço da casa vira um cartão com a tela ao vivo, com uma busca no topo e uma barra que mostra o estado da casa em qualquer página.</p>
+        <ul class="sistema-itens"><li>Um cartão por serviço, com prévia ao vivo</li><li>Barra fixa com CPU, memória, alertas e quem está jogando</li><li>Só abre em casa, pela VPN ou por um túnel com login</li></ul>
+        <ul class="pilha"><li>nginx</li><li>HTML, CSS e JS</li><li>Cloudflare Tunnel</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-1">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/rede.webp" srcset="../../fotos/projetos/redepessoal/rede-800.webp 800w, ../../fotos/projetos/redepessoal/rede.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Da fibra ao container" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>02</b> a rede</p>
+        <h3 id="s-1">Da fibra ao container</h3>
+        <p>Um MikroTik na frente cuida da internet, da VPN e da rede de visitas. Atrás dele, o mini PC com Proxmox divide o trabalho em containers: cada sistema no seu, com endereço e função próprios.</p>
+        <ul class="sistema-itens"><li>VPN WireGuard que liga sozinha no meu notebook quando saio de casa</li><li>Rede de visitas separada, sem acesso ao resto</li><li>DNS próprio que bloqueia anúncios e rastreadores na casa inteira</li><li>Endereço dinâmico com nome fixo, para achar a casa de qualquer lugar</li></ul>
+        <ul class="pilha"><li>MikroTik RouterOS</li><li>WireGuard</li><li>Proxmox</li><li>AdGuard Home</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-2">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/dispositivos.webp" srcset="../../fotos/projetos/redepessoal/dispositivos-800.webp 800w, ../../fotos/projetos/redepessoal/dispositivos.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Tudo o que está ligado" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>03</b> o monitoramento</p>
+        <h3 id="s-2">Tudo o que está ligado</h3>
+        <p>O estado de cada aparelho da casa, do PC ao Xbox e às lâmpadas, atualizado a cada minuto. Por baixo, Prometheus e Grafana medem o servidor inteiro e me avisam quando algo sai do normal.</p>
+        <ul class="sistema-itens"><li>Histórico do que entrou e saiu da rede</li><li>9 alertas que chegam no Telegram e avisam também quando resolve</li><li>Resumo da noite todo dia às 8h: servidor, backups e alertas</li></ul>
+        <ul class="pilha"><li>Prometheus</li><li>Grafana</li><li>Python</li><li>Telegram</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-3">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/skyhazy.webp" srcset="../../fotos/projetos/redepessoal/skyhazy-800.webp 800w, ../../fotos/projetos/redepessoal/skyhazy.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Skyhazy" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>04</b> a IA da casa</p>
+        <h3 id="s-3">Skyhazy</h3>
+        <p>Um assistente que eu escrevi do zero para conversar sobre a casa e os projetos. Ele consulta o servidor, o monitoramento, o GitHub e a memória antes de responder, sempre só lendo: quem mexe sou eu.</p>
+        <ul class="sistema-itens"><li>Modo voz: eu chamo &quot;Sky&quot;, ele responde e dá para interromper no meio da frase</li><li>O 3D muda de cor com o estado dele: verde tudo bem, vermelho quando algo quebra</li><li>Se a IA principal falha, passa para a reserva; sem internet, usa um modelo local no próprio servidor</li></ul>
+        <ul class="pilha"><li>Python</li><li>FastAPI</li><li>Three.js</li><li>Ollama</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-4">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/memoria.webp" srcset="../../fotos/projetos/redepessoal/memoria-800.webp 800w, ../../fotos/projetos/redepessoal/memoria.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Uma memória para todas as IAs" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>05</b> a memória</p>
+        <h3 id="s-4">Uma memória para todas as IAs</h3>
+        <p>Claude, Gemini e o Skyhazy leem e escrevem na mesma memória: projetos, decisões, pendências e o registro de cada mudança. Qualquer IA que eu abro já sabe onde a gente parou.</p>
+        <ul class="sistema-itens"><li>Registro diário do que mudou em cada projeto</li><li>Pendências por projeto, riscadas só com o meu ok</li><li>O Skyhazy propõe o que guardar e eu aprovo com um clique</li><li>Refino automático a cada 3 dias, feito pela própria IA da casa</li></ul>
+        <ul class="pilha"><li>ai-memory</li><li>MCP</li><li>Python</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-5">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/conexoes.webp" srcset="../../fotos/projetos/redepessoal/conexoes-800.webp 800w, ../../fotos/projetos/redepessoal/conexoes.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Central de Conexões" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>06</b> as chaves</p>
+        <h3 id="s-5">Central de Conexões</h3>
+        <p>Toda chave de API e todo token da casa moram aqui, e não no código. Cada sistema recebe só o acesso de que precisa, e trocar uma chave é colar a nova e apertar testar.</p>
+        <ul class="sistema-itens"><li>Testa cada conexão sozinha, a cada hora</li><li>Ordem das IAs com reservas e a IA local como última opção</li><li>Cada sistema consumidor com token próprio e permissões mínimas</li></ul>
+        <ul class="pilha"><li>Python</li><li>systemd</li><li>Telegram</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-6">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/backups.webp" srcset="../../fotos/projetos/redepessoal/backups-800.webp 800w, ../../fotos/projetos/redepessoal/backups.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Backups que eu confiro" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>07</b> os backups</p>
+        <h3 id="s-6">Backups que eu confiro</h3>
+        <p>Todos os repositórios do GitHub copiados toda madrugada, os containers salvos pelo Proxmox e cópias semanais guardadas à parte, com o histórico de cada execução numa página só.</p>
+        <ul class="sistema-itens"><li>GitHub inteiro copiado toda madrugada</li><li>Cópia semanal separada da diária</li><li>NAS da casa criptografado</li><li>Métrica de cada backup no Grafana: se um falhar, eu fico sabendo</li></ul>
+        <ul class="pilha"><li>Proxmox</li><li>Bash</li><li>systemd</li></ul>
+      </div>
+    </section>
+    <section class="sistema" aria-labelledby="s-7">
+      <figure class="sistema-foto"><img src="../../fotos/projetos/redepessoal/minecraft.webp" srcset="../../fotos/projetos/redepessoal/minecraft-800.webp 800w, ../../fotos/projetos/redepessoal/minecraft.webp 1200w" sizes="(max-width: 860px) 100vw, 620px" alt="Servidores de jogo com painel" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>08</b> os jogos</p>
+        <h3 id="s-7">Servidores de jogo com painel</h3>
+        <p>Minecraft Bedrock e Terraria rodando em containers próprios, cada um com um painel para liberar amigos, ver quem tentou entrar e cuidar do mundo sem abrir terminal.</p>
+        <ul class="sistema-itens"><li>Lista de amigos liberados, editada pelo painel</li><li>Registro de quem tentou entrar</li><li>Jogadores online aparecem na barra da casa e no Skyhazy</li></ul>
+        <ul class="pilha"><li>Minecraft Bedrock</li><li>Terraria</li><li>Python</li></ul>
+      </div>
+    </section>
+  </section>
+<article class="estreita materia"><aside class="ficha">
       <dl>
         
         <dt>tipo</dt><dd>Projetos pessoais</dd>
-        <dt>situação</dt><dd><span class="situacao ">No ar</span></dd>
+        <dt>último update</dt><dd>16 dez 2026</dd>
         <dt>quando</dt><dd>2026</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Proxmox</li><li>Linux</li><li>MikroTik RouterOS</li><li>WireGuard</li><li>Prometheus</li><li>Grafana</li><li>nginx</li><li>Python</li><li>FastAPI</li></ul></dd>
       </dl>
       <p style="margin:0;color:var(--tinta-3);font-size:15px">Sistema interno ou de cliente: o acesso é restrito, então as telas daqui são o que dá para mostrar.</p>
-    </aside>
-</article>
+    </aside></article>
 
 <div class="estreita">
   <nav class="vizinhos" aria-label="Outros trabalhos">
@@ -88,8 +170,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

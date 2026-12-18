@@ -15,6 +15,7 @@ const asset = (r, arq) => `${r}assets/v4/${arq}?v=${ver(arq)}`;
 const ler = (f) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', f), 'utf8'));
 const sobre = ler('sobre.json');
 const projetos = ler('projetos.json');
+const skyhazy = ler('skyhazy.json');
 const parceiros = ler('parceiros.json');
 const servicos = ler('servicos.json');
 const cafe = ler('cafe.json');
@@ -43,7 +44,9 @@ const SITUACAO = {
   abandonado: ['Parado', 'parado'],
   prototipo: ['Protótipo', 'dev'],
 };
-const situacao = (p) => { const [t, c] = SITUACAO[p.situacao] || ['', '']; return t ? `<span class="situacao ${c}">${t}</span>` : ''; };
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dataCurta = (iso) => { const [a, m, d] = iso.split('-'); return `${+d} ${MESES[m - 1]} ${a}`; };
+const situacao = (p) => p.atualizado ? `<span class="situacao">atualizado em ${dataCurta(p.atualizado)}</span>` : '';
 const img800 = (src) => { const m = src.replace(/\.webp$/, '-800.webp'); return existsSync(join(RAIZ, m)) ? m : null; };
 function foto(src, alt, r, { sizes = '(max-width: 640px) 100vw, 50vw', lazy = true, cls = '' } = {}) {
   if (!src) return '';
@@ -51,7 +54,7 @@ function foto(src, alt, r, { sizes = '(max-width: 640px) 100vw, 50vw', lazy = tr
   const srcset = p ? ` srcset="${r}${p} 800w, ${r}${src} 1200w" sizes="${sizes}"` : '';
   return `<img src="${r}${src}"${srcset} alt="${esc(alt)}" width="1200" height="750"${lazy ? ' loading="lazy" decoding="async"' : ''}${cls ? ` class="${cls}"` : ''}>`;
 }
-const minutos = (p) => Math.max(2, Math.round([p.descricao, p.contexto, p.impacto, p.papel, ...(p.decisoes || []).map((d) => d.texto)].join(' ').split(/\s+/).length / 200));
+const minutos = (p) => Math.max(2, Math.round([p.descricao, p.contexto, p.impacto, p.papel, ...(p.decisoes || []).map((d) => d.texto), ...(p.sistemas || []).map((s) => [s.texto, ...(s.itens || [])].join(' ')), ...(p.funcoes || []).flatMap((g) => g.itens)].join(' ').split(/\s+/).length / 200));
 const hoje = new Date();
 const dataLonga = hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
@@ -65,6 +68,66 @@ const MENU = [
   ['contratar/', 'Contratar', 'contratar'],
   ['cafe/', 'Café', 'cafe'],
 ];
+
+// Skyhazy (assistente flutuante): conhecimento do modo local + contexto público da IA
+function gerarConhecimento() {
+  // "Pergunte sobre mim": o conhecimento vai num JSON à parte (carregado quando a página fica ociosa)
+  const conhecimento = {
+    skyhazy: { pergunta: skyhazy.pergunta, quem: skyhazy.quem },
+    total: projetos.filter((p) => !p.contribuicao).length,
+    sugestoes: perguntas.sugestoes,
+    intencoes: perguntas.intencoes,
+    categorias: CATEGORIAS,
+    projetos: projetos.map((p) => ({
+      id: p.id, t: p.titulo, l: p.tagline, d: p.descricao || '', cx: p.contexto || '', im: p.impacto || '', pa: p.papel || '',
+      de: (p.decisoes || []).map((x) => ({ t: x.titulo, x: x.texto })), k: p.stack || [], cl: p.cliente || '',
+      c: p.categoria, up: p.atualizado ? dataCurta(p.atualizado) : '', sc: p.situacao, a: p.ano || '', pe: p.periodo || '',
+      img: p.imagem ? (img800(p.imagem) || p.imagem) : '', url: p.demo || p.url || '', repo: p.repo || '', ct: !!p.contribuicao,
+      m: (p.metricas || []).map((x) => ({ v: x.valor, r: x.rotulo })),
+      fu: (p.funcoes || []).map((g) => ({ g: g.grupo, i: g.itens })),
+    })),
+    trajetoria: sobre.trajetoria.map((t) => ({ e: t.empresa, c: t.cargo, p: t.periodo, x: t.texto, pr: t.progressao || '', at: !!t.atual })),
+    formacao: sobre.formacao,
+    depoimentos: sobre.depoimentos.map((d) => ({ n: d.nome, c: d.cargo, x: d.texto || d.citacao || '' })),
+    certificados: sobre.certificados.map((c) => ({ t: c.titulo, e: c.emissor })),
+    servicos: servicos.servicos.map((x) => ({ id: x.id, n: x.nome, r: x.resumo, i: x.itens })),
+    passos: servicos.passos,
+    parceiros: parceiros.parceiros.map((x) => x.nome),
+  };
+  // contexto público da Skyhazy (a IA do site): curto, só fatos que já estão no site
+  const semHtml = (t) => String(t || '').replace(/<[^>]+>/g, '').replace(/\{raiz\}/g, '').replace(/\{total\}/g, conhecimento.total).replace(/\s+—\s+/g, ', ').replace(/\s+/g, ' ').trim();
+  const certPor = {};
+  for (const c of sobre.certificados) certPor[c.emissor] = (certPor[c.emissor] || 0) + 1;
+  const linhasSky = [
+    `# Sobre o Skyhazy (você)`,
+    ...skyhazy.quem,
+    ``,
+    `# Davi Castro`,
+    `${sobre.cargo} em ${sobre.local}. ${semHtml(sobre.lead)}`,
+    ...sobre.resumo.map(semHtml),
+    ...sobre.fatos.map((f) => `${f.rotulo}: ${f.valor}`),
+    `Site: https://davicjc.com · e-mail contato@davicjc.com · GitHub Davicjc · LinkedIn in/davicjc · currículo em PT e EN no site (/Curriculo/).`,
+    `# Trajetória (mais recente primeiro)`,
+    ...sobre.trajetoria.map((t) => `- ${t.empresa}: ${t.cargo} (${t.periodo.replace(/\s+—\s+/g, ' a ')}). ${semHtml(t.texto)}`),
+    `# Formação`,
+    ...sobre.formacao.map((x) => `- ${x.curso}, ${x.escola} (${x.periodo.replace(/\s+—\s+/g, ' a ')}).`),
+    `Certificados: ${sobre.certificados.length} (${Object.entries(certPor).map(([e, n]) => `${n} ${e}`).join(', ')}).`,
+    `# Serviços para clientes`,
+    ...servicos.servicos.map((x) => `- ${x.nome}: ${x.resumo} ${x.itens.join('; ')}.`),
+    `Como funciona: ${servicos.passos.map((p) => p.titulo).join(' > ')}. Valor e prazo saem numa proposta por escrito. Manutenção mensal opcional, paga por Pix. Pedido pela página /contratar/.`,
+    `# Projetos (${conhecimento.total}, mais ${projetos.filter((p) => p.contribuicao).length} contribuições)`,
+    ...projetos.map((p) => `- ${p.titulo} [${p.contribuicao ? 'contribuição, ' : ''}${CATEGORIAS[p.categoria]?.curto}, ${p.ano || ''}${p.cliente ? `, para ${p.cliente}` : ''}]: ${p.tagline}. Stack: ${(p.stack || []).slice(0, 5).join(', ')}.`),
+    `# Depoimentos`,
+    ...sobre.depoimentos.map((d) => `- ${d.nome} (${d.cargo}): "${semHtml(d.texto || d.citacao || '').split(/(?<=[.!?])\s/)[0]}"`),
+    `# Respostas prontas do Davi`,
+    ...perguntas.intencoes.filter((i) => i.resposta && ['trabalho', 'experiencia', 'redes', 'linux', 'ia', 'favorito', 'forte', 'api', 'equipe', 'identidade', 'app', 'ingles', 'mora', 'vaga'].includes(i.id)).map((i) => `- ${i.frases[0]}: ${semHtml(i.resposta)}`),
+  ];
+  writeFileSync(join(RAIZ, 'assets/v4/skyhazy.txt'), linhasSky.join('\n') + '\n');
+  const jsonConhecimento = JSON.stringify(conhecimento);
+  writeFileSync(join(RAIZ, 'assets/v4/pergunte.json'), jsonConhecimento);
+  return createHash('sha1').update(jsonConhecimento).digest('hex').slice(0, 8);
+}
+const VERSAO_PERGUNTE = gerarConhecimento();
 
 function pagina({ caminho, titulo, descricao, atual, corpo, scripts = [], imagemOg = 'brand/og.png', jsonld = null, semContato = false, classe = '' }) {
   const prof = caminho ? caminho.split('/').filter(Boolean).length : 0;
@@ -119,6 +182,7 @@ ${corpo}
 ${semContato ? '' : contato(r)}
 <script type="module" src="${asset(r, 'site.js')}"></script>
 ${scripts.map((s) => `<script type="module" src="${asset(r, s)}"></script>`).join('\n')}
+<script type="module" src="${asset(r, 'skyhazy.js')}" data-raiz="${r}" data-motor="${asset(r, 'pergunte.js')}" data-dados="${r}assets/v4/pergunte.json?v=${VERSAO_PERGUNTE}"></script>
 ${FOOTER}
 </body>
 </html>
@@ -258,14 +322,39 @@ function home() {
 
   const grupos = {};
   for (const c of sobre.certificados) (grupos[c.emissor] ||= []).push(c);
+  // Certificado abre num pop-up com as prévias em webp (tools/v4/previas-certificados.py); o PDF fica para baixar.
+  const medidasCert = existsSync(join(RAIZ, 'tools/v4/previas-certificados.json')) ? JSON.parse(readFileSync(join(RAIZ, 'tools/v4/previas-certificados.json'), 'utf8')) : {};
+  const slugCert = (url) => decodeURIComponent(url).replace(/^certificados\//, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\.pdf$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cursos = Object.entries(grupos).map(([emissor, lista]) => `<li><details>
       <summary>${esc(emissor)}<span class="qtd">${lista.length} ${lista.length > 1 ? 'cursos' : 'curso'}</span><span class="mais" aria-hidden="true"></span></summary>
       <ul>${lista.map((c) => {
         const pdf = c.links.find((l) => l.label === 'pdf');
         const val = c.links.find((l) => l.label === 'validar');
+        const fol = pdf && medidasCert[slugCert(pdf.url)];
+        if (pdf && fol) {
+          const slug = slugCert(pdf.url);
+          const previas = fol.map(([w, h], i) => `certificados/previas/${slug}-${i + 1}.webp ${w}x${h}`).join('|');
+          return `<li class="cert"><span>${esc(c.titulo)}</span><a class="cert-ver" href="${r}${esc(pdf.url)}" target="_blank" rel="noopener" data-previas="${esc(previas)}" data-titulo="${esc(c.titulo)}" data-emissor="${esc(emissor)}"${val ? ` data-validar="${esc(val.url)}"` : ''} aria-label="Ver o certificado: ${esc(c.titulo)}">ver</a></li>`;
+        }
         return `<li><span>${esc(c.titulo)}</span>${pdf ? `<a href="${r}${esc(pdf.url)}" target="_blank" rel="noopener">ver pdf</a>` : val ? `<a href="${esc(val.url)}" target="_blank" rel="noopener">validar</a>` : ''}</li>`;
       }).join('')}</ul>
     </details></li>`).join('');
+  const dialogoCert = `<dialog class="dialogo-cert" aria-labelledby="cert-titulo">
+      <header class="cert-topo">
+        <div class="cert-cab"><p class="cert-emissor"></p><h3 id="cert-titulo"></h3></div>
+        <div class="cert-acoes">
+          <a class="cert-validar" target="_blank" rel="noopener">Validar</a>
+          <a class="cert-pdf" download>Baixar PDF</a>
+          <button type="button" class="cp-fechar cert-fechar" aria-label="Fechar">×</button>
+        </div>
+      </header>
+      <div class="cert-folhas" tabindex="-1"></div>
+      <footer class="cert-pe">
+        <button type="button" class="cert-passo" data-passo="-1" aria-label="Certificado anterior">←</button>
+        <span class="cert-pos"></span>
+        <button type="button" class="cert-passo" data-passo="1" aria-label="Próximo certificado">→</button>
+      </footer>
+    </dialog>`;
 
   const f = sobre.formacao[0];
   const corpo = `
@@ -324,15 +413,15 @@ ${parceirosSecao()}
   <div class="caixa">
     <p class="chapeu">escolas e cursos</p>
     <h2 class="secao-titulo" id="estudo">Onde eu estudei</h2>
-    <p class="secao-sub">A faculdade e os cursos que fiz por fora. Dá para abrir cada certificado.</p>
+    <p class="secao-sub">A faculdade e os cursos que fiz por fora. Clique em qualquer curso para ver o certificado.</p>
     <div class="estudos">
       <div class="escola surge">
         <h3>${esc(f.curso)}</h3>
         <div class="quando">${esc(f.escola)} · ${esc(f.periodo)}</div>
-        <div class="premio"><b>1º</b><span>O Face Safety, meu controle de acesso por reconhecimento facial, ficou em primeiro entre 60 projetos do curso. <a href="trabalhos/facesafety/">Ver o projeto</a></span></div>
       </div>
       <ul class="cursos">${cursos}</ul>
     </div>
+    ${dialogoCert}
   </div>
 </section>`;
 
@@ -346,14 +435,14 @@ ${parceirosSecao()}
       sameAs: ['https://github.com/Davicjc', 'https://linkedin.com/in/davicjc', sobre.orcid],
     },
   };
-  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead.replace(/\s*\n\s*/g, ' '), corpo, jsonld, scripts: ['inicio.js', 'rosto.js', 'parceiros.js'], classe: 'tem-hero' });
+  return pagina({ caminho: '', atual: 'sobre', titulo: 'Davi Castro · desenvolvedor full stack em Uberlândia', descricao: sobre.lead.replace(/\s*\n\s*/g, ' '), corpo, jsonld, scripts: ['inicio.js', 'rosto.js', 'parceiros.js', 'certificados.js'], classe: 'tem-hero' });
 }
 
 // ---------- 2. Trabalhos ----------
 function trabalhos() {
   const r = '../';
   const manchete = projetos.find((p) => p.manchete) || projetos.find((p) => p.destaque) || projetos[0];
-  const notas = ['nexusatlas', 'rainbowpub', 'cjctune'].filter((id) => id !== manchete.id).slice(0, 2).map((id) => porId[id]).filter(Boolean);
+  const notas = ['nexusatlas', 'rainbowpub', 'cjctune', 'toquepad'].filter((id) => id !== manchete.id).slice(0, 3).map((id) => porId[id]).filter(Boolean);
   const contagem = {};
   for (const p of projetos) contagem[p.categoria] = (contagem[p.categoria] || 0) + 1;
   const filtros = [['todos', 'Todos', projetos.length], ...Object.entries(CATEGORIAS).filter(([k]) => contagem[k]).map(([k, v]) => [k, v.nome, contagem[k]])]
@@ -364,17 +453,11 @@ function trabalhos() {
         <div>
           <h3>${esc(p.titulo)}</h3>
           <p>${esc(p.tagline)}</p>
-          <div class="meta">${situacao(p)}<span>${esc(CATEGORIAS[p.categoria]?.curto || '')}${p.ano ? ' · ' + esc(p.ano) : ''}</span></div>
+          <div class="meta"><span>${esc(CATEGORIAS[p.categoria]?.curto || '')}${p.ano ? ' · ' + esc(p.ano) : ''}</span>${situacao(p)}</div>
         </div>
       </a>
     </li>`).join('');
 
-  const base = {
-    total: projetos.filter((p) => !p.contribuicao).length,
-    sugestoes: perguntas.sugestoes,
-    respostas: perguntas.respostas,
-    projetos: projetos.map((p) => ({ id: p.id, t: p.titulo, l: p.tagline, c: CATEGORIAS[p.categoria]?.curto, s: SITUACAO[p.situacao]?.[0], k: p.stack || [], cl: p.cliente || '' })),
-  };
 
   const corpo = `
 <div class="caixa">
@@ -407,20 +490,6 @@ function trabalhos() {
           ${foto(p.imagem, '', r, { sizes: '112px' })}
         </a>
       </article>`).join('')}
-      <aside class="pergunte" aria-labelledby="pergunte-titulo">
-        <header class="pergunte-topo">
-          <img src="${r}fotos/me/davi-360.webp" alt="" width="40" height="40">
-          <div><h2 id="pergunte-titulo">Pergunte sobre mim</h2><p><span class="online" aria-hidden="true"></span>responde na hora, com o que está neste site</p></div>
-        </header>
-        <div class="conversa" role="log" aria-live="polite"></div>
-        <div class="sugestoes" aria-label="Sugestões de pergunta"></div>
-        <form autocomplete="off">
-          <label class="pular" for="pergunta">Sua pergunta</label>
-          <input id="pergunta" name="pergunta" type="text" placeholder="Escreva sua pergunta…" maxlength="200" enterkeyhint="send">
-          <button type="submit" aria-label="Enviar pergunta"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-        </form>
-        <script type="application/json" id="base-pergunte">${JSON.stringify(base).replace(/</g, '\\u003c')}</script>
-      </aside>
     </div>
   </section>
 </div>
@@ -456,6 +525,10 @@ function projeto(p, i) {
   blocos.push(`<h2>${ct ? 'O projeto' : 'Para que serve'}</h2><p class="abre">${esc(p.descricao)}</p>`);
   if (p.contexto) blocos.push(`<h2>${ct ? 'Por que eu entrei' : 'O problema'}</h2><p>${esc(p.contexto)}</p>`);
   if (p.impacto) blocos.push(`<p class="destaque-frase">${esc(p.impacto)}</p>`);
+  if (p.funcoes?.length) {
+    const total = p.funcoes.reduce((n, g) => n + g.itens.length, 0);
+    blocos.push(`<h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">${total} funções em ${p.funcoes.length} áreas.</p>${p.funcoes.length > 1 ? '<button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button>' : ''}</div><div class="funcoes">${p.funcoes.map((g, k) => `<details class="fn-grupo"${k === 0 ? ' open' : ''}><summary><h3>${esc(g.grupo)}</h3><span>${g.itens.length}</span></summary><ul>${g.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></details>`).join('')}</div>`);
+  }
   if (p.decisoes?.length) blocos.push(`<h2>Como eu fiz</h2><ol class="decisoes">${p.decisoes.map((d) => `<li><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></li>`).join('')}</ol>`);
   if (p.metricas?.length) blocos.push(`<h2>Em números</h2><div class="numeros">${p.metricas.map((m) => `<div><b>${esc(m.valor)}</b><span>${esc(m.rotulo)}</span></div>`).join('')}</div>`);
   if (p.papel) blocos.push(`<h2>${ct ? 'De quem é o quê' : 'O que eu fiz'}</h2><p>${esc(p.papel)}</p>`);
@@ -464,7 +537,7 @@ function projeto(p, i) {
       <dl>
         ${p.cliente ? `<dt>${ct ? 'projeto de' : 'para'}</dt><dd>${esc(p.cliente)}</dd>` : ''}
         <dt>tipo</dt><dd>${esc(CATEGORIAS[p.categoria]?.nome || '')}</dd>
-        <dt>situação</dt><dd>${situacao(p)}</dd>
+        ${p.atualizado ? `<dt>último update</dt><dd>${dataCurta(p.atualizado)}</dd>` : ''}
         ${p.periodo || p.ano ? `<dt>quando</dt><dd>${esc(p.periodo || p.ano)}</dd>` : ''}
         ${p.stack?.length ? `<dt>feito com</dt><dd><ul class="pilha">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></dd>` : ''}
       </dl>
@@ -475,6 +548,20 @@ function projeto(p, i) {
   const linha = p.linha?.length ? `<section class="linha-fotos" aria-label="${esc(p.titulo)} em fotos">
     <p class="lf-dica" aria-hidden="true">arraste para o lado →</p>
     <ol class="lf-trilho" tabindex="0">${p.linha.map((f, i) => `<li class="lf-item"><span class="lf-ponto" aria-hidden="true"></span><figure>${foto(f.src, f.titulo, r, { sizes: '(max-width: 640px) 86vw, 620px', lazy: i > 1 })}<figcaption><span class="lf-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(f.titulo)}</b><span>${esc(f.texto)}</span></figcaption></figure></li>`).join('')}</ol>
+  </section>` : '';
+  // "sistemas": um bloco por sistema, foto de um lado e explicação do outro, alternando (usada na Rede pessoal)
+  const sistemas = p.sistemas?.length ? `<section class="sistemas" aria-label="Sistema por sistema">
+    <div class="estreita"><h2 class="sistemas-titulo">Sistema por sistema</h2></div>
+    ${p.sistemas.map((s, i) => `<section class="sistema" aria-labelledby="s-${i}">
+      <figure class="sistema-foto">${foto(s.src, s.titulo, r, { sizes: '(max-width: 860px) 100vw, 620px', lazy: i > 0 })}</figure>
+      <div class="sistema-texto">
+        <p class="sistema-n"><b>${String(i + 1).padStart(2, '0')}</b> ${esc(s.chapeu)}</p>
+        <h3 id="s-${i}">${esc(s.titulo)}</h3>
+        <p>${esc(s.texto)}</p>
+        ${s.itens?.length ? `<ul class="sistema-itens">${s.itens.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        ${s.stack?.length ? `<ul class="pilha">${s.stack.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      </div>
+    </section>`).join('\n    ')}
   </section>` : '';
   const galeria = p.galeria?.length ? `<section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
@@ -494,8 +581,10 @@ function projeto(p, i) {
 ${linha || `<figure class="capa-materia">${foto(p.imagem, `Tela do ${p.titulo}`, r, { sizes: '(max-width: 1080px) 100vw, 1040px', lazy: false })}${p.nota_demo ? `<figcaption>${esc(p.nota_demo)}</figcaption>` : ''}</figure>`}
 <article class="estreita materia">
   ${blocos.join('\n  ')}
-  ${ficha}
+  ${sistemas ? '' : ficha}
 </article>
+${sistemas}
+${sistemas ? `<article class="estreita materia">${ficha}</article>` : ''}
 ${galeria}
 <div class="estreita">
   <nav class="vizinhos" aria-label="Outros trabalhos">
@@ -514,181 +603,133 @@ ${galeria}
 function contratar() {
   const s = servicos;
   const r = '../';
-  const cards = s.servicos.map((v, i) => `<article class="servico surge${v.id === 'identidade' ? ' marca-servico' : ''}">
-      <div class="num">0${i + 1}</div>
-      <h3>${esc(v.nome)}</h3>
-      <p>${esc(v.resumo)}</p>
-      <ul>${v.itens.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="exemplos">${v.exemplos.length ? 'Exemplos: ' + v.exemplos.map((id) => porId[id] ? `<a href="${r}trabalhos/${id}/">${esc(porId[id].titulo)}</a>` : '').filter(Boolean).join(', ') : `Exemplo: a minha <a href="${r}brand/">própria marca</a>`}</div>
-    </article>`).join('');
-  const passos = s.passos.map((p) => `<li class="surge"><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('');
-  const m = s.manutencao;
-  const pix0 = pixPayload({ ...s.pix, valor: 0, txid: '***' });
+
+  const exemplos = { clinica: ['elora', 'patricia'], restaurante: ['rainbowpub'], loja: ['cards2u'], provedor: ['nexusatlas', 'speedtest', 'audicomhub'], servicos: ['alpa', 'cooperbant'], academia: ['uec', 'socioverdao', 'fitia'], escola: ['quizturma'] };
+  const exJson = JSON.stringify(Object.fromEntries(Object.entries(exemplos).map(([k, ids]) => [k, ids.filter((id) => porId[id]).map((id) => [id, porId[id].titulo])])));
 
   const corpo = `
-<section class="hero-simples">
-  <div class="caixa">
-    <p class="chapeu">contratar</p>
-    <h1>${esc(s.titulo)}</h1>
-    <p class="lead">${esc(s.lead)}</p>
-    <div class="botoes"><a class="botao" href="#pedido">Contar o meu projeto ${SETA}</a><a class="botao leve" href="mailto:contato@davicjc.com">contato@davicjc.com</a></div>
-  </div>
-</section>
-
-<section class="secao" style="padding-top:0" aria-label="Serviços">
-  <div class="caixa"><div class="servicos">${cards}</div></div>
-</section>
-
-<section class="secao" aria-labelledby="como">
-  <div class="caixa">
-    <p class="chapeu">como funciona</p>
-    <h2 class="secao-titulo" id="como">Do primeiro oi ao site no ar</h2>
-    <p class="secao-sub">Sem mistério e sem sumir no meio do caminho.</p>
-    <ol class="passos">${passos}</ol>
-  </div>
-</section>
-
-<section class="secao faixa" id="pedido" aria-labelledby="conte">
-  <div class="caixa pedido">
-    <div>
-      <p class="chapeu">pedido</p>
-      <h2 class="secao-titulo" id="conte">Me conta o que você precisa</h2>
-      <p class="secao-sub">Não precisa saber termo técnico. Escreva do seu jeito, e a mensagem sai pronta no seu e-mail.</p>
+<section class="estudio" id="estudio" data-projetos='${esc(exJson)}' data-passos='${esc(JSON.stringify(s.passos))}' data-orbe="${r}assets/v4/sky/skyhazy-orbe.webp" aria-labelledby="est-titulo">
+  <div class="est-corpo">
+    <div class="est-painel">
+      <header class="est-topo">
+        <div class="est-linha"><p class="est-contagem">Estúdio do Davi</p><button type="button" class="est-reset" data-acao="recomecar" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>Resetar</button></div>
+        <h1 id="est-titulo">Vamos tirar a sua ideia do papel?</h1>
+        <div class="est-segs"></div>
+      </header>
+      <div class="est-sky">
+        <img class="est-orbe" src="${r}assets/v4/sky/skyhazy-orbe.webp" alt="" width="44" height="44" decoding="async">
+        <div class="est-falas">
+          <p class="est-voce" hidden></p>
+          <p class="est-fala" aria-live="polite"></p>
+          <div class="est-respostas"></div>
+        </div>
+        <button class="est-conv" type="button" data-acao="conversa" aria-label="Ver a conversa inteira" title="Ver a conversa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></button>
+      </div>
+      <div class="est-passo"><div class="est-cartao"><noscript><p>O estúdio precisa de JavaScript. Escreva direto para <a href="mailto:contato@davicjc.com">contato@davicjc.com</a> contando o que precisa.</p></noscript></div></div>
+      <nav class="est-nav" aria-label="Passos">
+        <button type="button" class="est-volta" data-acao="voltar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> Voltar</button>
+        <span class="e-ok-geral" aria-live="polite"></span>
+        <button type="button" class="botao est-segue" data-acao="seguir">Próximo</button>
+      </nav>
+      <form class="est-campo" autocomplete="off">
+        <input type="text" maxlength="400" enterkeyhint="send" placeholder="Ex.: quero um site para a minha pizzaria com cardápio e WhatsApp" aria-label="Escreva para o Skyhazy">
+        <button type="button" class="est-mic" hidden aria-label="Falar em vez de escrever"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <button type="submit" class="est-envia" aria-label="Enviar para o Skyhazy"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <div class="est-historico" hidden><div class="est-hist-topo"><b>Conversa com o Skyhazy</b><button type="button" data-acao="fecha-conversa" aria-label="Fechar">×</button></div><div class="est-lista"></div></div>
     </div>
-    <form class="formulario" id="form-pedido" novalidate>
-      <fieldset class="campo">
-        <legend>O que você quer fazer?</legend>
-        <div class="escolhas">
-          <label><input type="checkbox" name="tipo" value="Site"><span>Site</span></label>
-          <label><input type="checkbox" name="tipo" value="Sistema"><span>Sistema</span></label>
-          <label><input type="checkbox" name="tipo" value="Identidade visual"><span>Identidade visual</span></label>
-          <label><input type="checkbox" name="tipo" value="Manutenção mensal"><span>Manutenção</span></label>
+    <div class="est-palco-lugar">
+      <div class="est-palco">
+        <div class="est-barra">
+          <span class="est-pontos" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="est-url"></span>
+          <div class="est-abas"></div>
+          <button type="button" class="est-tour" data-acao="tour" aria-label="Passear pela prévia" title="Passear pela prévia"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Passear</span></button>
+          <div class="est-disp" role="group" aria-label="Ver como"><button type="button" data-disp="pc" aria-label="Ver no computador"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg></button><button type="button" data-disp="cel" aria-label="Ver no celular"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button></div>
         </div>
-      </fieldset>
-      <fieldset class="campo">
-        <legend>A sua marca já tem identidade visual?</legend>
-        <p class="ajuda">Logo, cores e fontes definidos. Se ainda não tem, eu posso criar junto com o projeto.</p>
-        <div class="escolhas">
-          <label><input type="radio" name="marca" value="Já tenho identidade visual"><span>Já tenho</span></label>
-          <label><input type="radio" name="marca" value="Quero criar a identidade visual junto"><span>Quero criar junto</span></label>
-          <label><input type="radio" name="marca" value="Ainda não sei sobre identidade visual"><span>Não sei</span></label>
-        </div>
-      </fieldset>
-      <div class="campo">
-        <label for="f-ideia">Conte a ideia</label>
-        <textarea id="f-ideia" name="ideia" maxlength="2000" placeholder="Ex.: tenho uma clínica e quero um site com agendamento pelo WhatsApp."></textarea>
+        <div class="est-molde" aria-hidden="true"><div class="est-tela"></div></div>
       </div>
-      <div class="duas">
-        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80"></div>
-        <div class="campo"><label for="f-empresa">Empresa ou projeto <span style="font-weight:400;color:var(--tinta-3)">(opcional)</span></label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80"></div>
-      </div>
-      <div class="campo">
-        <label for="f-prazo">Para quando?</label>
-        <select id="f-prazo" name="prazo">
-          <option value="">Sem pressa definida</option>
-          <option>O quanto antes</option>
-          <option>Em até 1 mês</option>
-          <option>Em 2 ou 3 meses</option>
-        </select>
-      </div>
-      <p class="erro-form" id="erro-pedido" role="alert" hidden></p>
-      <div class="envio">
-        <button class="botao verde" type="submit">Enviar por e-mail ${SETA}</button>
-        <p class="aviso">Nada fica salvo aqui: o texto abre pronto no seu e-mail para você conferir e enviar.</p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section class="secao" aria-labelledby="manut">
-  <div class="caixa">
-    <div class="manutencao surge">
-      <div>
-        <p class="chapeu">assinatura</p>
-        <h2 id="manut">${esc(m.titulo)}</h2>
-        <p>${esc(m.texto)}</p>
-      </div>
-      <ul>${m.itens.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
     </div>
   </div>
 </section>
-
-<section class="secao" id="pagar" aria-labelledby="pague">
-  <div class="caixa">
-    <div class="pagar" data-pix='${esc(JSON.stringify(s.pix))}' data-txid-prefixo="PROPOSTA">
-      <div>
-        <p class="chapeu">pagamento</p>
-        <h2 id="pague">Já tem uma proposta? Pague por aqui</h2>
-        <p class="sub">Digite o valor da parcela ou da mensalidade que está na proposta e o número dela. O QR Code sai na hora, com o valor já preenchido no app do banco.</p>
-        <div class="duas" style="max-width:460px">
-          <div class="campo"><label for="p-valor">Valor</label><div class="valor"><span>R$</span><input id="p-valor" type="text" inputmode="decimal" placeholder="0,00" maxlength="12"></div></div>
-          <div class="campo"><label for="p-codigo">Nº da proposta <span style="font-weight:400;color:var(--tinta-3)">(opcional)</span></label><input id="p-codigo" type="text" maxlength="12" placeholder="Ex.: 2026-014" style="font:400 16px var(--texto);padding:12px 14px;border-radius:12px;border:1.5px solid var(--linha-forte);background:var(--papel)"></div>
-        </div>
-        <div class="copiar"><button class="botao" type="button" data-copiar>Copiar Pix copia e cola</button><span class="copiado" aria-live="polite"></span></div>
-      </div>
-      <div class="qr">
-        <div data-qr>${qrSvg(pix0, { rotulo: 'QR Code do Pix', escuro: '#1f1c17' })}</div>
-        <div class="valor-qr" data-valor-qr>Valor livre</div>
-        <div class="chave">Pix · ${esc(s.pix.chave)}</div>
-      </div>
-    </div>
-  </div>
-</section>`;
-  return pagina({ caminho: 'contratar/', atual: 'contratar', titulo: 'Contratar · Davi Castro', descricao: 'Site, sistema e identidade visual feitos do começo ao fim por Davi Castro, com manutenção mensal e pagamento por Pix.', corpo, scripts: ['contratar.js', 'pagar.js'] });
+`;
+  return pagina({ caminho: 'contratar/', atual: 'contratar', titulo: 'Contratar · Davi Castro', descricao: 'Site, sistema e identidade visual feitos do começo ao fim por Davi Castro, com manutenção mensal e pagamento por Pix.', corpo, scripts: ['contratar.js'], classe: 'pg-estudio' });
 }
 
 // ---------- 5. Café ----------
 const XICARAS = {
   7: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 18h14v4a7 7 0 0 1-14 0z"/><path d="M25 19h2a3 3 0 0 1 0 6h-2.5"/></svg>',
   15: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15h18v8a9 9 0 0 1-18 0z"/><path d="M27 17h2a3.5 3.5 0 0 1 0 7h-2.5"/><path d="M15 6c-1.5 2 1.5 3 0 5M21 6c-1.5 2 1.5 3 0 5"/></svg>',
-  30: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h16l-4 9h-8z"/><path d="M14 20h12v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z"/></svg>',
+  30: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h16v18a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z"/><path d="M26 16h2.5a4 4 0 0 1 0 8H26"/><path d="M15 5c-1.5 2 1.5 3 0 5M21 5c-1.5 2 1.5 3 0 5"/></svg>',
   60: '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5h8v4h-8z"/><path d="M14 9h12l1 4v20a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V13z"/><path d="M13 19h14"/></svg>',
 };
 function cafePagina() {
-  const r = '../';
   const padrao = cafe.doses.find((d) => d.padrao) || cafe.doses[0];
-  const doses = cafe.doses.map((d) => `<label><input type="radio" name="dose" value="${d.valor}"${d === padrao ? ' checked' : ''}><span>${XICARAS[d.valor] || ''}<b>R$ ${d.valor}</b><small>${esc(d.pt)}</small></span></label>`).join('');
+  const brl = (v) => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  const doses = cafe.doses.map((d) => `<label><input type="radio" name="dose" value="${d.valor}" data-nome="${esc(d.pt)}"${d === padrao ? ' checked' : ''}><span>${XICARAS[d.valor] || ''}<b>${esc(d.pt)}</b><small>R$ ${d.valor}</small></span></label>`).join('');
+  const NOTAS = { sol: 'SOL e USDC', evm: 'Ethereum, Base, Polygon e mais', btc: 'Taproot ou SegWit' };
+  const NOMES = { sol: 'Solana', evm: 'Ethereum<span class="cafe-largo"> e EVM</span>', btc: 'Bitcoin' };
+  const redes = ['sol', 'evm', 'btc'].map((id, i) => `<label><input type="radio" name="rede" value="${id}"${i === 0 ? ' checked' : ''}><span><i class="moedinha moedinha-${id}" aria-hidden="true"></i><b>${NOMES[id]}</b><small>${NOTAS[id]}</small></span></label>`).join('');
+  const sol = cafe.carteiras.find((c) => c.id === 'sol');
   const pix0 = pixPayload({ ...cafe.pix, valor: padrao.valor });
-  const carteiras = cafe.carteiras.map((c) => `<div class="carteira">
-      <div class="mini-qr">${qrSvg(c.uri + c.endereco, { rotulo: `QR Code da carteira ${c.rede_pt}`, escuro: '#1f1c17' })}</div>
-      <div>
-        <h3>${esc(c.rede_pt)}</h3>
-        <code>${esc(c.endereco)}</code>
-        <p>${esc(c.aviso_pt)}${c.redes ? ' Redes: ' + esc(c.redes.join(', ')) + '.' : ''}</p>
-        <button class="botao leve mini" type="button" data-copiar-texto="${esc(c.endereco)}">Copiar endereço</button>
-      </div>
-    </div>`).join('');
+  const carteiras = Object.fromEntries(cafe.carteiras.map((c) => [c.id, { uri: c.uri, endereco: c.endereco, nome: c.rede_pt, aviso: c.aviso_pt, redes: c.redes || null }]));
   const corpo = `
-<section class="hero-simples">
-  <div class="caixa">
-    <p class="chapeu">café</p>
-    <h1>Me paga um café?</h1>
-    <p class="lead">Boa parte do que eu faço é aberta e gratuita, como o CJC Tune, o CotaBar e o ROAs Monitor. Se algo te ajudou, um café me ajuda a continuar.</p>
+<section class="cafe" data-modo="pix" data-v3d="${ver('cafe3d.js')}" data-pix='${esc(JSON.stringify(cafe.pix))}' data-carteiras='${esc(JSON.stringify(carteiras))}' aria-labelledby="cafe-titulo">
+  <div class="cafe-texto">
+    <p class="cafe-chapeu">café · apoio aos projetos abertos</p>
+    <h1 id="cafe-titulo">Me paga um <em>café</em>?</h1>
+    <p class="cafe-lead">Boa parte do que eu faço é aberta e gratuita, como o CJC Tune, o CotaBar e o ROAs Monitor. Se algo te ajudou, um café me ajuda a continuar.</p>
+    <div class="cafe-modos" role="group" aria-label="Como pagar">
+      <button type="button" data-modo="pix" aria-pressed="true"><svg class="pix-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg>Pix</button>
+      <button type="button" data-modo="cripto" aria-pressed="false">Cripto</button>
+    </div>
+    <div class="cafe-escolha" data-painel="pix">
+      <div class="cafe-doses" role="radiogroup" aria-label="Tamanho do café">${doses}</div>
+      <label class="cafe-outro">Outro valor <span>R$</span><input type="text" inputmode="decimal" id="c-outro" placeholder="0,00" maxlength="8" autocomplete="off"></label>
+    </div>
+    <div class="cafe-escolha" data-painel="cripto" hidden>
+      <div class="cafe-redes" role="radiogroup" aria-label="Rede">${redes}</div>
+    </div>
   </div>
-</section>
-<section class="secao" style="padding-top:0" aria-label="Pagar o café">
-  <div class="caixa">
-    <div class="pagar" data-pix='${esc(JSON.stringify(cafe.pix))}'>
-      <div>
-        <h2>Escolha o tamanho</h2>
-        <p class="sub">O QR Code já sai com o valor. É só abrir o app do banco e apontar a câmera.</p>
-        <div class="doses" role="radiogroup" aria-label="Tamanho do café">${doses}</div>
-        <label class="outro-valor">Outro valor: R$ <input type="text" inputmode="decimal" id="c-outro" placeholder="0,00" maxlength="8"></label>
-        <div class="copiar"><button class="botao" type="button" data-copiar>Copiar Pix copia e cola</button><span class="copiado" aria-live="polite"></span></div>
+  <div class="cafe-palco">
+    <div class="cafe-3d" aria-hidden="true"></div>
+    <p class="cafe-dica" aria-hidden="true">arraste a xícara · toque para mexer o café</p>
+  </div>
+  <div class="comanda">
+    <div class="comanda-giro">
+      <div class="comanda-face frente" role="region" aria-label="Pagar com Pix">
+        <div class="papel">
+          <p class="comanda-topo"><b>Comanda</b><span data-hora></span></p>
+          <p class="comanda-item"><span data-item>1× ${esc(padrao.pt)}</span><span data-preco>${brl(padrao.valor)}</span></p>
+          <div class="comanda-qr" data-qr>${qrSvg(pix0, { rotulo: 'QR Code do Pix', escuro: '#1f1c17' })}</div>
+          <div class="comanda-info">
+            <p class="comanda-total"><span>Total</span><b data-valor-qr>${brl(padrao.valor)}</b></p>
+            <p class="comanda-chave">Pix · ${esc(cafe.pix.chave)}</p>
+            <button class="comanda-botao" type="button" data-copiar>Copiar Pix copia e cola</button>
+            <p class="comanda-ok" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
-      <div class="qr">
-        <div data-qr>${qrSvg(pix0, { rotulo: 'QR Code do Pix', escuro: '#1f1c17' })}</div>
-        <div class="valor-qr" data-valor-qr>R$ ${padrao.valor},00</div>
-        <div class="chave">Pix · ${esc(cafe.pix.chave)}</div>
+      <div class="comanda-face verso" role="region" aria-label="Pagar com cripto" inert>
+        <div class="papel">
+          <p class="comanda-topo"><b>Carteira</b><span data-rede-nome>${esc(sol.rede_pt)}</span></p>
+          <div class="comanda-btc" role="group" aria-label="Tipo de endereço Bitcoin" hidden>
+            <button type="button" data-btc="btc" aria-pressed="true">Taproot</button>
+            <button type="button" data-btc="btcsw" aria-pressed="false">SegWit</button>
+          </div>
+          <div class="comanda-qr" data-qr-cripto>${qrSvg(sol.uri + sol.endereco, { rotulo: 'QR Code da carteira Solana', escuro: '#1f1c17' })}</div>
+          <div class="comanda-info">
+            <code data-endereco>${esc(sol.endereco)}</code>
+            <p class="comanda-aviso" data-aviso>${esc(sol.aviso_pt)}</p>
+            <button class="comanda-botao" type="button" data-copiar-cripto>Copiar endereço</button>
+            <p class="comanda-ok" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
     </div>
-    <details class="cripto">
-      <summary>Prefere cripto?</summary>
-      <div class="carteiras">${carteiras}</div>
-    </details>
   </div>
 </section>`;
-  return pagina({ caminho: 'cafe/', atual: 'cafe', titulo: 'Me paga um café? · Davi Castro', descricao: 'Apoie os projetos abertos de Davi Castro com um café por Pix ou cripto.', corpo, scripts: ['pagar.js'] });
+  return pagina({ caminho: 'cafe/', atual: 'cafe', titulo: 'Me paga um café? · Davi Castro', descricao: 'Apoie os projetos abertos de Davi Castro com um café por Pix ou cripto.', corpo, scripts: ['cafe.js'], classe: 'pg-cafe', semContato: true });
 }
 
 // ---------- 404 ----------
@@ -727,7 +768,7 @@ const redirects = [
   '/depoimento/ /#depoimentos 301',
   '/adm/* / 301',
   // projetos que saíram da vitrine (não aprovados pelo cliente)
-  ...['sanctorum', 'capile', 'barbearia'].flatMap((id) => [`/projetos/${id}/ /trabalhos/ 301`, `/trabalhos/${id}/ /trabalhos/ 301`]),
+  ...['sanctorum', 'capile', 'barbearia', 'brunofilho'].flatMap((id) => [`/projetos/${id}/ /trabalhos/ 301`, `/trabalhos/${id}/ /trabalhos/ 301`]),
 ];
 writeFileSync(join(RAIZ, '_redirects'), redirects.join('\n') + '\n');
 

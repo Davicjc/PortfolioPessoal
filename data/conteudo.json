@@ -1558,7 +1558,7 @@
    "ativo": true,
    "categoria": "cliente",
    "cliente": "Cooperbant",
-   "demo": "https://cooperbant.com.br/",
+   "demo": "https://cooperbant.pages.dev/",
    "descricao_en": "Full rebuild of the website and admin panel of Cooperbant, a credit union for bank workers in the Triângulo Mineiro region. Server-rendered public site (Cloudflare Pages Functions) and a CMS for the team to update copy, banners, news, files and galleries, with a real-time database and a spam-protected contact form.",
    "descricao_pt": "Reconstrução completa do site e do painel da Cooperbant, cooperativa de crédito dos bancários do Triângulo Mineiro. Site público com páginas renderizadas no servidor (Cloudflare Pages Functions) e um CMS para a equipe atualizar textos, banners, notícias, arquivos e galerias, com banco em tempo real e formulário protegido contra spam.",
    "destaque": false,
@@ -2299,9 +2299,9 @@
      "src": "fotos/projetos/nexusatlas/nova-os.webp"
     },
     {
-     "legenda_en": "Schedule slot suggestions",
-     "legenda_pt": "Sugestões de encaixe na agenda",
-     "src": "fotos/projetos/nexusatlas/sugestoes.webp"
+     "legenda_en": "Home screen: what needs attention today",
+     "legenda_pt": "Tela inicial: o que pede atenção hoje",
+     "src": "fotos/projetos/nexusatlas/inicio.webp"
     },
     {
      "legenda_en": "Service orders on the map",
@@ -2314,9 +2314,9 @@
      "src": "fotos/projetos/nexusatlas/detalhe.webp"
     },
     {
-     "legenda_en": "Technician route on the map",
-     "legenda_pt": "Rota do técnico no mapa",
-     "src": "fotos/projetos/nexusatlas/rota.webp"
+     "legenda_en": "Each technician's day",
+     "legenda_pt": "O dia de cada técnico",
+     "src": "fotos/projetos/nexusatlas/equipe.webp"
     }
    ],
    "id": "nexusatlas",
@@ -3658,7 +3658,7 @@
    },
    {
     "alt": [
-     "fotos/projetos/nexusatlas/sugestoes-1200.webp"
+     "fotos/projetos/nexusatlas/inicio-1200.webp"
     ],
     "nome": "nexusatlas.com.br",
     "projeto": "nexusatlas",

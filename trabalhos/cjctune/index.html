@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CJC Tune: Equalizador e efeitos para todo o som do Linux, com cara de app de Mac","description":"App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT do Rahul Biswas, onde também contribuí) e virou um app próprio, com interface nova.","image":"https://davicjc.com/fotos/projetos/cjctune.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,7 +48,7 @@
     <p class="chapeu">open source · 2026</p>
     <h1>CJC Tune</h1>
     <p class="linha-fina">Equalizador e efeitos para todo o som do Linux, com cara de app de Mac</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao ">No ar</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>3 min de leitura</span><span class="situacao">atualizado em 7 dez 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/cjctune.webp" srcset="../../fotos/projetos/cjctune-800.webp 800w, ../../fotos/projetos/cjctune.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do CJC Tune" width="1200" height="750"></figure>
@@ -56,6 +56,7 @@
   <h2>Para que serve</h2><p class="abre">App de desktop que cria uma saída de áudio própria, coloca como padrão e processa tudo o que os programas tocam: equalizador de 10 bandas desenhado em gráfico, fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass. Funciona no PipeWire e no PulseAudio, fica na bandeja, segue o fone que você conectar e se atualiza pelo GitHub conferindo o SHA-256 do arquivo. Nasceu do FXSound for Linux (código MIT do Rahul Biswas, onde também contribuí) e virou um app próprio, com interface nova.</p>
   <h2>O problema</h2><p>No Linux, equalizar o som do sistema inteiro costuma exigir montar filtros à mão. Os apps que fazem isso precisam conviver com o servidor de áudio: um erro e a interface trava na abertura, o som sai dobrado com eco ou some quando o fone muda.</p>
   <p class="destaque-frase">Um equalizador para o Linux inteiro que dá para deixar ligado o dia todo: os problemas que mais aparecem nesse tipo de app são testados em servidores de áudio reais antes de qualquer versão sair.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">26 funções em 4 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Som</h3><span>8</span></summary><ul><li>Equalizador de 10 faixas para todo o som do Linux</li><li>Curva na tela igual à resposta real dos filtros</li><li>Arrastar os pontos da curva ou usar os controles</li><li>Espectro ao vivo por trás da curva</li><li>Efeitos: fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass</li><li>10 predefinições prontas</li><li>Filtros que deslizam entre ajustes, sem estalo</li><li>Compressor e limitador para não distorcer</li></ul></details><details class="fn-grupo"><summary><h3>Saída de áudio</h3><span>5</span></summary><ul><li>Lista os dispositivos e mostra qual está em uso</li><li>Modo automático que segue o fone ou caixa que você conectar</li><li>Reiniciar o serviço de áudio sem fechar nada: resolve som estalando, travado ou sumido</li><li>Se recupera sozinho quando o servidor de áudio cai</li><li>Funciona com PipeWire e PulseAudio</li></ul></details><details class="fn-grupo"><summary><h3>App</h3><span>9</span></summary><ul><li>Ícone na bandeja: mostrar, esconder, ligar efeitos, reiniciar e sair</li><li>Fechar a janela deixa o som processado rodando</li><li>Tema claro, escuro ou automático e 8 cores de destaque</li><li>Iniciar com o sistema, já escondido na bandeja</li><li>Atualização pelo próprio app, conferindo o SHA-256 do arquivo</li><li>Exportar e importar a configuração em JSON</li><li>Lê a configuração exportada pelo FXSound for Linux</li><li>Português, inglês, espanhol e chinês</li><li>Leve: o espectro para quando a janela está escondida</li></ul></details><details class="fn-grupo"><summary><h3>Instalação e testes</h3><span>4</span></summary><ul><li>AppImage e pacote .deb</li><li>Site próprio com página de download</li><li>46 testes automáticos do processador, configuração e roteamento</li><li>Teste de áudio com placas de som falsas no GitHub Actions</li></ul></details></div>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Testes contra servidores de áudio de verdade</h3><p>A cada push, o GitHub Actions sobe um PipeWire e um PulseAudio reais, com saídas falsas, e confere que o som chega uma vez só, sem eco, depois de trocar e tirar o fone, abrir uma segunda cópia, reiniciar o serviço ou travar o servidor.</p></li><li><h3>A curva na tela é a que você ouve</h3><p>O gráfico do equalizador usa a mesma fórmula, o mesmo Q e a mesma taxa dos filtros do processador, então o desenho é a resposta real, não uma ilustração.</p></li><li><h3>Atualização que confere o arquivo</h3><p>No AppImage, o app baixa a release nova do GitHub, confere o SHA-256 publicado e só então troca o arquivo e reabre. É a única coisa que acessa a internet, e dá para desligar.</p></li><li><h3>Reiniciar o áudio sem fechar nada</h3><p>Um item na bandeja (ou um sinal, para pôr num atalho) recria o dispositivo e zera os filtros: resolve som estalando, travado ou sumido sem reiniciar o computador.</p></li></ol>
   <h2>Em números</h2><div class="numeros"><div><b>47</b><span>verificações de ponta a ponta a cada push</span></div><div><b>2</b><span>servidores de áudio testados: PipeWire e PulseAudio</span></div><div><b>10</b><span>bandas de equalização e 5 efeitos</span></div><div><b>4</b><span>idiomas na janela e na bandeja</span></div></div>
   <h2>O que eu fiz</h2><p>Autor do app, a partir do código MIT do FXSound for Linux: interface nova, equalizador em gráfico, atualização pelo app, reinício do serviço de áudio, correções, empacotamento e site.</p>
@@ -63,13 +64,15 @@
       <dl>
         
         <dt>tipo</dt><dd>Open source</dd>
-        <dt>situação</dt><dd><span class="situacao ">No ar</span></dd>
+        <dt>último update</dt><dd>7 dez 2026</dd>
         <dt>quando</dt><dd>nov 2026 — hoje</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Rust</li><li>Tauri 2</li><li>React</li><li>PipeWire</li><li>PulseAudio</li><li>GitHub Actions</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao verde" href="https://tune.cjc.pics/" target="_blank" rel="noopener">Ver no ar ↗</a><a class="botao leve" href="https://github.com/Davicjc/cjc-tune" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/cjctune/equalizador.webp" srcset="../../fotos/projetos/cjctune/equalizador-800.webp 800w, ../../fotos/projetos/cjctune/equalizador.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Equalizador de 10 bandas com curva ao vivo e predefinições" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Equalizador de 10 bandas com curva ao vivo e predefinições</figcaption></figure><figure><img src="../../fotos/projetos/cjctune/efeitos.webp" srcset="../../fotos/projetos/cjctune/efeitos-800.webp 800w, ../../fotos/projetos/cjctune/efeitos.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Efeitos: clareza, ambiência, graves e realce para fone ou caixa" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Efeitos: clareza, ambiência, graves e realce para fone ou caixa</figcaption></figure><figure><img src="../../fotos/projetos/cjctune/saida.webp" srcset="../../fotos/projetos/cjctune/saida-800.webp 800w, ../../fotos/projetos/cjctune/saida.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Saída virtual: cada programa toca pelo CJC Tune sem configurar nada" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Saída virtual: cada programa toca pelo CJC Tune sem configurar nada</figcaption></figure><figure><img src="../../fotos/projetos/cjctune/celular.webp" srcset="../../fotos/projetos/cjctune/celular-800.webp 800w, ../../fotos/projetos/cjctune/celular.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="O site no celular" width="1200" height="750" loading="lazy" decoding="async"><figcaption>O site no celular</figcaption></figure>
@@ -92,8 +95,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

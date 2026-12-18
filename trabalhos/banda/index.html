@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Banda: Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde","description":"Um coletor em C com eBPF fica no kernel o tempo todo, usando uns 5 MB de memória, e atribui o tráfego ao programa certo: apps do menu, Flatpak, jogos da Steam, montagens do rclone e serviços do systemd. A interface web local só roda com a janela aberta e mostra o gráfico ao vivo por app, o fluxo app → serviço → organização e o histórico guardado em SQLite, com um applet na barra do Cinnamon.","image":"https://davicjc.com/fotos/projetos/banda.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,26 +48,29 @@
     <p class="chapeu">open source · 2026</p>
     <h1>Banda</h1>
     <p class="linha-fina">Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao ">No ar</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 5 nov 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/banda.webp" srcset="../../fotos/projetos/banda-800.webp 800w, ../../fotos/projetos/banda.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Banda" width="1200" height="750"></figure>
 <article class="estreita materia">
   <h2>Para que serve</h2><p class="abre">Um coletor em C com eBPF fica no kernel o tempo todo, usando uns 5 MB de memória, e atribui o tráfego ao programa certo: apps do menu, Flatpak, jogos da Steam, montagens do rclone e serviços do systemd. A interface web local só roda com a janela aberta e mostra o gráfico ao vivo por app, o fluxo app → serviço → organização e o histórico guardado em SQLite, com um applet na barra do Cinnamon.</p>
   <p class="destaque-frase">Responde, com histórico, quem está usando a internet do computador e para quais servidores, sem deixar um painel pesado aberto.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">19 funções em 5 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Ao vivo</h3><span>4</span></summary><ul><li>Atualiza a cada 2 segundos</li><li>Gráfico empilhado por aplicativo em janelas de 1, 5 e 15 minutos</li><li>Lista de apps com ícone do sistema e gráfico próprio</li><li>Taxa de download e upload na barra do Cinnamon</li></ul></details><details class="fn-grupo"><summary><h3>Quem é quem</h3><span>4</span></summary><ul><li>Identifica apps do menu, pacotes Flatpak e jogos da Steam</li><li>Reconhece as nuvens montadas pelo rclone: Drive, OneDrive e iCloud</li><li>Fluxo app, serviço e empresa num diagrama Sankey interativo</li><li>Tabela com protocolo, porta, IP, DNS reverso e organização</li></ul></details><details class="fn-grupo"><summary><h3>Histórico</h3><span>3</span></summary><ul><li>Consulta por 1 hora, 24 horas, 7 dias, 30 dias, 1 ano ou datas escolhidas</li><li>Navegação no tempo</li><li>30 dias por minuto e o resto consolidado por hora, cerca de 5 MB por ano</li></ul></details><details class="fn-grupo"><summary><h3>Leve e privado</h3><span>4</span></summary><ul><li>Coletor em C com eBPF usando cerca de 5 MB de RAM</li><li>Interface sobe só quando você abre e fecha sozinha depois</li><li>Tudo local, sem telemetria</li><li>Servidor só na própria máquina, com checagem de origem</li></ul></details><details class="fn-grupo"><summary><h3>Ajustes</h3><span>4</span></summary><ul><li>Mostrar em bytes ou em bits</li><li>Quanto tempo guardar por minuto e no total</li><li>Interfaces virtuais ignoradas na soma</li><li>Instalação com um comando e atualização</li></ul></details></div>
   <h2>Em números</h2><div class="numeros"><div><b>2 s</b><span>entre as leituras ao vivo</span></div><div><b>≈ 5 MB</b><span>de memória do coletor no kernel</span></div><div><b>30 dias</b><span>de histórico por minuto, e por hora sem prazo</span></div></div>
   <h2>O que eu fiz</h2><p>Projeto próprio: coletor eBPF em C, servidor em Python, interface, applet e instalador.</p>
   <aside class="ficha">
       <dl>
         
         <dt>tipo</dt><dd>Open source</dd>
-        <dt>situação</dt><dd><span class="situacao ">No ar</span></dd>
+        <dt>último update</dt><dd>5 nov 2026</dd>
         <dt>quando</dt><dd>nov 2026</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>C</li><li>eBPF (libbpf)</li><li>Python</li><li>SQLite</li><li>JavaScript</li><li>systemd</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao leve" href="https://github.com/Davicjc/banda-monitor" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/banda/janela.webp" srcset="../../fotos/projetos/banda/janela-800.webp 800w, ../../fotos/projetos/banda/janela.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Quanto cada programa baixa e envia, ao vivo" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Quanto cada programa baixa e envia, ao vivo</figcaption></figure><figure><img src="../../fotos/projetos/banda/configuracoes.webp" srcset="../../fotos/projetos/banda/configuracoes-800.webp 800w, ../../fotos/projetos/banda/configuracoes.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Configurações de alertas, limites e histórico" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Configurações de alertas, limites e histórico</figcaption></figure>
@@ -90,8 +93,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

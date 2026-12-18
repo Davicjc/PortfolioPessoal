@@ -1,93 +1,880 @@
 {
-  "$descricao": "Respostas do 'Pergunte sobre mim' em /trabalhos/. Cada item tem palavras-chave (sem acento, minúsculas) e a resposta em HTML curto. Os projetos e as tecnologias entram sozinhos a partir de projetos.json. Mude aqui e rode: node tools/v4/build.mjs",
+  "$descricao": "Cérebro do 'Pergunte sobre mim' em /trabalhos/ (sem IA: MiniSearch no navegador). Cada intenção tem frases de exemplo (escreva do jeito que as pessoas perguntam, com gíria e tudo), a resposta em HTML curto ({raiz} vira o caminho do site) ou uma 'acao' calculada pelo motor (assets/v4/pergunte.js), e 'segue' com as próximas sugestões. Projetos, tecnologias, empresas, depoimentos e certificados entram sozinhos a partir dos outros JSON. Mude aqui e rode: node tools/v4/build.mjs",
   "sugestoes": [
     "Onde você trabalha?",
-    "Você faz site para empresa?",
-    "Quais linguagens você usa?",
     "Qual o projeto mais legal?",
+    "Você faz site para empresa?",
+    "Tem projeto com Firebase?",
     "Você mexe com redes?",
-    "Tem projeto com Firebase?"
+    "Quais clientes você já atendeu?"
   ],
-  "respostas": [
+  "intencoes": [
     {
-      "chaves": ["quem e voce", "quem e o davi", "quem e davi", "se apresenta", "sobre voce", "fala de voce", "quem voce e"],
-      "resposta": "Sou o Davi Castro, desenvolvedor full stack de Uberlândia (MG). Faço sites e sistemas do começo ao fim e trabalho como programador na Audicom Telecom, um provedor de internet. Tem mais sobre mim <a href=\"{raiz}\">na página Sobre</a>."
+      "id": "saudacao",
+      "frases": [
+        "oi",
+        "ola",
+        "oie",
+        "opa",
+        "eai",
+        "e ai",
+        "salve",
+        "bom dia",
+        "boa tarde",
+        "boa noite",
+        "tudo bem",
+        "beleza",
+        "fala davi",
+        "hey",
+        "hello"
+      ],
+      "resposta": "Oi! Pode perguntar o que quiser sobre o meu trabalho: projetos, tecnologias, onde trabalho ou como me contratar.",
+      "segue": [
+        "Quem é você?",
+        "Qual o projeto mais legal?",
+        "Como te contratar?"
+      ]
     },
     {
-      "chaves": ["trabalha", "emprego", "empresa", "audicom", "cargo", "funcao", "faz hoje", "seu trabalho"],
-      "resposta": "Hoje sou Programador Júnior na Audicom Telecom, em Uberlândia. Entrei em setembro de 2025 no suporte e em poucos meses passei a fazer os sistemas internos: o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>, o <a href=\"{raiz}trabalhos/audicomhub/\">Audicom Hub</a> e o <a href=\"{raiz}trabalhos/speedtest/\">teste de velocidade</a>. Também cuido da rede e ajudo a supervisionar o NOC."
+      "id": "quem",
+      "frases": [
+        "quem e voce",
+        "quem e o davi",
+        "se apresenta",
+        "fala de voce",
+        "fala sobre voce",
+        "me conta sobre voce",
+        "sobre voce",
+        "quem esta por tras desse site",
+        "resumo seu",
+        "o que voce faz",
+        "qual sua profissao",
+        "voce e programador",
+        "voce e desenvolvedor",
+        "o que voce e",
+        "qual seu nome",
+        "qual teu nome",
+        "como voce se chama",
+        "seu nome"
+      ],
+      "resposta": "Sou o Davi Castro, desenvolvedor full stack de Uberlândia (MG). Crio sistemas, sites e apps do começo ao fim e trabalho como programador na Audicom Telecom, um provedor de internet. Fora de lá, faço projetos para clientes e, quando bate a curiosidade, construo coisas como equalizador em Rust, monitor de rede em eBPF e meus próprios agentes de IA. Tem mais <a href=\"{raiz}\">na página Sobre</a>.",
+      "segue": [
+        "Onde você trabalha?",
+        "Como foi sua trajetória?",
+        "Do que você gosta?"
+      ]
     },
     {
-      "chaves": ["linguagem", "linguagens", "tecnologia", "tecnologias", "stack", "programa em", "sabe programar", "ferramentas", "framework"],
-      "resposta": "No dia a dia: JavaScript (com e sem framework), HTML e CSS, Python, C#, Rust e Bash. Para dados e login, quase sempre Firebase (Auth e Firestore); para publicar, Cloudflare e GitHub Pages. Pergunte por uma tecnologia, tipo \"React\" ou \"Python\", que eu mostro os projetos que usam."
+      "id": "trabalho",
+      "frases": [
+        "onde voce trabalha",
+        "onde trabalha",
+        "qual seu emprego",
+        "emprego atual",
+        "trabalho atual",
+        "qual seu cargo",
+        "qual sua funcao",
+        "o que voce faz na audicom",
+        "em que empresa voce esta",
+        "trabalha onde",
+        "voce trabalha na audicom",
+        "qual empresa voce trabalha",
+        "seu trampo",
+        "onde voce ta trabalhando"
+      ],
+      "resposta": "Hoje sou Programador Júnior na Audicom Telecom, em Uberlândia. Entrei em setembro de 2025 no suporte e, em poucos meses, passei a fazer os sistemas que a operação usa todo dia: o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>, o <a href=\"{raiz}trabalhos/audicomhub/\">Audicom Hub</a> e o <a href=\"{raiz}trabalhos/speedtest/\">teste de velocidade</a>. Também cuido de servidores e rede e ajudo a supervisionar NOC, HelpDesk e CGR.",
+      "segue": [
+        "Como foi sua trajetória?",
+        "Quais sistemas você fez na Audicom?",
+        "Você mexe com redes?"
+      ]
     },
     {
-      "chaves": ["rede", "redes", "mikrotik", "bgp", "ospf", "rpki", "cisco", "infraestrutura", "provedor", "roteador", "noc", "servidor", "vmware"],
-      "resposta": "Mexo, sim. Na Audicom cuido de roteamento BGP com RPKI, OSPF e BFD, túneis WireGuard e servidores VMware, em equipamentos MikroTik, Cisco, Ubiquiti e Datacom. Alguns projetos nasceram disso: o <a href=\"{raiz}trabalhos/telemetry/\">Telemetry Portal</a>, o <a href=\"{raiz}trabalhos/roasmonitor/\">ROAs Monitor</a> e o <a href=\"{raiz}trabalhos/popmanager/\">PopManager</a>."
+      "id": "trajetoria",
+      "acao": "trajetoria",
+      "frases": [
+        "sua trajetoria",
+        "experiencia profissional",
+        "onde voce ja trabalhou",
+        "empregos anteriores",
+        "trabalhos anteriores",
+        "sua carreira",
+        "historico profissional",
+        "por onde voce passou",
+        "experiencias",
+        "ja trabalhou onde",
+        "seu curriculo profissional",
+        "empresas que voce trabalhou",
+        "onde voce trabalhou antes",
+        "ja trabalhou onde antes",
+        "empregos antes da audicom",
+        "trabalho anterior"
+      ],
+      "segue": [
+        "O que você fazia na Algar?",
+        "Quanto tempo de experiência?",
+        "Tem currículo?"
+      ]
     },
     {
-      "chaves": ["faz site", "fazer site", "site para", "contratar", "orcamento", "preco", "quanto custa", "valor", "cobra", "freela", "servico", "servicos", "trabalho por fora", "me ajuda com"],
-      "resposta": "Faço, sim: site, sistema e identidade visual. O valor depende do tamanho do projeto e sai numa proposta por escrito. É só me contar a ideia <a href=\"{raiz}contratar/\">na página Contratar</a>."
+      "id": "experiencia",
+      "frases": [
+        "quantos anos de experiencia",
+        "quanto tempo de experiencia",
+        "ha quanto tempo voce programa",
+        "desde quando voce programa",
+        "quando comecou a programar",
+        "tempo de carreira",
+        "voce e junior",
+        "voce e senior",
+        "nivel de experiencia"
+      ],
+      "resposta": "Programo desde que entrei na faculdade, em 2023: o <a href=\"{raiz}trabalhos/facesafety/\">Face Safety</a> é de maio daquele ano. Trabalho com tecnologia em empresa desde dezembro de 2023, na Algar Telecom, e como desenvolvedor na Audicom desde 2025, onde hoje sou Programador Júnior. No meio disso tive a Web pra Você, meu negócio de sites.",
+      "segue": [
+        "Como foi sua trajetória?",
+        "Quantos projetos você tem?",
+        "Qual o projeto mais legal?"
+      ]
     },
     {
-      "chaves": ["prazo", "quanto tempo", "demora", "entrega"],
-      "resposta": "Depende do projeto. Um site de uma página sai bem mais rápido que um sistema com login e painel. O prazo vem junto na proposta, e você acompanha uma prévia no ar enquanto eu faço. <a href=\"{raiz}contratar/\">Conte o seu projeto</a>."
+      "id": "curriculo",
+      "frases": [
+        "curriculo",
+        "tem curriculo",
+        "baixar curriculo",
+        "seu cv",
+        "manda o curriculo",
+        "resume",
+        "curriculo em pdf",
+        "curriculo em ingles"
+      ],
+      "resposta": "Tem, sim: o <a href=\"{raiz}Curriculo/\">currículo</a> está no site, em português e em inglês, para ler ou baixar em PDF.",
+      "segue": [
+        "Como foi sua trajetória?",
+        "Tem certificados?",
+        "Como falo com você?"
+      ]
     },
     {
-      "chaves": ["faculdade", "estuda", "formacao", "formado", "curso", "uniube", "graduacao", "escola", "certificado", "certificados"],
-      "resposta": "Estudo Sistemas de Informação na Uniube e me formo em dezembro de 2026. Também tenho 24 certificados, a maioria da Microsoft (Azure e GitHub Copilot), da Alura e da Wizard. Estão todos <a href=\"{raiz}#estudos\">na página Sobre</a>."
+      "id": "sistemas_audicom",
+      "acao": "audicom",
+      "frases": [
+        "quais sistemas voce fez na audicom",
+        "o que voce fez na audicom",
+        "projetos da audicom",
+        "sistemas internos",
+        "projetos da empresa",
+        "o que voce desenvolveu no trabalho",
+        "sistemas da empresa"
+      ],
+      "segue": [
+        "Qual o projeto mais legal?",
+        "Você mexe com redes?",
+        "O que é o NexusAtlas?"
+      ]
     },
     {
-      "chaves": ["mais legal", "favorito", "preferido", "orgulho", "maior projeto", "melhor projeto", "principal"],
-      "resposta": "O que mais me orgulha é o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>: a operação da Audicom usa todo dia para agenda dos técnicos, mapa em tempo real e assinatura do cliente, no navegador, no Windows e no Android. Tem 63 mil linhas, e custa uns R$ 1 de nuvem por mês."
+      "id": "tecnologias",
+      "acao": "tecnologias",
+      "frases": [
+        "quais linguagens voce usa",
+        "linguagens de programacao",
+        "quais tecnologias voce usa",
+        "sua stack",
+        "o que voce sabe programar",
+        "quais frameworks",
+        "ferramentas que usa",
+        "com o que voce programa",
+        "qual linguagem voce mais usa",
+        "tecnologias que domina",
+        "voce programa em que"
+      ],
+      "segue": [
+        "Tem projeto com Python?",
+        "Você usa React?",
+        "Tem projeto com Firebase?"
+      ]
     },
     {
-      "chaves": ["contato", "email", "e-mail", "falar com", "telefone", "zap", "linkedin"],
-      "resposta": "Pode me escrever no e-mail <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>. Também estou no <a href=\"https://linkedin.com/in/davicjc\">LinkedIn</a>."
+      "id": "redes",
+      "frases": [
+        "voce mexe com redes",
+        "trabalha com redes",
+        "redes de computadores",
+        "mikrotik",
+        "bgp",
+        "ospf",
+        "rpki",
+        "infraestrutura",
+        "servidores",
+        "noc",
+        "provedor de internet",
+        "voce e de redes",
+        "roteamento",
+        "voce sabe mikrotik",
+        "configura mikrotik",
+        "sabe redes",
+        "zabbix",
+        "monitoramento de rede",
+        "wireguard",
+        "vpn"
+      ],
+      "resposta": "Mexo, sim. Na Audicom cuido de roteamento BGP com RPKI, OSPF e BFD, túneis WireGuard e servidores VMware ESXi, em equipamentos MikroTik, Cisco, Ubiquiti e Datacom, tudo monitorado em Grafana e Zabbix. Alguns projetos nasceram disso: o <a href=\"{raiz}trabalhos/telemetry/\">Telemetry Portal</a>, o <a href=\"{raiz}trabalhos/roasmonitor/\">ROAs Monitor</a> e o <a href=\"{raiz}trabalhos/popmanager/\">PopManager</a>.",
+      "segue": [
+        "O que é o PopManager?",
+        "Você tem servidor em casa?",
+        "Você usa Linux?"
+      ]
     },
     {
-      "chaves": ["open source", "codigo aberto", "github", "contribuicao", "contribui", "fxsound"],
-      "resposta": "Tenho vários projetos abertos no <a href=\"https://github.com/Davicjc\">GitHub</a>, como o <a href=\"{raiz}trabalhos/cjctune/\">CJC Tune</a> e o <a href=\"{raiz}trabalhos/cotabar/\">CotaBar</a>. E contribuí com o FXSound for Linux: o meu PR de exportar e importar configuração entrou na versão 1.4.0."
+      "id": "linux",
+      "frases": [
+        "voce usa linux",
+        "linux",
+        "kernel",
+        "projetos para linux",
+        "programa para linux",
+        "qual sistema operacional voce usa",
+        "ubuntu",
+        "linux mint"
+      ],
+      "resposta": "Uso Linux no dia a dia e boa parte dos meus projetos abertos é para ele: o <a href=\"{raiz}trabalhos/cjctune/\">CJC Tune</a> (equalizador em Rust), o <a href=\"{raiz}trabalhos/toquepad/\">ToquePad</a> (celular como controle), o <a href=\"{raiz}trabalhos/ms912x/\">driver MS912x</a> (kernel), o <a href=\"{raiz}trabalhos/banda/\">Banda</a> (eBPF) e o <a href=\"{raiz}trabalhos/cotabar/\">CotaBar</a>.",
+      "segue": [
+        "O que é o Banda?",
+        "Você contribui com open source?",
+        "Você tem servidor em casa?"
+      ]
     },
     {
-      "chaves": ["identidade visual", "logo", "logotipo", "marca", "manual da marca", "papel timbrado"],
-      "resposta": "Faço identidade visual também: logo, manual da marca com cores e fontes, papel timbrado e modelos de documento com a sua marca. A minha própria está no <a href=\"{raiz}brand/\">manual da marca</a>. <a href=\"{raiz}contratar/\">Peça a sua</a>."
+      "id": "site",
+      "frases": [
+        "voce faz site",
+        "faz site para empresa",
+        "fazer um site",
+        "quero um site",
+        "preciso de um site",
+        "site para minha empresa",
+        "landing page",
+        "site institucional",
+        "pode fazer meu site",
+        "contratar voce",
+        "como te contratar",
+        "quero contratar",
+        "faz freela",
+        "voce faz freelance",
+        "esta disponivel para projeto",
+        "aceita projeto",
+        "trabalha por fora"
+      ],
+      "resposta": "Faço, sim: site, sistema e identidade visual, do começo ao fim. Entendo o que você precisa, desenho, programo, coloco no ar e continuo por perto depois. É só me contar a ideia <a href=\"{raiz}contratar/\">na página Contratar</a>.",
+      "segue": [
+        "Quanto custa?",
+        "Como funciona o processo?",
+        "Quais clientes você já atendeu?"
+      ]
     },
     {
-      "chaves": ["app", "aplicativo", "android", "windows", "celular", "mobile", "desktop", "linux"],
-      "resposta": "Faço, sim. O <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a> roda no navegador, num app de Windows (C# com WebView2) e num APK de Android. No Linux, fiz o <a href=\"{raiz}trabalhos/cjctune/\">CJC Tune</a> (Rust e Tauri) e o <a href=\"{raiz}trabalhos/banda/\">Banda</a>."
+      "id": "sistema",
+      "frases": [
+        "voce faz sistema",
+        "sistema para empresa",
+        "preciso de um sistema",
+        "faz erp",
+        "faz crm",
+        "painel administrativo",
+        "controle de estoque",
+        "sistema de agenda",
+        "sistema com login",
+        "sistema web",
+        "automatizar minha empresa",
+        "sair da planilha"
+      ],
+      "resposta": "Faço. Sistema é para organizar o que hoje vive em planilha, papel ou WhatsApp: agenda, pedidos, estoque, chamados, área do cliente, com login e níveis de acesso. Roda no navegador, no Windows e no Android e conversa com o sistema que você já usa. Exemplos: o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>, o <a href=\"{raiz}trabalhos/audicomhub/\">Audicom Hub</a> e o <a href=\"{raiz}trabalhos/alpa/\">Valoria CRM</a>.",
+      "segue": [
+        "Quanto custa?",
+        "Qual o prazo?",
+        "Você faz app de celular?"
+      ]
     },
     {
-      "chaves": ["mora", "cidade", "uberlandia", "onde voce e", "de onde", "remoto", "presencial"],
-      "resposta": "Moro em Uberlândia, Minas Gerais. Para projetos de fora, faço tudo a distância: conversa por e-mail ou chamada e prévia no ar para você acompanhar."
+      "id": "preco",
+      "frases": [
+        "quanto custa",
+        "quanto voce cobra",
+        "qual o valor",
+        "preco de um site",
+        "orcamento",
+        "quanto sai",
+        "valor do servico",
+        "e caro",
+        "tabela de precos",
+        "cobra quanto",
+        "faz por quanto",
+        "aceita pix",
+        "forma de pagamento",
+        "como eu pago",
+        "parcelado",
+        "parcela",
+        "pagamento",
+        "cobra por hora"
+      ],
+      "resposta": "Depende do tamanho do projeto, então o valor sai numa proposta por escrito, com o que vai ser feito, o prazo e a forma de pagamento, sem letra miúda. Depois da entrega, dá para seguir com a manutenção mensal, paga por Pix. <a href=\"{raiz}contratar/\">Peça a sua proposta</a>.",
+      "segue": [
+        "Qual o prazo?",
+        "Como funciona o processo?",
+        "Tem manutenção depois?"
+      ]
     },
     {
-      "chaves": ["ingles", "idioma", "idiomas", "fala ingles", "english"],
-      "resposta": "Falo inglês avançado. Na Algar Telecom eu atendia em inglês clientes internacionais como Verizon, BT e China Telecom."
+      "id": "prazo",
+      "frases": [
+        "qual o prazo",
+        "quanto tempo demora",
+        "demora quanto",
+        "prazo de entrega",
+        "em quanto tempo fica pronto",
+        "entrega rapido",
+        "quando fica pronto"
+      ],
+      "resposta": "Depende do projeto: um site de uma página sai bem mais rápido que um sistema com login e painel. O prazo vem na proposta, e você acompanha uma prévia no ar enquanto eu faço. <a href=\"{raiz}contratar/\">Conte o seu projeto</a>.",
+      "segue": [
+        "Quanto custa?",
+        "Como funciona o processo?"
+      ]
     },
     {
-      "chaves": ["cafe", "apoiar", "doar", "doacao", "pix", "ajudar", "patrocinar"],
-      "resposta": "Que bom! Dá para me pagar um café por Pix ou cripto <a href=\"{raiz}cafe/\">na página do café</a>. Ajuda a manter os projetos abertos no ar."
+      "id": "processo",
+      "acao": "passos",
+      "frases": [
+        "como funciona o processo",
+        "como funciona para contratar",
+        "quais as etapas",
+        "como voce trabalha com cliente",
+        "passo a passo",
+        "como e o processo",
+        "como comeca um projeto",
+        "como funciona"
+      ],
+      "segue": [
+        "Quanto custa?",
+        "Tem manutenção depois?"
+      ]
     },
     {
-      "chaves": ["inteligencia artificial", " ia ", "ia?", "usa ia", "chatgpt", "claude", "gemini", "machine learning", "visao computacional", "reconhecimento facial"],
-      "resposta": "Uso IA como ferramenta no dia a dia e já coloquei IA dentro de produto: no <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>, ela sugere a distribuição das ordens de serviço e o gestor aprova. Na faculdade, o <a href=\"{raiz}trabalhos/facesafety/\">Face Safety</a> usava reconhecimento facial com OpenCV."
+      "id": "manutencao",
+      "frases": [
+        "tem manutencao",
+        "manutencao mensal",
+        "depois de pronto",
+        "suporte depois da entrega",
+        "voce cuida do site",
+        "atualizacao do site",
+        "hospedagem",
+        "dominio",
+        "backup"
+      ],
+      "resposta": "Tem. Na manutenção mensal eu cuido das atualizações, do backup, do domínio e dos ajustes pequenos de texto e imagem, com atendimento direto comigo. O valor sai na proposta, de acordo com o tamanho do projeto, e a cobrança é todo mês por Pix.",
+      "segue": [
+        "Quanto custa?",
+        "Como funciona o processo?"
+      ]
     },
     {
-      "chaves": ["premio", "primeiro lugar", "1o lugar", "face safety", "facesafety", "competicao"],
-      "resposta": "O <a href=\"{raiz}trabalhos/facesafety/\">Face Safety</a>, meu controle de acesso por reconhecimento facial, ficou em 1º lugar entre 60 projetos do curso, em maio de 2023."
+      "id": "identidade",
+      "frases": [
+        "identidade visual",
+        "voce faz logo",
+        "logotipo",
+        "criar marca",
+        "manual da marca",
+        "papel timbrado",
+        "design de marca",
+        "branding",
+        "cartao de visita",
+        "voce e designer"
+      ],
+      "resposta": "Faço identidade visual também: logo com versões para fundo claro e escuro, manual da marca com cores e fontes, papel timbrado, cartão e modelos de documento. Foi o que fiz para a <a href=\"{raiz}trabalhos/cards2u/\">CARDS 2U</a>, e a minha própria está no <a href=\"{raiz}brand/\">manual da marca</a>. <a href=\"{raiz}contratar/\">Peça a sua</a>.",
+      "segue": [
+        "O que é a CARDS 2U?",
+        "Quanto custa?"
+      ]
     },
     {
-      "chaves": ["quantos projetos", "quantos trabalhos", "quantos sistemas"],
-      "resposta": "Estão aqui {total} projetos: sistemas da empresa, sites e plataformas de clientes, ferramentas open source e alguns produtos meus. Use os filtros da galeria para ver por tipo."
+      "id": "app",
+      "frases": [
+        "voce faz app",
+        "aplicativo de celular",
+        "app android",
+        "app para windows",
+        "app mobile",
+        "faz aplicativo",
+        "programa para celular",
+        "app desktop",
+        "pwa",
+        "faz app android",
+        "faz aplicativo para celular"
+      ],
+      "resposta": "Faço, sim. O <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a> roda no navegador, num app de Windows (C# com WebView2) e num APK de Android. No Linux, fiz o <a href=\"{raiz}trabalhos/cjctune/\">CJC Tune</a> (Rust e Tauri) e o <a href=\"{raiz}trabalhos/banda/\">Banda</a>.",
+      "segue": [
+        "O que é o NexusAtlas?",
+        "Você usa Rust?"
+      ]
     },
     {
-      "chaves": ["depoimento", "depoimentos", "referencia", "referencias", "recomenda", "o que dizem"],
-      "resposta": "Tem depoimentos do meu gestor na Audicom, de uma coordenadora da Algar, de um coordenador de TI da Uniube e de clientes. Estão todos <a href=\"{raiz}#depoimentos\">na página Sobre</a>."
+      "id": "faculdade",
+      "frases": [
+        "faculdade",
+        "voce estuda",
+        "qual sua formacao",
+        "voce e formado",
+        "qual curso",
+        "uniube",
+        "graduacao",
+        "quando se forma",
+        "sistemas de informacao",
+        "estudos"
+      ],
+      "resposta": "Estudo Sistemas de Informação na Uniube (Universidade de Uberaba), de fevereiro de 2023 a dezembro de 2026. Da faculdade saiu o <a href=\"{raiz}trabalhos/facesafety/\">Face Safety</a>, meu primeiro projeto grande. Os estudos e certificados estão <a href=\"{raiz}#estudos\">na página Sobre</a>.",
+      "segue": [
+        "Tem certificados?",
+        "O que é o Face Safety?"
+      ]
     },
     {
-      "chaves": ["oi", "ola", "bom dia", "boa tarde", "boa noite", "eai", "e ai", "salve"],
-      "resposta": "Oi! Pergunte o que quiser sobre o meu trabalho: projetos, tecnologias, onde trabalho ou como me contratar."
+      "id": "certificados",
+      "acao": "certificados",
+      "frases": [
+        "tem certificados",
+        "certificados",
+        "certificacoes",
+        "cursos",
+        "quais cursos voce fez",
+        "microsoft",
+        "azure",
+        "alura",
+        "wizard"
+      ],
+      "segue": [
+        "Você fala inglês?",
+        "Onde você estuda?"
+      ]
+    },
+    {
+      "id": "favorito",
+      "frases": [
+        "qual o projeto mais legal",
+        "projeto favorito",
+        "projeto preferido",
+        "do que voce mais se orgulha",
+        "maior projeto",
+        "melhor projeto",
+        "projeto principal",
+        "seu destaque",
+        "qual projeto mais importante",
+        "me indica um projeto",
+        "qual projeto devo ver",
+        "por onde comeco",
+        "projeto para ver primeiro",
+        "me mostra um projeto bom"
+      ],
+      "resposta": "O que mais me orgulha é o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>: a operação da Audicom usa todo dia para agenda dos técnicos, mapa em tempo real e assinatura do cliente, no navegador, no Windows e no Android. Tem 63 mil linhas e custa uns R$ 1 de nuvem por mês.",
+      "segue": [
+        "Que tecnologias o NexusAtlas usa?",
+        "Tem algum parecido?",
+        "Qual o mais recente?"
+      ]
+    },
+    {
+      "id": "contato",
+      "frases": [
+        "contato",
+        "qual seu email",
+        "e-mail",
+        "como falo com voce",
+        "falar com voce",
+        "telefone",
+        "whatsapp",
+        "linkedin",
+        "como te acho",
+        "redes sociais",
+        "instagram",
+        "me passa seu contato"
+      ],
+      "resposta": "Pode me escrever no e-mail <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>. Também estou no <a href=\"https://linkedin.com/in/davicjc\">LinkedIn</a> e no <a href=\"https://github.com/Davicjc\">GitHub</a>.",
+      "segue": [
+        "Como te contratar?",
+        "Tem currículo?"
+      ]
+    },
+    {
+      "id": "opensource",
+      "acao": "opensource",
+      "frases": [
+        "open source",
+        "codigo aberto",
+        "seu github",
+        "projetos abertos",
+        "voce contribui com open source",
+        "contribuicao",
+        "contribuiu em algum projeto",
+        "repositorio",
+        "projetos publicos"
+      ],
+      "segue": [
+        "O que é o FXSound for Linux?",
+        "O que é o CJC Tune?"
+      ]
+    },
+    {
+      "id": "ia",
+      "frases": [
+        "voce usa ia",
+        "inteligencia artificial",
+        "trabalha com ia",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "machine learning",
+        "voce mexe com ia",
+        "agentes de ia",
+        "llm"
+      ],
+      "resposta": "Uso IA como ferramenta no dia a dia e já coloquei IA dentro de produto: no <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a> ela sugere a distribuição das ordens de serviço e o gestor aprova, e o <a href=\"{raiz}trabalhos/audicomhub/\">Audicom Hub</a> usa Gemini e OpenAI. Também fiz o <a href=\"{raiz}trabalhos/claudeagy/\">claude-agy</a>, que põe o Claude Code e o Gemini para trabalhar juntos, e tenho agentes de IA rodando num servidor em casa.",
+      "segue": [
+        "O que é o claude-agy?",
+        "Você é uma IA?",
+        "Você tem servidor em casa?"
+      ]
+    },
+    {
+      "id": "meta",
+      "acao": "meta",
+      "frases": [
+        "voce e uma ia",
+        "voce e um robo",
+        "e um bot",
+        "isso e ia",
+        "quem esta respondendo",
+        "como voce funciona",
+        "como esse chat funciona",
+        "e o davi mesmo",
+        "voce e real",
+        "isso e chatgpt",
+        "que ia e essa"
+      ],
+      "segue": [
+        "Como você fez este site?",
+        "Você usa IA?"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "frases": [
+        "como voce fez este site",
+        "como foi feito esse portfolio",
+        "esse site",
+        "este portfolio",
+        "qual tecnologia desse site",
+        "onde esta hospedado",
+        "seu portfolio"
+      ],
+      "resposta": "Este site é estático: um script em Node monta todas as páginas a partir de arquivos JSON, sem framework, e ele fica no Cloudflare Pages. Este chat não usa IA: é o MiniSearch rodando no seu navegador, com tudo o que está escrito aqui, então responde na hora e não manda nada para lugar nenhum.",
+      "segue": [
+        "Você usa IA?",
+        "Quais tecnologias você usa?"
+      ]
+    },
+    {
+      "id": "mora",
+      "frases": [
+        "onde voce mora",
+        "qual sua cidade",
+        "de onde voce e",
+        "uberlandia",
+        "minas gerais",
+        "trabalha remoto",
+        "atende outras cidades",
+        "atende fora de uberlandia",
+        "trabalho remoto",
+        "presencial"
+      ],
+      "resposta": "Moro em Uberlândia, Minas Gerais. Para projetos de fora, faço tudo a distância: conversa por e-mail ou chamada e uma prévia no ar para você acompanhar.",
+      "segue": [
+        "Como te contratar?",
+        "Você fala inglês?"
+      ]
+    },
+    {
+      "id": "ingles",
+      "frases": [
+        "voce fala ingles",
+        "ingles",
+        "idiomas",
+        "english",
+        "do you speak english",
+        "fala outra lingua",
+        "bilingue"
+      ],
+      "resposta": "Falo inglês avançado. Na Algar Telecom eu atendia em inglês clientes internacionais como Verizon, BT e China Telecom, e o meu <a href=\"{raiz}Curriculo/\">currículo</a> tem versão em inglês.",
+      "segue": [
+        "O que você fazia na Algar?",
+        "Tem certificados?"
+      ]
+    },
+    {
+      "id": "interesses",
+      "frases": [
+        "do que voce gosta",
+        "o que te interessa",
+        "hobbies",
+        "o que gosta de fazer",
+        "seus interesses",
+        "o que voce estuda por conta",
+        "o que te empolga",
+        "projetos pessoais",
+        "nas horas vagas"
+      ],
+      "resposta": "Gosto de ir fundo em visão computacional, 3D com WebGL, redes, eBPF no kernel do Linux e IA. Quando bate a curiosidade, eu construo: já fiz equalizador em Rust (<a href=\"{raiz}trabalhos/cjctune/\">CJC Tune</a>), monitor de rede em eBPF (<a href=\"{raiz}trabalhos/banda/\">Banda</a>), extensão que traduz o Spotify (<a href=\"{raiz}trabalhos/verso/\">Verso</a>) e uma <a href=\"{raiz}trabalhos/redepessoal/\">rede própria</a> com servidor em casa.",
+      "segue": [
+        "Você tem servidor em casa?",
+        "Tem projeto com 3D?",
+        "O que é o FitAI?"
+      ]
+    },
+    {
+      "id": "cafe",
+      "frases": [
+        "cafe",
+        "como te apoiar",
+        "doar",
+        "doacao",
+        "pix",
+        "ajudar voce",
+        "pagar um cafe",
+        "apoiar projeto",
+        "cripto"
+      ],
+      "resposta": "Que bom! Dá para me pagar um café por Pix ou cripto <a href=\"{raiz}cafe/\">na página do café</a>. Ajuda a manter os projetos abertos no ar.",
+      "segue": [
+        "Você contribui com open source?"
+      ]
+    },
+    {
+      "id": "premio",
+      "frases": [
+        "premio",
+        "primeiro lugar",
+        "ganhou algum premio",
+        "competicao",
+        "concurso",
+        "reconhecimento",
+        "conquistas"
+      ],
+      "resposta": "Na faculdade, em 2023, o <a href=\"{raiz}trabalhos/facesafety/\">Face Safety</a> ficou em 1º lugar entre os projetos do curso. Hoje eu fico mais feliz com o que está em uso: o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a> roda todo dia na operação da Audicom.",
+      "segue": [
+        "Tem depoimentos?",
+        "Qual o projeto mais legal?"
+      ]
+    },
+    {
+      "id": "contagem",
+      "acao": "contagem",
+      "frases": [
+        "quantos projetos",
+        "quantos trabalhos",
+        "quantos sistemas",
+        "quantos sites voce fez",
+        "quantos clientes",
+        "numero de projetos",
+        "quantidade de projetos",
+        "quantos projetos voce tem",
+        "quantos projetos tem no site"
+      ],
+      "segue": [
+        "Quais clientes você já atendeu?",
+        "Qual o mais recente?"
+      ]
+    },
+    {
+      "id": "clientes",
+      "acao": "clientes",
+      "frases": [
+        "quais clientes voce ja atendeu",
+        "seus clientes",
+        "para quem voce ja trabalhou",
+        "empresas que voce atendeu",
+        "parceiros",
+        "quem ja contratou voce",
+        "trabalhos para clientes",
+        "sites de clientes"
+      ],
+      "segue": [
+        "Tem depoimentos?",
+        "Como te contratar?"
+      ]
+    },
+    {
+      "id": "recentes",
+      "acao": "recentes",
+      "frases": [
+        "qual o mais recente",
+        "projeto mais novo",
+        "ultimo projeto",
+        "no que voce esta trabalhando agora",
+        "o que esta fazendo agora",
+        "projetos em andamento",
+        "em desenvolvimento",
+        "novidades"
+      ],
+      "segue": [
+        "Qual o projeto mais legal?",
+        "Quantos projetos você tem?"
+      ]
+    },
+    {
+      "id": "depoimentos",
+      "acao": "depoimentos",
+      "frases": [
+        "depoimentos",
+        "referencias",
+        "o que dizem de voce",
+        "recomendacoes",
+        "quem recomenda voce",
+        "avaliacoes",
+        "feedback de clientes",
+        "opiniao sobre voce"
+      ],
+      "segue": [
+        "Quais clientes você já atendeu?",
+        "Como foi sua trajetória?"
+      ]
+    },
+    {
+      "id": "obrigado",
+      "frases": [
+        "obrigado",
+        "obrigada",
+        "valeu",
+        "vlw",
+        "brigado",
+        "tchau",
+        "ate mais",
+        "falou",
+        "show",
+        "massa",
+        "top",
+        "legal"
+      ],
+      "resposta": "Eu que agradeço a visita! Se quiser conversar sobre um projeto, é só me escrever em <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>.",
+      "segue": [
+        "Como te contratar?",
+        "Qual o projeto mais legal?"
+      ]
+    },
+    {
+      "id": "forte",
+      "frases": [
+        "qual sua especialidade",
+        "qual a tua especialidade",
+        "seu forte",
+        "no que voce e bom",
+        "voce e front ou back",
+        "front end ou back end",
+        "voce e full stack",
+        "full stack",
+        "frontend",
+        "backend",
+        "voce e bom",
+        "qual seu diferencial",
+        "por que contratar voce"
+      ],
+      "resposta": "Sou full stack: faço a tela, o servidor, o banco e a publicação, quase sempre com JavaScript e Firebase, e entendo a rede por baixo por trabalhar num provedor. O que eu entrego é sistema que roda todo dia, tipo o <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a>. E gosto de ir fundo quando o problema pede: visão computacional, 3D com WebGL, eBPF no kernel.",
+      "segue": [
+        "Qual o projeto mais legal?",
+        "Quais linguagens você usa?",
+        "Tem projeto com 3D?"
+      ]
+    },
+    {
+      "id": "api",
+      "frases": [
+        "faz api",
+        "cria api",
+        "api rest",
+        "integracao",
+        "integra com meu sistema",
+        "integracao com sistema",
+        "webhook",
+        "voce faz backend",
+        "servidor",
+        "faz integracao"
+      ],
+      "resposta": "Faço. Já fiz APIs e servidores em Node.js, Python (FastAPI e Flask) e Cloudflare Workers, e integrações com HubSoft, Spotify, Telegram, RouterOS e RIPEstat. O <a href=\"{raiz}trabalhos/nexusatlas/\">NexusAtlas</a> puxa as ordens de serviço do HubSoft, e o <a href=\"{raiz}trabalhos/rainbowpub/\">Rainbow Pub</a> conversa com o Spotify.",
+      "segue": [
+        "O que é o Rainbow Pub?",
+        "Você faz sistema?"
+      ]
+    },
+    {
+      "id": "vaga",
+      "frases": [
+        "aceita vaga",
+        "esta procurando emprego",
+        "disponivel para trabalhar",
+        "tem estagio",
+        "vaga de emprego",
+        "quer trabalhar com a gente",
+        "proposta de emprego",
+        "aberto a oportunidades",
+        "clt ou pj",
+        "voce esta contratando",
+        "recrutador"
+      ],
+      "resposta": "Hoje sou Programador Júnior na Audicom Telecom. Para conversar sobre qualquer proposta, pode me escrever em <a href=\"mailto:contato@davicjc.com\">contato@davicjc.com</a>; o meu <a href=\"{raiz}Curriculo/\">currículo</a> também está no site.",
+      "segue": [
+        "Como foi sua trajetória?",
+        "Qual o projeto mais legal?"
+      ]
+    },
+    {
+      "id": "equipe",
+      "frases": [
+        "voce trabalha sozinho",
+        "tem equipe",
+        "trabalha em equipe",
+        "quem faz os projetos",
+        "voce terceiriza",
+        "tem socio",
+        "faz tudo sozinho"
+      ],
+      "resposta": "Nos projetos de cliente, sou eu do começo ao fim: conversa, design, código e publicação, então você fala direto com quem faz. Na Audicom trabalho junto com a equipe de redes e ajudo a supervisionar NOC, HelpDesk e CGR.",
+      "segue": [
+        "Como funciona o processo?",
+        "Quanto custa?"
+      ]
+    },
+    {
+      "id": "privado",
+      "frases": [
+        "quanto voce ganha",
+        "qual seu salario",
+        "quantos anos voce tem",
+        "qual sua idade",
+        "voce e casado",
+        "tem namorada",
+        "qual sua religiao",
+        "em quem voce vota",
+        "politica",
+        "qual seu endereco",
+        "onde voce mora exatamente",
+        "seu cpf",
+        "seu telefone pessoal"
+      ],
+      "resposta": "Essa eu deixo de fora daqui. Por aqui eu respondo sobre o meu trabalho: projetos, tecnologias, trajetória e como me contratar.",
+      "segue": [
+        "Quem é você?",
+        "Qual o projeto mais legal?"
+      ]
     }
   ]
 }

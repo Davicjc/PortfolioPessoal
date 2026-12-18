@@ -1,0 +1,26 @@
+// Skyhazy: a IA do davicjc.com. A chave da NVIDIA e o sal dos IPs ficam em secrets (wrangler secret put NVIDIA_API_KEY / SAL).
+{
+  "name": "skyhazy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-28",
+  "account_id": "cc0dda5fd88d426b0c8e5cd31373560e",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "davicjc.com/api/skyhazy*", "zone_name": "davicjc.com" },
+    { "pattern": "www.davicjc.com/api/skyhazy*", "zone_name": "davicjc.com" }
+  ],
+  "d1_databases": [{ "binding": "DB", "database_name": "skyhazy", "database_id": "7ddca9e2-9cdf-4845-8fa1-9c544206f7c5" }],
+  "vars": {
+    "LIMITE_IP": "10",
+    "LIMITE_ESTUDIO_IP": "40",
+    "LIMITE_DIA": "500",
+    "LIMITE_VOZ_IP": "40",
+    "LIMITE_VOZ_CHARS": "15000",
+    "VOZ": "pt-BR-AntonioNeural",
+    "AZURE_SPEECH_REGION": "brazilsouth",
+    "MODELOS": "qwen/qwen4-35b-a3b,nvidia/nemotron-3.5-lightning-30b-a3b",
+    "CONTEXTO_URL": "https://davicjc.com/assets/v4/skyhazy.txt"
+  },
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }],
+  "observability": { "enabled": true }
+}

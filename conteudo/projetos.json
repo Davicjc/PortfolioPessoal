@@ -2,47 +2,47 @@
   {
     "id": "nexusatlas",
     "titulo": "NexusAtlas",
-    "tagline": "O SaaS de ordens de serviço em campo que a operação da Audicom usa todos os dias",
+    "tagline": "O sistema onde a Audicom abre, agenda, acompanha e fecha cada ordem de serviço em campo",
     "categoria": "corporativo",
     "situacao": "no_ar",
     "ano": "2026",
-    "periodo": "mai 2026 — hoje",
+    "periodo": "desde mai 2026",
     "cliente": "Audicom Telecom",
     "imagem": "fotos/projetos/nexusatlas.webp",
-    "contexto": "Na Audicom, as ordens de serviço viviam espalhadas entre o sistema do provedor (HubSoft), planilhas e WhatsApp. O gestor não via onde cada técnico estava, o técnico recebia o endereço por mensagem e a prova do atendimento era uma foto perdida na galeria. Faltava um sistema que escritório e campo usassem ao mesmo tempo, no celular de qualquer técnico, sem criar um servidor novo para a empresa manter.",
-    "descricao": "Plataforma de ordens de serviço em campo: agenda dos técnicos, mapa e rotas em tempo real, chat com chamada de vídeo, IA de despacho e assinatura do cliente no local. Roda no navegador, num app de Windows e num app de Android — sem servidor próprio para manter.",
-    "impacto": "Gestores, técnicos e NOC trabalham sobre o mesmo registro: a OS nasce com os dados do HubSoft, aparece na agenda e no mapa, segue com o técnico até o endereço e fecha com a assinatura do cliente.",
-    "papel": "Criador e único desenvolvedor: produto, arquitetura, front-end, regras de segurança, apps de Windows e Android e suporte à equipe que usa.",
+    "contexto": "Antes, uma ordem de serviço da Audicom passava por três lugares: nascia no HubSoft, era combinada em planilha e chegava ao técnico pelo WhatsApp. O gestor não sabia onde a equipe estava, e a prova do atendimento era uma foto perdida na galeria do celular. Faltava um lugar só, que o escritório e a rua usassem ao mesmo tempo, sem a empresa precisar manter um servidor.",
+    "descricao": "O NexusAtlas organiza o dia da operação: a agenda da equipe em colunas, as OSs no mapa, chat com chamada de vídeo, uma IA que sugere quem atende o quê e a assinatura do cliente na hora do atendimento. Funciona no navegador e como app de Windows, Android e Linux.",
+    "impacto": "Escritório, técnicos e NOC olham para o mesmo registro. A OS chega com os dados do HubSoft, entra na agenda e no mapa, acompanha o técnico até a porta do cliente e fecha com a assinatura dele.",
+    "papel": "Criei sozinho, do zero: produto, arquitetura, telas, regras de segurança, os apps de Windows, Android e Linux e o suporte à equipe que usa no dia a dia.",
     "decisoes": [
       {
         "titulo": "Tempo real sem servidor",
-        "texto": "O Firestore é a camada de dados e também o canal de sinalização: agenda, chat e posição dos técnicos chegam a todas as telas na hora, e as chamadas de voz e vídeo são WebRTC ponto a ponto, com o próprio banco trocando as ofertas. O custo de nuvem fica perto de zero."
+        "texto": "O Firestore guarda os dados e também avisa as telas: agenda, chat e posição dos técnicos chegam a todo mundo na hora. As chamadas de voz e vídeo são WebRTC direto entre os aparelhos, com o próprio banco apresentando um ao outro. A nuvem custa perto de zero."
       },
       {
-        "titulo": "HubSoft só de leitura, por lista fechada",
-        "texto": "O sistema consulta clientes, contratos, equipamentos e uso de banda no HubSoft por OAuth, mas toda chamada passa por uma lista fechada de rotas GET. Rotas que desconectam cliente ou expõem senha são proibidas no código, e senhas que vêm na resposta são removidas antes de chegar à tela."
+        "titulo": "HubSoft só para leitura",
+        "texto": "O sistema consulta clientes, contratos, equipamentos e consumo no HubSoft, mas só por uma lista fechada de rotas de leitura. Rotas que desconectam cliente ou mostram senha são barradas no código, e qualquer senha que venha na resposta é apagada antes de chegar à tela."
       },
       {
-        "titulo": "Um produto, três plataformas",
-        "texto": "O mesmo código web vira PWA, app de Windows (C# com WebView2, instalador próprio e atualização automática que preserva atalhos) e APK de Android. Um registro único de versões diz o que está desatualizado em cada plataforma."
+        "titulo": "Um código, quatro apps",
+        "texto": "O mesmo código web vira PWA, app de Windows (C# com WebView2, instalador próprio e atualização que mantém os atalhos), app de Android e instalador de Linux. Um registro único de versões mostra o que está desatualizado em cada um."
       },
       {
         "titulo": "A IA sugere, o gestor decide",
-        "texto": "A IA de despacho lê as OSs abertas, a distância entre paradas e as equipes do dia e propõe atribuições com uma explicação em linguagem simples. Nada muda sem o gestor aprovar — e cada módulo, IA incluída, pode ser ligado ou desligado por cliente."
+        "texto": "A IA lê as OSs abertas, a distância entre os endereços e a equipe do dia, e propõe quem atende o quê, explicando o motivo em uma frase. Nada muda sem o gestor aprovar. E cada módulo, IA incluída, liga e desliga por cliente."
       }
     ],
     "metricas": [
       {
-        "valor": "63 mil",
+        "valor": "60 mil",
         "rotulo": "linhas de código"
       },
       {
-        "valor": "354",
-        "rotulo": "commits em 5 meses"
+        "valor": "368",
+        "rotulo": "commits em 7 meses"
       },
       {
-        "valor": "3",
-        "rotulo": "plataformas: web, Windows e Android"
+        "valor": "4",
+        "rotulo": "jeitos de usar: web, Windows, Android e Linux"
       },
       {
         "valor": "≈ R$ 1",
@@ -51,28 +51,28 @@
     ],
     "galeria": [
       {
+        "src": "fotos/projetos/nexusatlas/inicio.webp",
+        "legenda": "Tela inicial: o que pede atenção hoje"
+      },
+      {
         "src": "fotos/projetos/nexusatlas/agenda.webp",
-        "legenda": "Agenda dos técnicos"
-      },
-      {
-        "src": "fotos/projetos/nexusatlas/nova-os.webp",
-        "legenda": "Nova ordem de serviço com dados do HubSoft"
-      },
-      {
-        "src": "fotos/projetos/nexusatlas/sugestoes.webp",
-        "legenda": "Sugestões de encaixe na agenda"
-      },
-      {
-        "src": "fotos/projetos/nexusatlas/mapa.webp",
-        "legenda": "Ordens de serviço no mapa"
+        "legenda": "Agenda da equipe, com as OSs pendentes ao lado"
       },
       {
         "src": "fotos/projetos/nexusatlas/detalhe.webp",
-        "legenda": "Detalhe e histórico da OS"
+        "legenda": "Detalhe da OS aberto sem sair da agenda"
       },
       {
-        "src": "fotos/projetos/nexusatlas/rota.webp",
-        "legenda": "Rota do técnico no mapa"
+        "src": "fotos/projetos/nexusatlas/mapa.webp",
+        "legenda": "OSs abertas no mapa da cidade"
+      },
+      {
+        "src": "fotos/projetos/nexusatlas/nova-os.webp",
+        "legenda": "Nova OS puxando os dados do HubSoft"
+      },
+      {
+        "src": "fotos/projetos/nexusatlas/equipe.webp",
+        "legenda": "O dia de cada técnico"
       }
     ],
     "stack": [
@@ -87,71 +87,252 @@
       "PWA"
     ],
     "demo": "https://nexusatlas.com.br/",
-    "nota_demo": "Telas com dados fictícios, do modo de demonstração usado nos vídeos de treinamento.",
-    "destaque": true
+    "nota_demo": "Telas do modo de demonstração, com dados fictícios.",
+    "destaque": true,
+    "funcoes": [
+      {
+        "grupo": "Ordens de serviço",
+        "itens": [
+          "Criar OS colando o texto do HubSoft: código, cliente, endereço e falha se preenchem sozinhos",
+          "Busca do cliente no HubSoft por código, nome, CPF/CNPJ ou MAC, só para leitura",
+          "Ficha completa do cliente aberta sem sair da tela (consultas rápidas)",
+          "OS Rápida para manutenção e agendamento simples",
+          "Tipos de serviço: instalação, manutenção, retirada, visita e outros",
+          "Protocolos, data de venda, disponibilidade do cliente e coordenadas GPS na OS",
+          "Editar, atribuir, reagendar, encerrar, reabrir e excluir OS",
+          "Lixeira com restauração das OS excluídas",
+          "Histórico de cada OS com quem fez cada ação e quando",
+          "Tags coloridas nas OS, com tags em destaque",
+          "Impressão da OS formatada e exportação em CSV",
+          "Aviso quando o cliente tem cadastro inativo ou serviço cancelado"
+        ]
+      },
+      {
+        "grupo": "Agenda e despacho",
+        "itens": [
+          "Agenda do dia em colunas por técnico, com a fila de OS ao lado",
+          "Arrastar a OS da fila para o técnico e o horário certo",
+          "Coluna de pendentes com as OS abertas do dia",
+          "Encaixe inteligente que sugere o melhor horário livre",
+          "Aviso de choque de horário antes de agendar",
+          "Esticar o card para ajustar a duração da OS",
+          "Juntar na mesma coluna técnicos que saem juntos",
+          "Zoom e faixa de horário ajustáveis",
+          "Exportar a agenda do dia em PNG",
+          "Despacho por IA que distribui as OS abertas entre a equipe",
+          "Deslocamento estimado entre uma OS e a próxima, com ida e volta pela sede"
+        ]
+      },
+      {
+        "grupo": "Mapa das OS e da equipe",
+        "itens": [
+          "Mapa com as OS e os técnicos em tempo real",
+          "Rotas dos técnicos em linha reta ou pelas ruas",
+          "Mapa híbrido, satélite, ruas, escuro e claro",
+          "Camadas liga e desliga: pinos das OS, técnicos e rotas",
+          "Sede no mapa como ponto de partida e de volta",
+          "Rota do dia de cada técnico com as paradas numeradas"
+        ]
+      },
+      {
+        "grupo": "Atlas: mapa da rede",
+        "itens": [
+          "Mapa colaborativo da rede em tela cheia, salvo e sincronizado em tempo real",
+          "Vários perfis de mapa por empresa",
+          "Ferramentas de pino, rota, área, círculo, texto e medição, com atalhos de teclado",
+          "Tipos de pino próprios da empresa, com ícone do equipamento",
+          "Gestão das portas de CTO, caixa de emenda, rack, OLT e POP em grade ou diagrama",
+          "Fibras do cabo lidas a partir do nome no padrão do GeoGrid",
+          "Estudo de viabilidade por cabeamento: um clique no cliente e ele acha a caixa com porta livre",
+          "Traçado do cabo novo pelas ruas, com rota personalizável",
+          "Viabilidade de rádio com a torre mais próxima e o perfil do enlace",
+          "Importa GeoJSON, KML e KMZ do GeoGrid e exporta GeoJSON completo",
+          "Eventos naturais da NASA no mapa",
+          "Altitude do ponto, coordenadas em decimal e DMS e busca por endereço",
+          "Modo leve para computador fraco ou mapa muito cheio",
+          "Layout próprio no celular, com gaveta, mira de precisão e modo deitado"
+        ]
+      },
+      {
+        "grupo": "Técnico em campo",
+        "itens": [
+          "Painel feito para o celular, com tema claro e escuro",
+          "OS do dia com seletor de ontem, hoje, amanhã e qualquer data",
+          "Executar a OS com resumo do serviço, fotos e assinatura do cliente na tela",
+          "Termo jurídico aceito pelo cliente e guardado junto com a OS",
+          "Não executado com motivo obrigatório e foto de evidência",
+          "Editar a OS em campo e complementar o resumo depois",
+          "Localização em tempo real enquanto o painel está aberto",
+          "Menu principal com chat, notas, tarefas, painel, lembretes, IA e rota do dia",
+          "Saída automática depois de 10 minutos sem uso"
+        ]
+      },
+      {
+        "grupo": "Equipe e painel",
+        "itens": [
+          "Painel com indicadores por período: total, abertas, concluídas, não executadas",
+          "Gráficos por status, tipo de serviço, técnico, dia e horário",
+          "Ranking dos técnicos com taxa de conclusão e quilômetros rodados",
+          "Comparação de rota em linha reta e pelas ruas",
+          "Lista da equipe com status, agenda, rota e posição atual",
+          "Ver a mão do técnico: a agenda dele em qualquer dia",
+          "Tela inicial com saudação, clima, números do dia e o que precisa de atenção"
+        ]
+      },
+      {
+        "grupo": "Radar pós-venda",
+        "itens": [
+          "Alerta de clientes instalados há mais de N dias",
+          "Reincidência: clientes com falhas repetidas pelo mesmo código",
+          "Filtro por período e botão de ignorar com lista de ignorados"
+        ]
+      },
+      {
+        "grupo": "Comunicação",
+        "itens": [
+          "Chat em grupos e conversas privadas em tempo real",
+          "GIFs, emojis e imagens com visualização em tela cheia",
+          "Leitura sincronizada entre aparelhos",
+          "Ligação de voz e vídeo pelo navegador, com toque personalizado",
+          "Compartilhamento de tela na chamada",
+          "Reconexão automática, aviso de ocupado e chamada cancelada em 45 s",
+          "Funciona entre operadoras diferentes, com servidor de retransmissão",
+          "Notificações que levam direto à conversa ou ao lembrete"
+        ]
+      },
+      {
+        "grupo": "Produtividade",
+        "itens": [
+          "Tarefas com listas pessoais, times e listas inteligentes",
+          "Modo lista e quadro: pendente, em andamento, concluída e não executada",
+          "Etapas, prazos, repetição, prioridade e responsáveis em cada tarefa",
+          "Lembretes pessoais e públicos com comentários",
+          "Lembretes em lista, agenda ou calendário mensal",
+          "Aniversários da equipe e de pessoas sem login, com PDF para imprimir",
+          "Notas pessoais com editor de texto rico e cores",
+          "Escalas e plantões, com leitura do ponto Secullum, inclusive 12x36",
+          "Links externos abertos dentro do sistema"
+        ]
+      },
+      {
+        "grupo": "Documentos",
+        "itens": [
+          "Estúdio de documentos: contratos, termos, recibos, declarações e propostas",
+          "Modelos prontos e modelos avançados com capa e galeria",
+          "Edição clicando direto no documento",
+          "Variáveis como cliente, CPF, valor e data preenchidas na hora",
+          "Gerar e corrigir documento com IA",
+          "Identidade da empresa com logo, carimbo e assinatura",
+          "Impressão em A4 e PDF"
+        ]
+      },
+      {
+        "grupo": "Inteligência artificial",
+        "itens": [
+          "Chat com IA que conhece as OS abertas, a equipe e o clima",
+          "Vários provedores: OpenAI, Claude, Gemini, Groq, OpenRouter, Mistral, DeepSeek e IA local",
+          "Base de conhecimento da empresa em seções que ligam e desligam",
+          "Consulta ao HubSoft dentro da IA, quando o gestor libera",
+          "Modo IPAM: a IA consulta o inventário de IPs e mostra o raciocínio",
+          "Cosminho: assistente que tira dúvidas sobre o próprio sistema"
+        ]
+      },
+      {
+        "grupo": "IPAM e inventário de rede",
+        "itens": [
+          "Prefixos IPv4 e IPv6 em árvore, com grade de IPs e ocupação",
+          "Registrar IP único, faixa ou lote, com fabricante descoberto pelo MAC",
+          "Fatiar bloco em sub-redes e achar blocos livres",
+          "Mapa de prefixos navegável",
+          "Consulta de ASN, IP e prefixo nos registros da internet",
+          "Provedores, empresas, sites, racks, equipamentos, interfaces e cabos",
+          "VLANs com IDs livres, VRFs, circuitos, rádio, VPN e topologia",
+          "Leitura da configuração de MikroTik e outros para cadastrar sozinho",
+          "Configuração inicial a partir do ASN da empresa",
+          "Matriz de contatos de suporte das operadoras",
+          "Log de auditoria e modo de exemplo"
+        ]
+      },
+      {
+        "grupo": "Administração",
+        "itens": [
+          "Várias empresas no mesmo sistema, cada uma com seu ID",
+          "Cadastro de usuários com papéis de gestor, técnico e perfil duplo",
+          "Permissão por aba para cada usuário",
+          "Bloquear, apagar e restaurar usuários, com nota interna",
+          "Super administrador que libera módulos e recursos por empresa",
+          "Liga e desliga recursos do técnico: IA, chat, tarefas, painel e rastreamento",
+          "Integrações com HubSoft, Giphy, Secullum e provedor de IA",
+          "Escolha dos campos da nota técnica e dos avisos ao buscar cliente",
+          "Texto jurídico da assinatura editável",
+          "Sede da empresa para o cálculo das rotas",
+          "Chaves de API para outros sistemas abrirem OS, com manual e cliente JS",
+          "Regras de segurança no banco por empresa e por papel"
+        ]
+      },
+      {
+        "grupo": "Apps e acesso",
+        "itens": [
+          "Login com e-mail, senha e ID da empresa, com recuperação de senha",
+          "Verificação de câmera, microfone e notificações na entrada",
+          "Funciona no navegador e instala como PWA",
+          "App para Windows com instalador e atualização automática",
+          "App para Android em APK",
+          "Instalador para Linux",
+          "Chip de versão e histórico de atualizações"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-07"
   },
   {
     "id": "audicomhub",
     "titulo": "Audicom Hub",
-    "tagline": "Portal interno com 10 módulos — chamados, rondas, frota e estoque — e permissão aplicada no banco",
+    "tagline": "O portal interno da Audicom: chamados, frota, compras e base técnica, cada pessoa vendo só o que pode",
     "categoria": "corporativo",
     "situacao": "no_ar",
     "ano": "2026",
-    "periodo": "jun 2026 — hoje",
+    "periodo": "desde jun 2026",
     "cliente": "Audicom Telecom",
     "imagem": "fotos/projetos/audicomhub.webp",
-    "contexto": "A operação tinha fluxos internos espalhados — chamados, pedidos de manutenção, rondas técnicas nas catracas de clientes — e o conhecimento de suporte a roteadores morava na cabeça de poucas pessoas.",
-    "descricao": "Reúne em um só portal os fluxos internos da operação: chamados, solicitações de manutenção, base de conhecimento de roteadores e registro de rondas técnicas. A autorização em três níveis (user, admin, superadmin) é aplicada nas regras do Firestore, não apenas na interface, e o formulário de ronda salva rascunho automaticamente para o técnico retomar após queda de conexão.",
-    "impacto": "Registro de rondas em campo sobrevive a queda de conexão, e o acesso por função e por cliente fica delimitado no próprio banco.",
-    "papel": "Desenvolvedor full stack, responsável pela arquitetura, modelagem de dados e regras de segurança",
+    "contexto": "Na Audicom, cada processo interno tinha um jeito próprio: pedido de equipamento por mensagem, manutenção de carro anotada em caderno, configuração de roteador guardada na cabeça de quem já tinha feito. Quando alguém faltava, o conhecimento faltava junto.",
+    "descricao": "O Hub junta sete ferramentas da operação num login só: abertura de chamado guiada, base técnica de roteadores e de ativação, links da equipe, pedidos de manutenção, compra de equipamentos com aprovação e chat, e a frota de veículos com alertas. As rondas nas catracas também nasceram aqui e cresceram até virar um sistema próprio, o Giro.",
+    "impacto": "Pedido de compra tem dono, aprovador e histórico. O carro avisa antes da revisão vencer. E o chamado sai pronto, no mesmo formato, de qualquer pessoa do suporte.",
+    "papel": "Fiz sozinho, do desenho à publicação: arquitetura, modelagem dos dados, regras de segurança e cada um dos módulos.",
     "decisoes": [
       {
-        "titulo": "Permissão no banco",
-        "texto": "Três níveis (user, admin, superadmin) e cliente externo só-leitura, validados nas regras do Firestore — não apenas escondidos na interface."
+        "titulo": "Permissão que vale no banco",
+        "texto": "Além dos papéis de usuário, admin e superadmin, cada módulo tem permissões próprias, como criar, editar e apagar de vez. O que dá para separar com segurança é cobrado nas regras do Firestore, não só escondido na tela: quem não tem o módulo não lê nem uma linha dele."
       },
       {
-        "titulo": "Ronda que sobrevive à queda de sinal",
-        "texto": "A ronda nasce como rascunho e salva sozinha a cada pausa na digitação, com as fotos numa subcoleção. Se o técnico perder o sinal, continua de onde parou."
+        "titulo": "Chamado em cinco passos",
+        "texto": "Abrir chamado virou um passo a passo: o sistema consulta o cliente no HubSoft só para leitura, a IA organiza o relato, a pessoa confere os dados e o texto final sai pronto para colar. Cada abertura fica num histórico que ninguém edita nem apaga."
       },
       {
-        "titulo": "Só conta o que foi concluído",
-        "texto": "Uma ronda só vira “concluída” com os campos mínimos — e as regras do banco recusam o contrário. Dashboards e relatórios em PDF ignoram rascunhos."
+        "titulo": "Compra com aprovação e rastro",
+        "texto": "O pedido de equipamento passa por aprovadores escolhidos por busca e tem chat com foto e PDF. Cada ação vira um registro imutável na própria conversa. As pendências vão para um grupo do Telegram, e um painel mostra quem mais pede, quanto e o quê."
       },
       {
         "titulo": "Frota que avisa antes de quebrar",
-        "texto": "Cada veículo tem um plano de manutenção por quilometragem e por data, com alertas que cruzam os dois, vencimento de documentos e gráficos de custo por mês, por veículo e por categoria. Uma IA preenche o plano do fabricante a partir do modelo do carro."
+        "texto": "Cada carro tem um plano de manutenção por quilometragem e por data, e o sistema cruza os dois com o vencimento dos documentos. A IA busca o plano do fabricante pelo modelo do carro, e os gráficos mostram o gasto por mês, por veículo e por categoria."
       }
     ],
     "metricas": [
       {
-        "valor": "34 mil",
+        "valor": "25 mil",
         "rotulo": "linhas de código"
       },
       {
-        "valor": "10",
-        "rotulo": "módulos no mesmo portal"
+        "valor": "7",
+        "rotulo": "módulos num login só"
       },
       {
-        "valor": "3 + 1",
-        "rotulo": "níveis de acesso + cliente só-leitura"
-      }
-    ],
-    "galeria": [
-      {
-        "src": "fotos/projetos/audicomhub/frota-painel.webp",
-        "legenda": "Frota: alertas por quilometragem, data e documentos"
+        "valor": "3 níveis",
+        "rotulo": "de acesso, mais permissões por módulo"
       },
       {
-        "src": "fotos/projetos/audicomhub/frota-custos.webp",
-        "legenda": "Custos por mês, por veículo e por categoria"
-      },
-      {
-        "src": "fotos/projetos/audicomhub/modulos.webp",
-        "legenda": "Os módulos que cada pessoa pode acessar"
-      },
-      {
-        "src": "fotos/projetos/audicomhub/frota-veiculos.webp",
-        "legenda": "Veículos com o estado de cada um"
+        "valor": "61",
+        "rotulo": "commits em 6 meses"
       }
     ],
     "stack": [
@@ -161,38 +342,129 @@
       "Firestore Rules",
       "Chart.js",
       "PWA",
-      "Gemini / OpenAI"
+      "Gemini / OpenAI",
+      "Telegram Bot API",
+      "HubSoft API"
     ],
     "demo": "https://davicjc.github.io/AudicomHub/",
     "repo": "",
-    "nota_demo": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
-    "destaque": true
+    "nota_demo": "Telas com dados fictícios, com o sistema rodando em modo de demonstração.",
+    "destaque": true,
+    "funcoes": [
+      {
+        "grupo": "Chamados",
+        "itens": [
+          "Abertura guiada em 5 passos: HubSoft, chat do James, dados, resumo e resultado",
+          "Consulta do cliente no HubSoft por código, só para leitura, com escolha do ponto",
+          "Escolha de quais dados do cliente entram no chamado",
+          "Resumo do chamado escrito pela IA a partir do atendimento",
+          "Texto final pronto para copiar, mais o script para falar com o cliente",
+          "Histórico de chamados que ninguém edita nem apaga, com comentários",
+          "Link de chamado protegido por senha para quem está fora do Hub"
+        ]
+      },
+      {
+        "grupo": "Solicitação de equipamentos",
+        "itens": [
+          "Pedido com título, categoria, prioridade e justificativa",
+          "Itens com produto, quantidade, valor e link de compra",
+          "Catálogo de produtos para adicionar itens com um clique",
+          "Imagens anexadas ao pedido",
+          "Aprovadores escolhidos por busca entre os usuários",
+          "Fluxo completo: pendente, aprovada, reprovada, comprada e recebida",
+          "Reabrir o pedido e voltar às aprovações",
+          "Chat em cada pedido com foto e PDF",
+          "Registro imutável de cada ação dentro da conversa",
+          "Lista de pendentes enviada a um grupo do Telegram",
+          "Filtros por situação e por período: 30 dias, 90 dias, 6 e 12 meses",
+          "Painel de métricas: gasto por mês, situação e quem mais pede",
+          "Visão do administrador com todos os pedidos",
+          "Lixeira com restauração e exclusão definitiva por permissão"
+        ]
+      },
+      {
+        "grupo": "Manutenções",
+        "itens": [
+          "Pedido de manutenção com solicitante, título, descrição, MAC e prioridade",
+          "Consulta dos próprios pedidos pelo CPF",
+          "Filtros por situação: em andamento, realizadas e sem solução",
+          "Filtros por período e ordenação por data ou prioridade",
+          "Área administrativa para mudar a situação e comentar",
+          "Prioridades crítica, média e básica",
+          "Exportação dos dados"
+        ]
+      },
+      {
+        "grupo": "Frota de veículos",
+        "itens": [
+          "Cadastro do veículo com apelido, marca, modelo, km, combustível, Renavam, chassi e foto",
+          "Plano de manutenção por quilometragem e por tempo",
+          "Alertas de troca vencida ou chegando, por km e por data",
+          "Documentos com vencimento: IPVA, licenciamento e seguro",
+          "Registro de manutenção preventiva, corretiva e revisão programada",
+          "Peças, mão de obra, oficina e total de cada serviço",
+          "Plano do fabricante buscado pela IA a partir do modelo do carro",
+          "Gráficos de gasto por mês, por veículo e por categoria",
+          "Painel com a frota em dia e os alertas prioritários"
+        ]
+      },
+      {
+        "grupo": "Base técnica",
+        "itens": [
+          "Suporte de roteadores com DNS, grupos de senhas, OLTs, VLANs e presets",
+          "Presets por fabricante e modelo, com arquivos anexados",
+          "Suporte de operações com tutoriais passo a passo com foto ou manual em texto",
+          "Ordem das abas e dos cartões ajustável",
+          "Agregador de links da equipe com título, ícone e descrição",
+          "Lixeira em cada módulo"
+        ]
+      },
+      {
+        "grupo": "Acesso e segurança",
+        "itens": [
+          "Um login para todos os módulos",
+          "Papéis de usuário, admin e superadmin, mais cliente só de leitura",
+          "Permissões por módulo: adicionar, editar, reordenar, lixeira e apagar de vez",
+          "Cada usuário vê só os módulos liberados para ele",
+          "Regras do Firestore cobram o isolamento entre módulos",
+          "Usuário bloqueado perde o acesso na hora",
+          "Registro de quem criou cada item",
+          "Painel administrativo para usuários e permissões",
+          "Instala como app (PWA)"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "giro",
     "titulo": "Giro",
-    "tagline": "Gestão das catracas dos clientes da Audicom, da etiqueta QR ao relatório",
+    "tagline": "Cada catraca dos clientes da Audicom com etiqueta, ficha e histórico próprios",
     "categoria": "corporativo",
     "situacao": "no_ar",
     "ano": "2026",
     "cliente": "Audicom Telecom",
     "imagem": "fotos/projetos/giro.webp",
-    "contexto": "As manutenções de catraca eram controladas pelas Rondas, um módulo do Audicom Hub que não identificava cada equipamento nem guardava o histórico por aparelho. Era difícil saber o que já tinha sido trocado e quando.",
-    "descricao": "Sistema para cadastrar e manter as catracas instaladas nos clientes da Audicom. Cada catraca ganha um código próprio e uma etiqueta QR em PDF. Em campo, o técnico escaneia, registra o atendimento com fotos e peças trocadas, e o gestor tira relatórios em PDF ou planilha. O cliente acompanha a própria empresa e abre ocorrências.",
-    "impacto": "Cada catraca tem histórico próprio, o técnico registra o atendimento no local mesmo sem sinal, e o cliente vê o que foi feito sem precisar ligar.",
-    "papel": "Criador e único desenvolvedor: produto, interface, regras de segurança, testes automatizados e vídeo tutorial.",
+    "contexto": "As manutenções de catraca ficavam nas Rondas, um módulo do Audicom Hub que registrava a visita mas não sabia qual aparelho tinha sido atendido. Saber o que já tinha sido trocado, em qual catraca e quando, dependia da memória de quem foi.",
+    "descricao": "No Giro, cada catraca ganha um código e uma etiqueta QR. Em campo, o técnico aponta o celular, abre a ficha do aparelho e registra o atendimento com fotos e peças trocadas. O sistema acompanha a visita do dia, mostrando quantas catracas do local já foram vistas e quais faltam. O cliente entra, vê só a própria empresa e abre ocorrências, e o gestor tira relatórios em PDF ou planilha.",
+    "impacto": "Cada catraca tem história própria, o atendimento é registrado na frente do aparelho mesmo sem sinal, e o cliente vê o que foi feito sem precisar ligar.",
+    "papel": "Criei sozinho: produto, telas, regras de segurança, testes automatizados, a importação dos dados antigos do Hub e o vídeo tutorial narrado.",
     "decisoes": [
       {
-        "titulo": "Um código próprio para cada catraca",
-        "texto": "Cada catraca nasce com um código de 6 caracteres, sem letras que se confundem, que vira a etiqueta QR. O número de série real é associado depois, em campo, e pode mudar sem quebrar o histórico."
+        "titulo": "Um código para cada catraca",
+        "texto": "Cada catraca nasce com um código de 6 caracteres, sem letras que se confundem, e ele vira a etiqueta QR. O número de série real é associado depois, em campo, e pode mudar sem quebrar o histórico."
       },
       {
-        "titulo": "Permissões nas regras do banco",
-        "texto": "Master, funcionário e cliente têm papéis definidos nas regras do Firestore, cobertas por 23 testes automatizados. A interface só esconde botões; quem protege os dados é o banco."
+        "titulo": "Permissão que o banco cobra",
+        "texto": "Master, funcionário e cliente têm papéis definidos nas regras do Firestore, cobertas por 23 testes automatizados. A tela só esconde botões; quem protege os dados é o banco."
       },
       {
-        "titulo": "Funciona sem sinal",
-        "texto": "O Firestore guarda os atendimentos no aparelho e sincroniza quando a internet volta, porque catraca costuma ficar em lugar com sinal fraco."
+        "titulo": "Funciona onde não tem sinal",
+        "texto": "Catraca costuma ficar em portaria e subsolo. O Firestore guarda o atendimento no celular e sincroniza sozinho quando a internet volta."
+      },
+      {
+        "titulo": "Feito para quem nunca usou",
+        "texto": "O menu tem cinco itens e a tela inicial diz o que fazer agora. Um vídeo de 7 minutos, narrado e com dados fictícios, ensina o resto. E os dados das Rondas vieram junto, com um botão de importação."
       }
     ],
     "stack": [
@@ -221,7 +493,95 @@
         "src": "fotos/projetos/giro/celular.webp",
         "legenda": "No celular do técnico: início, ficha da catraca e registro em campo"
       }
-    ]
+    ],
+    "periodo": "desde nov 2026",
+    "metricas": [
+      {
+        "valor": "23",
+        "rotulo": "testes nas regras de segurança"
+      },
+      {
+        "valor": "8",
+        "rotulo": "fotos por atendimento"
+      },
+      {
+        "valor": "3",
+        "rotulo": "tamanhos de etiqueta QR"
+      },
+      {
+        "valor": "7 min",
+        "rotulo": "de vídeo tutorial narrado"
+      }
+    ],
+    "funcoes": [
+      {
+        "grupo": "Cadastro",
+        "itens": [
+          "Cliente, local e catracas, com busca",
+          "No local, só a quantidade de catracas: os códigos são gerados sozinhos",
+          "Código próprio de 6 caracteres sem letras que se confundem",
+          "Associar o número real do aparelho em campo: fabricante, modelo e série",
+          "Catálogo de peças com foto",
+          "Itens removidos com restauração"
+        ]
+      },
+      {
+        "grupo": "Etiquetas",
+        "itens": [
+          "Etiquetas QR em PDF, em três tamanhos, no A4",
+          "QR vetorial que abre a ficha da catraca direto pela câmera do celular",
+          "Endereço das etiquetas configurável"
+        ]
+      },
+      {
+        "grupo": "Em campo",
+        "itens": [
+          "Leitor de QR dentro do sistema, com reforço para câmeras ruins",
+          "Atendimento com tipo: preventiva, corretiva, inspeção ou instalação",
+          "Estado da catraca: funcionando, com problema ou parada",
+          "Peças trocadas e até 8 fotos por atendimento",
+          "Salvar e escanear a próxima sem voltar ao menu",
+          "Visita do dia: quantas catracas do local já foram vistas e quais faltam",
+          "Funciona sem sinal e sincroniza quando a internet volta"
+        ]
+      },
+      {
+        "grupo": "Ocorrências",
+        "itens": [
+          "Cliente ou equipe abre ocorrência numa catraca",
+          "O técnico resolve marcando no próprio atendimento"
+        ]
+      },
+      {
+        "grupo": "Relatórios",
+        "itens": [
+          "Atendimentos por período, empresa e local, com ou sem fotos",
+          "Resumo por catraca e peças trocadas",
+          "PDF ou planilha (CSV para Excel)",
+          "Histórico em PDF de cada catraca"
+        ]
+      },
+      {
+        "grupo": "Acessos",
+        "itens": [
+          "Master, funcionário e cliente",
+          "Funcionário com permissões marcadas uma a uma",
+          "Cliente vê só a própria empresa e, se marcado, só alguns locais",
+          "Regras do banco cobertas por 23 testes automatizados",
+          "Histórico de ações dos usuários"
+        ]
+      },
+      {
+        "grupo": "Para começar",
+        "itens": [
+          "Tela inicial com o que fazer agora e primeiros passos",
+          "Menu de 5 itens pensado para quem nunca usou",
+          "Vídeo tutorial de 7 minutos narrado",
+          "Importação das peças, locais e catracas das antigas Rondas do Hub"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-07"
   },
   {
     "id": "rainbowpub",
@@ -304,7 +664,102 @@
         "src": "fotos/projetos/rainbowpub/painel.webp",
         "legenda": "Painel da equipe com os pedidos ao vivo (dados fictícios)"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Jukebox para o cliente",
+        "itens": [
+          "Página de música aberta pelo celular, da mesa",
+          "Busca de música ou artista",
+          "Tocando agora e a seguir no Spotify, ao vivo",
+          "Fila com os pedidos da galera e a posição de cada um",
+          "Pedido vai com o nome real de quem pediu",
+          "Uma música por pessoa a cada 5 minutos",
+          "Confere pelo GPS se a pessoa está no bar",
+          "Verificação contra robôs antes do pedido",
+          "Pedido direto ou aguardando aprovação da casa",
+          "Sugestão de música quando ela não está liberada",
+          "Aviso quando os pedidos estão pausados ou a jukebox desligada",
+          "Fila zera sozinha todo dia ao meio-dia"
+        ]
+      },
+      {
+        "grupo": "Controle do som pela equipe",
+        "itens": [
+          "Fila ao vivo dos clientes no painel",
+          "Modo direto ou com aprovação da casa",
+          "Spotify inteiro, só playlists da casa ou só playlists marcadas",
+          "Aprovar, pular faixa e zerar fila",
+          "Bloquear música, artista ou quem pediu",
+          "Bloquear músicas marcadas como explícitas",
+          "Listas de pessoas e músicas bloqueadas, com desbloqueio",
+          "Conectar e trocar a conta do Spotify do bar",
+          "Playlist da casa segue tocando no fundo",
+          "Só a próxima música vai para o Spotify, com trava contra envio duplo"
+        ]
+      },
+      {
+        "grupo": "Noite cheia",
+        "itens": [
+          "Buscas e música atual guardadas no servidor",
+          "Toda música já pedida vira acervo local",
+          "Se o Spotify limitar, o pedido continua pelo acervo",
+          "Limite de músicas do mesmo artista"
+        ]
+      },
+      {
+        "grupo": "Cardápio e pedidos",
+        "itens": [
+          "Cardápio por seções: drinks autorais, cervejas, doses, porções, espetinhos e jantinha",
+          "Ilustração própria de copo para cada drink",
+          "Status do bar: aberto agora, abre hoje às tantas ou fechado",
+          "Comanda com subtotal em tempo real",
+          "Pedido da mesa acompanhado ao vivo até a entrega",
+          "Pedido feito de longe é recusado pelo próprio banco"
+        ]
+      },
+      {
+        "grupo": "Balcão",
+        "itens": [
+          "Pedidos ao vivo por etapa: recebido, preparando, pronto, entregue e cancelado",
+          "Alerta sonoro de pedido novo",
+          "Avançar a comanda com um clique",
+          "Aviso quando o preço mudou depois do pedido",
+          "Liga e desliga o recebimento de pedidos",
+          "Cadastro de produtos, categorias, preços e fotos",
+          "Item esgotado some na hora do cardápio",
+          "Ordem dos itens ajustável",
+          "Ponto do bar, raio do GPS e horários por dia da semana"
+        ]
+      },
+      {
+        "grupo": "Relatório da noite",
+        "itens": [
+          "Noite do bar agrupada até o meio-dia seguinte",
+          "Faturamento, pedidos concluídos, cancelados e ticket médio",
+          "Mais vendidos, categorias, horários de pico e local (mesa, balcão, sinuca)",
+          "Exportação em planilha e impressão para bobina térmica"
+        ]
+      },
+      {
+        "grupo": "Página da casa",
+        "itens": [
+          "Manifesto de acolhimento LGBTQIA+",
+          "Galeria de fotos",
+          "Horários por dia, mapa com rota e Instagram"
+        ]
+      },
+      {
+        "grupo": "Segurança",
+        "itens": [
+          "Sem cadastro público: só a equipe cadastrada entra no painel",
+          "Permissão por conta da equipe nas regras do banco",
+          "Chave do Spotify nunca vai para o navegador",
+          "Roda no plano grátis do Cloudflare e do Firebase, na conta da dona"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-09"
   },
   {
     "id": "cards2u",
@@ -345,7 +800,45 @@
         "src": "fotos/projetos/cards2u/celular.webp",
         "legenda": "O site no celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Monte o seu cartão",
+        "itens": [
+          "Configurador que muda o cartão na hora conforme o uso, o acabamento e o chip",
+          "Virar o cartão para ver frente e verso",
+          "Ver por dentro: raio X mostrando a antena e o chip",
+          "Ficha técnica do cartão montado",
+          "Pedir orçamento já com o cartão escolhido"
+        ]
+      },
+      {
+        "grupo": "Conteúdo",
+        "itens": [
+          "Três tecnologias explicadas: código de barras ou QR, aproximação de baixa frequência e alta frequência com memória",
+          "Processo do arquivo à caixa: arte e dados variáveis, impressão frente e verso, conferência e entrega",
+          "Trabalhos já entregues em pilha de cartões",
+          "Quem usa: bares, lojas, cafeterias, eventos, clubes e empresas",
+          "Perguntas frequentes sobre cartão PVC"
+        ]
+      },
+      {
+        "grupo": "Contato",
+        "itens": [
+          "Formulário de orçamento com nome, empresa, WhatsApp e e-mail",
+          "Botões de WhatsApp e e-mail da empresa"
+        ]
+      },
+      {
+        "grupo": "Site",
+        "itens": [
+          "Hero com o cartão que se monta na entrada",
+          "Página 404 própria, sitemap e robots",
+          "Funciona no celular e respeita quem prefere menos movimento"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-14"
   },
   {
     "id": "cjctune",
@@ -424,7 +917,56 @@
         "src": "fotos/projetos/cjctune/celular.webp",
         "legenda": "O site no celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Som",
+        "itens": [
+          "Equalizador de 10 faixas para todo o som do Linux",
+          "Curva na tela igual à resposta real dos filtros",
+          "Arrastar os pontos da curva ou usar os controles",
+          "Espectro ao vivo por trás da curva",
+          "Efeitos: fidelidade, ambiente, reforço dinâmico, surround 3D e HyperBass",
+          "10 predefinições prontas",
+          "Filtros que deslizam entre ajustes, sem estalo",
+          "Compressor e limitador para não distorcer"
+        ]
+      },
+      {
+        "grupo": "Saída de áudio",
+        "itens": [
+          "Lista os dispositivos e mostra qual está em uso",
+          "Modo automático que segue o fone ou caixa que você conectar",
+          "Reiniciar o serviço de áudio sem fechar nada: resolve som estalando, travado ou sumido",
+          "Se recupera sozinho quando o servidor de áudio cai",
+          "Funciona com PipeWire e PulseAudio"
+        ]
+      },
+      {
+        "grupo": "App",
+        "itens": [
+          "Ícone na bandeja: mostrar, esconder, ligar efeitos, reiniciar e sair",
+          "Fechar a janela deixa o som processado rodando",
+          "Tema claro, escuro ou automático e 8 cores de destaque",
+          "Iniciar com o sistema, já escondido na bandeja",
+          "Atualização pelo próprio app, conferindo o SHA-256 do arquivo",
+          "Exportar e importar a configuração em JSON",
+          "Lê a configuração exportada pelo FXSound for Linux",
+          "Português, inglês, espanhol e chinês",
+          "Leve: o espectro para quando a janela está escondida"
+        ]
+      },
+      {
+        "grupo": "Instalação e testes",
+        "itens": [
+          "AppImage e pacote .deb",
+          "Site próprio com página de download",
+          "46 testes automáticos do processador, configuração e roteamento",
+          "Teste de áudio com placas de som falsas no GitHub Actions"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-07"
   },
   {
     "id": "fxsound",
@@ -509,7 +1051,42 @@
         "rotulo": "Projeto do Rahul",
         "url": "https://github.com/Raul909/FXSound_For_Linux"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "O que o FXSound faz",
+        "itens": [
+          "Equalizador de 10 bandas para todo o som do sistema",
+          "Reforço de grave, surround e presets",
+          "Funciona com PipeWire e PulseAudio",
+          "12 idiomas"
+        ]
+      },
+      {
+        "grupo": "O que eu propus (1.3.0)",
+        "itens": [
+          "Medição do porquê a janela pesava no processador",
+          "Placa de vídeo só onde ela funciona bem, com proteção contra travar",
+          "Fim dos brilhos animados que redesenhavam a tela a cada quadro",
+          "Visualizador que para quando a janela some",
+          "Consumo parado de 70 a 90% para 3 a 6% de um núcleo"
+        ]
+      },
+      {
+        "grupo": "O que eu programei (1.4.0)",
+        "itens": [
+          "Exportar a configuração para um arquivo",
+          "Importar a configuração de um arquivo",
+          "Janela de salvar e abrir aberta pelo lado em Rust",
+          "Arquivo com nome de formato e versão: JSON estranho ou de versão nova é recusado com aviso",
+          "Saída de áudio fica fora do arquivo, porque é de cada máquina",
+          "Valores importados passam pela mesma limpeza das configurações",
+          "Textos novos traduzidos para os 12 idiomas",
+          "7 testes novos em Rust"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-16"
   },
   {
     "id": "toquepad",
@@ -552,7 +1129,205 @@
         "src": "fotos/projetos/toquepad/controle.webp",
         "legenda": "O controle completo no navegador do celular, sem app"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Controle no celular",
+        "itens": [
+          "Abre pelo QR code, direto no navegador, sem instalar nada",
+          "A, B, X, Y, LB, RB, LT, RT, Back, Guide, Start, L3 e R3",
+          "D-pad de 8 direções e dois analógicos com zona morta",
+          "Multitoque: segurar o analógico e apertar botões ao mesmo tempo",
+          "Arrastar o dedo de um botão para outro",
+          "Se ajusta à área visível: barras do navegador, notch e indicador",
+          "Tela cheia no Android e no iPad, com trava na horizontal",
+          "No iPhone, vira app pela Tela de Início"
+        ]
+      },
+      {
+        "grupo": "No PC",
+        "itens": [
+          "Cria um controle virtual com o ID de fábrica do Xbox 360",
+          "Jogos, Steam e emuladores reconhecem sem configurar",
+          "Até 4 celulares ao mesmo tempo, de J1 a J4",
+          "Solta todos os botões em 1,5 s se o celular bloquear ou a rede cair",
+          "QR code no terminal para conectar",
+          "Atalho de instalação no menu do sistema"
+        ]
+      },
+      {
+        "grupo": "Segurança",
+        "itens": [
+          "Só aceita conexão com o token que vai no QR code",
+          "Token guardado e reaproveitado pelo atalho da Tela de Início",
+          "Roda como usuário comum, sem root",
+          "Feito para a rede local"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-19"
+  },
+  {
+    "id": "claudeagy",
+    "titulo": "claude-agy",
+    "tagline": "Plugin que põe o Claude Code e o Gemini para trabalhar como uma equipe",
+    "categoria": "open-source",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/claudeagy.webp",
+    "repo": "https://github.com/Davicjc/claude-agy",
+    "contexto": "Usando IA para programar todo dia, a cota do Claude acabava em tarefas mecânicas: refatorar dezenas de arquivos, ler logs enormes, gerar imagem ou transcrever áudio. Isso gastava a parte cara do modelo onde ela não fazia diferença.",
+    "descricao": "Plugin do Claude Code que divide o trabalho: o Claude planeja, decide e confere; o agy, o CLI do Antigravity com modelos Gemini, executa o trabalho em volume, gera e edita imagem, transcreve áudio e faz revisão cruzada de código. Depois de cada tarefa, o plugin compara o git antes e depois e mostra o que mudou de verdade, sem acreditar no \"feito\".",
+    "impacto": "A cota do Claude fica para o raciocínio, e o modelo mais novo do Gemini é escolhido na hora, sem editar nada.",
+    "papel": "Criador e mantenedor.",
+    "decisoes": [
+      {
+        "titulo": "Não acreditar no \"feito\"",
+        "texto": "Antes e depois de cada execução, o plugin guarda o hash do conteúdo de cada arquivo. O Claude recebe a lista do que mudou de fato e um aviso se o agy fizer commit, estourar o tempo ou responder vazio."
+      },
+      {
+        "titulo": "Contexto limpo",
+        "texto": "O Claude recebe no máximo 150 linhas da resposta e o diff. O texto completo e os logs ficam em arquivo, lidos só se for preciso."
+      }
+    ],
+    "stack": [
+      "Bash",
+      "Claude Code",
+      "Gemini",
+      "Git",
+      "GitHub Actions"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/claudeagy/papeis.webp",
+        "legenda": "A divisão de papéis: o Claude decide, o agy executa em volume"
+      },
+      {
+        "src": "fotos/projetos/claudeagy/recursos.webp",
+        "legenda": "Delegar, revisar, paralelizar e prestar contas, cada um com um comando"
+      }
+    ],
+    "funcoes": [
+      {
+        "grupo": "Delegar",
+        "itens": [
+          "agy-tarefa: roda o trabalho pesado no Gemini em segundo plano",
+          "Pastas liberadas, tempo limite e regras de segurança fixas em todo pedido",
+          "Continuar a mesma conversa com o agy",
+          "Dividir o trabalho em partes sem arquivos em comum e rodar em paralelo",
+          "Imagem, áudio e vídeo: banner, ícone, transcrição de áudio e análise de vídeo"
+        ]
+      },
+      {
+        "grupo": "Conferir",
+        "itens": [
+          "Compara o git antes e depois, com o hash de cada arquivo",
+          "Avisa se o agy commitar, estourar o tempo ou sair das pastas",
+          "agy-revisar: revisão cruzada de um diff, só lendo",
+          "Veredito com gravidade, confiança, arquivo e linha de cada achado",
+          "Texto dentro do código tratado como dado, nunca como ordem"
+        ]
+      },
+      {
+        "grupo": "Economizar",
+        "itens": [
+          "O Claude recebe só até 150 linhas e o diff limpo",
+          "Logs e textos longos ficam em arquivo",
+          "Modo economia quando a cota do Claude passa de 70% na semana ou 80% em 5 h",
+          "agy-cota: mostra se é hora do modo economia",
+          "agy-modelo: escolhe o Gemini mais novo para cada papel na hora"
+        ]
+      },
+      {
+        "grupo": "Prestar contas",
+        "itens": [
+          "agy-historico: execuções com status, modelo, tempo e tokens",
+          "Cada execução guarda pedido, resposta e alterações",
+          "Nunca usa o modo que pula as permissões",
+          "Arquivos criados como root voltam para o dono da pasta"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-08"
+  },
+  {
+    "id": "ms912x",
+    "titulo": "Driver MS912x para Linux",
+    "contribuicao": true,
+    "tagline": "Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop",
+    "categoria": "open-source",
+    "situacao": "no_ar",
+    "ano": "2026",
+    "imagem": "fotos/projetos/ms912x.webp",
+    "repo": "https://github.com/Davicjc/MacroSilicon-USBDisplay_Adapters-MS912",
+    "contexto": "Os adaptadores USB para VGA ou HDMI com chip MacroSilicon não têm driver oficial para Linux. O driver aberto, feito por engenharia reversa, funcionava, mas travava o mouse e todas as telas enquanto o monitor USB atualizava e voltava com a imagem quebrada ao reconectar o cabo.",
+    "descricao": "Fork do driver de kernel (DRM/KMS) que corrige esses problemas. A tela é enviada por um worker separado, só com o que mudou, a leitura do monitor acontece em segundo plano e a troca de resolução roda inteira, sem ser interrompida. O driver é instalado pelo DKMS e se recompila sozinho quando o kernel atualiza, já preparado para o Linux 7.2.",
+    "impacto": "Leitura de cada quadro caiu de ~30 ms para ~1 ms, e o Xorg parado saiu de ~80% para ~15% de CPU.",
+    "papel": "O driver original é do rhgndf, feito por engenharia reversa, e duas correções partiram de PRs abertos por d093w1z e brainrom. No meu fork eu achei as causas dos travamentos, programei e testei as correções, refiz o instalador pelo DKMS e escrevi a documentação em português e inglês.",
+    "decisoes": [
+      {
+        "titulo": "Ler a memória de vídeo do jeito certo",
+        "texto": "Com outra placa desenhando a tela, a imagem fica em memória write-combined. Trocar o memcpy comum por drm_memcpy_from_wc() derrubou o tempo de leitura de cada quadro."
+      },
+      {
+        "titulo": "Esperar o monitor antes de decidir a porta",
+        "texto": "Logo depois de ligado, o chip informa HDMI até detectar o monitor. O driver espera até 5 segundos antes de ler o tipo de porta, então o monitor VGA não volta como HDMI e o arranjo das telas não se perde."
+      }
+    ],
+    "stack": [
+      "C",
+      "Kernel Linux",
+      "DRM/KMS",
+      "DKMS",
+      "USB"
+    ],
+    "destaque": false,
+    "galeria": [
+      {
+        "src": "fotos/projetos/ms912x/correcoes.webp",
+        "legenda": "Cada problema do driver original, a causa e o que o fork faz"
+      },
+      {
+        "src": "fotos/projetos/ms912x/repositorio.webp",
+        "legenda": "O repositório, com instalador pelo DKMS e README em português e inglês"
+      }
+    ],
+    "cliente": "rhgndf, autor do driver original",
+    "links": [
+      {
+        "rotulo": "Meu fork",
+        "url": "https://github.com/Davicjc/MacroSilicon-USBDisplay_Adapters-MS912"
+      },
+      {
+        "rotulo": "Projeto original",
+        "url": "https://github.com/rhgndf/ms912x"
+      }
+    ],
+    "funcoes": [
+      {
+        "grupo": "O que o driver faz",
+        "itens": [
+          "Liga monitor pelo adaptador de vídeo USB MacroSilicon no Linux",
+          "Saída VGA e HDMI, com escolha de resolução",
+          "Instala pelo DKMS e se recompila quando o kernel atualiza"
+        ]
+      },
+      {
+        "grupo": "O que eu mudei no fork",
+        "itens": [
+          "Fim do travamento do mouse e de todas as telas durante a atualização",
+          "Fim do congelamento de 1,5 s a cada detecção de monitor",
+          "EDID lido em segundo plano, 4 bytes por vez",
+          "Leitura otimizada da memória de vídeo: Xorg de 80% para perto de zero parado",
+          "Compatível com o kernel 7.2 e mais novos",
+          "Instalador e desinstalador novos, só pelo DKMS, limpando versões antigas",
+          "Troca de resolução sem imagem preta ao recolocar o cabo",
+          "Espera o monitor ser detectado para não voltar como HDMI e perder o arranjo das telas"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-03"
   },
   {
     "id": "speedtest",
@@ -634,7 +1409,84 @@
     "demo": "https://velocidadeteste.audicomtelecom.com.br/",
     "repo": "https://github.com/Davicjc/Speed-CJC",
     "nota_demo": "Telas da documentação do projeto, com conta de demonstração.",
-    "destaque": false
+    "destaque": false,
+    "funcoes": [
+      {
+        "grupo": "Teste",
+        "itens": [
+          "Download, upload, ping e jitter medidos até o servidor do provedor",
+          "Perda de pacotes de verdade, por UDP via WebRTC",
+          "Ping com a linha cheia para medir o atraso sob carga",
+          "Velocímetro com escala que acompanha a conexão, até 10 Gbps",
+          "Resultado em linguagem simples: dá para 4K, jogos e home office?",
+          "Comparação com o plano contratado",
+          "Copiar ou enviar o relatório completo no WhatsApp",
+          "Sem conta: até 6 testes por dia em cada aparelho",
+          "Convite para instalar como app, com o passo a passo de cada navegador"
+        ]
+      },
+      {
+        "grupo": "Diagnóstico completo",
+        "itens": [
+          "IPv4 e IPv6, tipo de NAT, NAT duplo e CGNAT",
+          "Tempo até apps e streaming: YouTube, Netflix, Globoplay, Prime Video, Disney+, HBO Max, Spotify e Twitch",
+          "TV ao vivo: Claro TV+, SKY+, Watch Brasil, Zapping, Pluto TV e Samsung TV Plus",
+          "Bancos e PIX",
+          "Relógio do aparelho"
+        ]
+      },
+      {
+        "grupo": "Conta do cliente",
+        "itens": [
+          "Cadastro com captcha próprio ou Cloudflare Turnstile",
+          "Recuperar a senha por código no WhatsApp já cadastrado",
+          "Proteções: código de 10 minutos, 5 tentativas, uso único e limites por IP e conta",
+          "Manter conectado, confirmação de e-mail e senha por e-mail",
+          "Teste feito sem conta vai para a conta ao entrar",
+          "Histórico, gráfico, mapa dos testes e melhor horário",
+          "Aparelhos conectados e troca de senha",
+          "Baixar e excluir os próprios dados (LGPD)"
+        ]
+      },
+      {
+        "grupo": "Área técnica",
+        "itens": [
+          "Todas as medidas, sem filtro",
+          "Dados do atendimento guardados com o teste: cliente, plano e observação",
+          "MTU e MSS, com aviso de MSS maior que o caminho",
+          "Rota salto a salto até o cliente",
+          "Busca nos testes de todos os clientes",
+          "Enviar o teste com até 6 fotos para os grupos de WhatsApp liberados"
+        ]
+      },
+      {
+        "grupo": "Administração",
+        "itens": [
+          "Visão geral e quem está no site testando agora",
+          "Todos os testes com busca e planilha",
+          "Auditoria de cada ação",
+          "Usuários: editar dados, definir senha, papéis, desativar e link de nova senha",
+          "WhatsApp conectado por QR code, com destinos escolhidos",
+          "Integração com o HubSoft só para leitura",
+          "Marca do provedor: nome, cores e logo"
+        ]
+      },
+      {
+        "grupo": "Segurança e instalação",
+        "itens": [
+          "Senhas com scrypt e sessão em cookie protegido",
+          "Proteção contra CSRF e bloqueio de tentativas de login",
+          "Política de conteúdo por página, sem script inline, e HSTS",
+          "Primeiro administrador só pelo terminal",
+          "Política de privacidade e consentimento de cookies",
+          "42 testes automáticos de medição, segurança e integração",
+          "Instala numa VM com um comando, em cerca de 1 minuto",
+          "Um processo só e um banco em arquivo, com cópia de segurança",
+          "Nenhum serviço de terceiros obrigatório"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-07"
   },
   {
     "id": "popmanager",
@@ -693,7 +1545,7 @@
       },
       {
         "src": "fotos/projetos/popmanager/pops.webp",
-        "legenda": "POPs com seus equipamentos e clientes"
+        "legenda": "Cada POP com seus equipamentos e clientes"
       }
     ],
     "stack": [
@@ -706,8 +1558,49 @@
       "Chart.js",
       "vis-network"
     ],
-    "nota_demo": "Telas com dados inventados, geradas rodando o sistema em modo de demonstração (nenhum dado de cliente real).",
-    "destaque": false
+    "nota_demo": "Telas com rede, POPs e clientes fictícios.",
+    "destaque": false,
+    "funcoes": [
+      {
+        "grupo": "Rede",
+        "itens": [
+          "POPs com seus equipamentos: roteadores, OLTs, switches e APs",
+          "Clientes ligados a cada equipamento",
+          "Cadastro, edição e exclusão de POPs, equipamentos e clientes",
+          "Detalhe do POP com tudo o que tem dentro"
+        ]
+      },
+      {
+        "grupo": "Monitoramento",
+        "itens": [
+          "Ping ICMP em tempo real, vários equipamentos ao mesmo tempo",
+          "Latência, perda de pacotes e histórico de cada equipamento",
+          "Tabela de monitoramento com filtros",
+          "Configuração do monitor: intervalo e concorrência",
+          "Gráficos de latência"
+        ]
+      },
+      {
+        "grupo": "Visão geral",
+        "itens": [
+          "Latência média e status dos equipamentos",
+          "Quem está offline agora",
+          "Distribuição de latência em gráfico",
+          "POPs com mais clientes e maiores latências",
+          "Mapa de topologia da rede"
+        ]
+      },
+      {
+        "grupo": "Dados",
+        "itens": [
+          "Relatórios em PDF e CSV por tipo",
+          "Importar e exportar tudo em JSON",
+          "Scripts de backup e restauração do PostgreSQL",
+          "API REST documentada com Swagger para tudo"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "telemetry",
@@ -774,7 +1667,7 @@
       },
       {
         "src": "fotos/projetos/telemetry/roteadores.webp",
-        "legenda": "Saúde da rede por roteador"
+        "legenda": "Vizinhos OSPF e sessões BFD de cada roteador"
       }
     ],
     "stack": [
@@ -787,8 +1680,59 @@
       "Grafana"
     ],
     "repo": "https://github.com/Davicjc/telemetry-portal",
-    "nota_demo": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
-    "destaque": true
+    "nota_demo": "Telas com roteadores, vizinhos e sondas fictícios.",
+    "destaque": true,
+    "funcoes": [
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Status ao vivo separado por PE, atualizado a cada 10 s",
+          "Cards, disponibilidade em porcentagem, alarmes e tabelas",
+          "Tempo em cada estado: desde quando o vizinho está online ou offline",
+          "Histórico de quedas e retornos",
+          "Não depende de Grafana"
+        ]
+      },
+      {
+        "grupo": "Roteadores",
+        "itens": [
+          "Cadastro dos PEs MikroTik",
+          "Vizinhos OSPF e BFD lidos pela API do RouterOS",
+          "Queda detectada pela ausência: vizinho que some vira OFFLINE",
+          "Descobre sozinho se o RouterOS é v6 ou v7",
+          "Nome amigável no lugar do IP do vizinho",
+          "Ignorar tira do painel; esquecer remove de vez"
+        ]
+      },
+      {
+        "grupo": "Alertas",
+        "itens": [
+          "Aviso no Telegram quando um vizinho cai e quando volta",
+          "Mensagem com horário e quanto tempo ficou fora",
+          "Um aviso por mudança, sem repetir",
+          "Teste de envio e passo a passo para criar o bot"
+        ]
+      },
+      {
+        "grupo": "Sondas de experiência",
+        "itens": [
+          "Recebe métricas de uma RB na casa do cliente: PPPoE, latência, perda e jitter",
+          "Token de envio por sonda",
+          "Status ao vivo e gráficos de linha",
+          "Passo a passo de configuração da RB"
+        ]
+      },
+      {
+        "grupo": "Sistema",
+        "itens": [
+          "Login com vários usuários, criar, remover e trocar senha",
+          "Log de auditoria somente leitura",
+          "Endpoint Prometheus e painel pronto para Grafana",
+          "Instala numa VM com um comando, como serviço do sistema"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "roasmonitor",
@@ -860,7 +1804,50 @@
         "src": "fotos/projetos/roasmonitor/celular.webp",
         "legenda": "A página do projeto no celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Monitoramento",
+        "itens": [
+          "Daemon em Bash que confere a validade RPKI dos prefixos do provedor",
+          "Dois validadores: a API pública do RIPE ou um Routinator local",
+          "Intervalo configurável, 600 s por padrão",
+          "Vários prefixos IPv4 e IPv6 por ASN",
+          "Alerta só quando o estado muda, sem repetir",
+          "Mensagem de OK opcional a cada ciclo",
+          "Log de tudo que foi checado"
+        ]
+      },
+      {
+        "grupo": "Console",
+        "itens": [
+          "Forçar verificação agora",
+          "Status com tempo no ar, API em uso e contadores",
+          "Pausar e retomar as verificações",
+          "Mudar o intervalo sem reiniciar",
+          "Mensagem de teste ao Telegram",
+          "Recarregar a configuração e listar os prefixos"
+        ]
+      },
+      {
+        "grupo": "Bot no Telegram",
+        "itens": [
+          "Alerta RPKI com os detalhes do prefixo",
+          "/status, /check, /pause e /resume pelo celular",
+          "/log envia o log dos últimos 7 dias em arquivo",
+          "/logall envia o histórico completo"
+        ]
+      },
+      {
+        "grupo": "Instalação",
+        "itens": [
+          "Uma configuração em arquivo .env",
+          "Roda em qualquer Linux, sem cron nem timer",
+          "Página com a documentação no ar"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "ecolyra",
@@ -930,18 +1917,76 @@
         "src": "fotos/projetos/ecolyra/overlay.webp",
         "legenda": "O overlay que fica por cima de qualquer janela no Windows"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Letra ao vivo",
+        "itens": [
+          "Lê o que está tocando no Windows: Spotify, YouTube e outros players",
+          "Letra sincronizada por cima de qualquer janela, até de jogos",
+          "Tradução linha a linha, com a frase original liga e desliga",
+          "Escuta o áudio para acertar o tempo da letra",
+          "Adiantar ou atrasar a letra em 0,25 s ou 2 s",
+          "Letra completa numa tecla",
+          "Atalhos de teclado para tocar, pausar e trocar de música",
+          "Esconde na bandeja"
+        ]
+      },
+      {
+        "grupo": "Busca",
+        "itens": [
+          "Cola o link do Spotify, YouTube, YouTube Music, Deezer, Apple Music ou SoundCloud",
+          "Ou digita o nome: resultados do Deezer e do iTunes juntos, sem repetição",
+          "Acha o nome oficial mesmo com título de vídeo bagunçado",
+          "Prefere o álbum original a coletâneas"
+        ]
+      },
+      {
+        "grupo": "Plataforma",
+        "itens": [
+          "Modo aba única: uma janela com cara de app de música",
+          "Tocando agora, busca e página da música",
+          "Ouvir a versão de estúdio com a letra batendo certinho",
+          "Ver o clipe oficial, com o tempo da letra acertado pelo áudio",
+          "Vídeo vira mini player quando você navega",
+          "Pausa o Spotify ou o YouTube de fora quando começa a tocar"
+        ]
+      },
+      {
+        "grupo": "Posts",
+        "itens": [
+          "Imagem para postar com o trecho da letra",
+          "5 estilos: vidro fosco, cartão colorido, capa, minimal e degradê",
+          "Formatos Stories, Feed e Quadrado",
+          "Post em vídeo MP4 com a música de fundo",
+          "Cada linha acende quando é cantada",
+          "Trecho ajustável e fade de 0 a 6 s",
+          "Ouvir o trecho antes de exportar"
+        ]
+      },
+      {
+        "grupo": "App",
+        "itens": [
+          "Atualização automática: baixa, confere, instala e reinicia",
+          "Instalador para Windows",
+          "Servidor local só para o próprio PC, com token por sessão",
+          "Impressão do som enviada ao Shazam, nunca o áudio",
+          "Reconhecimento por voz rodando no próprio PC"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "facesafety",
     "titulo": "Face Safety",
-    "tagline": "Controle de acesso por reconhecimento facial — 1º lugar entre 60 projetos",
+    "tagline": "Controle de acesso por reconhecimento facial, projeto da faculdade em 2023",
     "categoria": "academico",
     "situacao": "historico",
     "ano": "2023",
     "periodo": "mai 2023 · v3.0 em out 2026",
     "cliente": "Universidade de Uberaba",
-    "imagem": "fotos/projetos/facesafety/key.webp",
+    "imagem": "fotos/projetos/facesafety.webp",
     "contexto": "Trabalho da faculdade em 2023: cadastrar rostos pela câmera e liberar uma fechadura só para quem tem permissão. Foi meu primeiro código sério em Python, escrito à mão, antes das ferramentas de IA — e venceu entre 60 projetos.",
     "descricao": "Controle de acesso por reconhecimento facial rodando localmente. O operador cadastra a pessoa pela câmera, o sistema guarda o encoding do rosto e o modo scanner compara os quadros ao vivo com a base para identificar quem está na frente do equipamento. Usuários marcados como administradores disparam uma função Key personalizável, usada para acionar fechaduras eletrônicas.",
     "impacto": "1º lugar entre 60 projetos acadêmicos na Uniube e 16 estrelas no GitHub, com o código aberto e reaproveitável em catracas e fechaduras eletrônicas.",
@@ -1002,7 +2047,46 @@
       "dlib (v2.5)"
     ],
     "repo": "https://github.com/Davicjc/FaceSafety",
-    "destaque": true
+    "destaque": true,
+    "funcoes": [
+      {
+        "grupo": "Cadastro",
+        "itens": [
+          "Cadastrar a pessoa pelo nome, com foto da câmera ou do computador",
+          "Confere se há um rosto nítido antes de salvar",
+          "Marcar como administrador",
+          "Promover ou remover administrador da lista",
+          "Remover cadastro",
+          "Lista com quem é administrador e quem é comum"
+        ]
+      },
+      {
+        "grupo": "Reconhecimento",
+        "itens": [
+          "Câmera ao vivo reconhecendo rostos",
+          "Quadro dourado para administrador, verde para cadastrado e vermelho para desconhecido",
+          "Nome e porcentagem de confiança na tela",
+          "Detecção com YuNet e reconhecimento com SFace"
+        ]
+      },
+      {
+        "grupo": "Acesso",
+        "itens": [
+          "Libera a porta quando um administrador aparece",
+          "Ação roda em segundo plano, sem travar a câmera",
+          "Trava contra acionar duas vezes seguidas"
+        ]
+      },
+      {
+        "grupo": "Rodar",
+        "itens": [
+          "Iniciador para Windows e executável de um clique",
+          "Roda pelo código no Windows, Linux, macOS e Raspberry Pi",
+          "Versão clássica 2.5 guardada junto da 3.0"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "elora",
@@ -1041,7 +2125,40 @@
         "src": "fotos/projetos/elora/celular.webp",
         "legenda": "No celular: abertura, filosofia e pilares"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site da clínica",
+        "itens": [
+          "Abertura animada em escuro e dourado",
+          "Serviços, ambiente, equipe, depoimentos e localização",
+          "Galeria da experiência na clínica",
+          "Horários e contatos",
+          "SEO com sitemap, robots e metadados"
+        ]
+      },
+      {
+        "grupo": "Área do cliente",
+        "itens": [
+          "Criar conta, entrar, esquecer e trocar senha",
+          "Meu perfil",
+          "Meus agendamentos",
+          "Agendamento direto pelo site",
+          "Chat de suporte com a clínica"
+        ]
+      },
+      {
+        "grupo": "Painel da equipe",
+        "itens": [
+          "Editar serviços, preços e descrições dos procedimentos",
+          "Editar equipe, depoimentos, contatos e horários",
+          "Responder os chats dos clientes",
+          "Cuidar dos agendamentos",
+          "Tudo vem do banco: muda sem mexer em código"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "alpa",
@@ -1082,41 +2199,84 @@
     ],
     "demo": "https://davicjc.github.io/Crm_Alpa-Solutions/",
     "nota_demo": "Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.",
-    "destaque": false
-  },
-  {
-    "id": "brunofilho",
-    "titulo": "Bruno Filho",
-    "tagline": "Portfólio de um estrategista de marketing, com vídeos dos projetos",
-    "categoria": "cliente",
-    "situacao": "no_ar",
-    "ano": "2026",
-    "cliente": "Bruno Filho",
-    "imagem": "fotos/projetos/brunofilho.webp",
-    "demo": "https://davicjc.github.io/BrunoFilhoPortifolio/",
-    "descricao": "Site de apresentação do Bruno Filho, estrategista de marketing e posicionamento. Mostra as três frentes de trabalho dele, os bastidores do processo criativo em vídeo, a agência Creation com manifesto e cases, e uma página de projeto.",
-    "impacto": "Um endereço próprio para enviar a clientes, com os vídeos de portfólio organizados num só lugar.",
-    "papel": "Design e desenvolvimento a partir do briefing do cliente.",
-    "stack": [
-      "HTML5",
-      "CSS",
-      "JavaScript"
-    ],
     "destaque": false,
-    "galeria": [
+    "funcoes": [
       {
-        "src": "fotos/projetos/brunofilho/sobre.webp",
-        "legenda": "Quem é o Bruno e as frentes de atuação"
+        "grupo": "Cadastros",
+        "itens": [
+          "Clientes, fornecedores e técnicos com busca e filtros",
+          "Importação de planilha",
+          "Produtos com preço de venda calculado pela margem sobre a compra",
+          "Catálogo de serviços",
+          "Departamentos e ramos de atuação",
+          "Ficha do cliente em PDF"
+        ]
       },
       {
-        "src": "fotos/projetos/brunofilho/bastidores.webp",
-        "legenda": "As páginas, os bastidores em vídeo e o contato"
+        "grupo": "Ciclo do orçamento",
+        "itens": [
+          "Orçamento com editor de itens, produtos e serviços e total automático",
+          "Condições comerciais, prazo de execução e dados bancários no documento",
+          "Proposta comercial em página própria para o cliente",
+          "Orçamento aprovado vira ordem de serviço com um clique",
+          "Ordem de serviço com técnico, etapa, horas e materiais usados",
+          "Aceite do serviço pelo cliente",
+          "Nota fiscal emitida ao encerrar a OS, NFS-e e NF-e",
+          "Liquidação no fim da esteira",
+          "Fluxo completo do orçamento à liquidação numa tela só",
+          "Carteira de orçamentos"
+        ]
       },
       {
-        "src": "fotos/projetos/brunofilho/celular.webp",
-        "legenda": "O site no celular"
+        "grupo": "Compras",
+        "itens": [
+          "Pedidos de compra e ordens de compra aos fornecedores",
+          "Cotações com fornecedores e página pública de cotação",
+          "Pendências da operação"
+        ]
+      },
+      {
+        "grupo": "Acompanhamento",
+        "itens": [
+          "Dashboard com contadores e gráficos",
+          "Visão 360 do cliente",
+          "Busca unificada em toda a cadeia",
+          "Cronograma mensal de eventos",
+          "Inventário dos pontos instalados por OS e cliente",
+          "Ferramentas com pedidos de liberação de entrada",
+          "Financeiro com receita, custo, lucro estimado e liquidações",
+          "Lembrete de pagamentos"
+        ]
+      },
+      {
+        "grupo": "Comunicação",
+        "itens": [
+          "Chats internos",
+          "E-mail enviado pelo sistema",
+          "Avisos pelo Telegram e pelo WhatsApp",
+          "Assistente de IA com voz dentro do sistema"
+        ]
+      },
+      {
+        "grupo": "Documentos",
+        "itens": [
+          "PDF de orçamento, OS, pedido e nota",
+          "Validação do documento por página própria",
+          "Identidade da empresa: nome, logo, slogan e assinatura",
+          "Arquivos e imagens guardados no banco em partes"
+        ]
+      },
+      {
+        "grupo": "Acesso",
+        "itens": [
+          "Papéis de administrador, técnico e somente leitura",
+          "Sem cadastro público: só entra quem tem login criado",
+          "White-label: o mesmo sistema serve qualquer empresa",
+          "Bloco de notas e configurações"
+        ]
       }
-    ]
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "cooperbant",
@@ -1138,22 +2298,69 @@
       "Cloudflare Pages",
       "Turnstile"
     ],
-    "demo": "https://cooperbant.com.br/",
+    "demo": "https://cooperbant.pages.dev/",
     "destaque": false,
     "galeria": [
       {
-        "src": "fotos/projetos/cooperbant/historia.webp",
-        "legenda": "A história da cooperativa e os números que ela tem para mostrar"
+        "src": "fotos/projetos/cooperbant/quem.webp",
+        "legenda": "Quem somos: 30 anos, 500 cooperados e um voto por pessoa"
       },
       {
-        "src": "fotos/projetos/cooperbant/como-funciona.webp",
+        "src": "fotos/projetos/cooperbant/como.webp",
         "legenda": "Como o dinheiro circula na cooperativa, passo a passo"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/credito.webp",
+        "legenda": "As linhas de crédito pensadas para bancários"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/historia.webp",
+        "legenda": "Três décadas de história, ano a ano"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/transparencia.webp",
+        "legenda": "Estatuto, regimento e políticas abertos para consulta"
+      },
+      {
+        "src": "fotos/projetos/cooperbant/noticias.webp",
+        "legenda": "Notícias e editais da cooperativa"
       },
       {
         "src": "fotos/projetos/cooperbant/celular.webp",
         "legenda": "O site no celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site público",
+        "itens": [
+          "Página inicial com números oficiais da cooperativa",
+          "Linhas de crédito, história, passos para se associar e perguntas frequentes",
+          "Transparência com os documentos e editais das assembleias",
+          "Notícias e links úteis",
+          "Ouvidoria 0800 e canal de denúncias sempre acessíveis",
+          "Identificação no Banco Central e garantia do FGCoop",
+          "Formulário de contato protegido contra spam",
+          "Redirecionamento das URLs antigas",
+          "Páginas renderizadas no servidor para carregar rápido"
+        ]
+      },
+      {
+        "grupo": "Painel de edição",
+        "itens": [
+          "Edita toda a página inicial: textos, listas, fotos, PDFs e dados da cooperativa",
+          "Destaque em itálico direto no texto",
+          "Seções reordenadas arrastando e ocultadas no olho",
+          "Prévia ao vivo no computador, tablet e celular",
+          "Desfazer e refazer, com rascunho salvo sozinho",
+          "Publicar com Ctrl+S, versões publicadas e backup em JSON",
+          "Caixa de mensagens do formulário de contato",
+          "Fotos otimizadas antes de subir",
+          "Login da equipe com recuperação de senha"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-07"
   },
   {
     "id": "diariodoverdao",
@@ -1182,18 +2389,50 @@
         "legenda": "A edição do dia, com manchete e as histórias em destaque"
       },
       {
-        "src": "fotos/projetos/diariodoverdao/arquivo.webp",
+        "src": "fotos/projetos/diariodoverdao/historias.webp",
         "legenda": "O arquivo de todas as histórias, filtrado por tema"
       },
       {
-        "src": "fotos/projetos/diariodoverdao/linha-do-tempo.webp",
+        "src": "fotos/projetos/diariodoverdao/linha.webp",
         "legenda": "A linha do tempo do clube, lance a lance desde 1922"
+      },
+      {
+        "src": "fotos/projetos/diariodoverdao/album.webp",
+        "legenda": "Você sabia? Figurinhas que viram para contar a história"
       },
       {
         "src": "fotos/projetos/diariodoverdao/celular.webp",
         "legenda": "No celular: abertura, manchete e histórias"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site",
+        "itens": [
+          "Abertura em 3D: livro de couro verde que abre e o escudo esmaltado salta da página",
+          "Manchete com a história principal",
+          "Arquivo de histórias que se recompõe com qualquer quantidade",
+          "Linha do tempo de 1922 a hoje em cartões empilhados na rolagem",
+          "Você sabia? como álbum de figurinhas",
+          "Página de cada história com intertítulos, citações e fotos",
+          "Cores oficiais do clube e cara de jornal",
+          "Link no WhatsApp com título, resumo e foto da história",
+          "Histórias lidas também pelo site do clube"
+        ]
+      },
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Login só para a lista de administradores",
+          "Editor de histórias com intertítulo, citação, lista, link e foto no meio do texto",
+          "Fotos reduzidas no navegador antes de subir",
+          "Linha do tempo e figurinhas editáveis e reordenáveis",
+          "Prévia antes de publicar",
+          "Backup em JSON"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-14"
   },
   {
     "id": "uec",
@@ -1203,7 +2442,7 @@
     "situacao": "desenvolvimento",
     "ano": "2026",
     "cliente": "Uberlândia Esporte Clube",
-    "imagem": "fotos/projetos/uec.webp",
+    "imagem": "fotos/projetos/uec-v2.webp",
     "descricao": "Telão de LED em que a bola puxa o placar para dentro, títulos, o elenco com a ficha de cada jogador e o time posicionado no campo, agenda e notícias. No painel, o recorte do fundo das fotos dos jogadores roda no próprio navegador com MediaPipe.",
     "impacto": "Proposta de nova página inicial para o clube, com todo fato checado em fonte pública.",
     "papel": "Design e desenvolvimento da página e do painel.",
@@ -1218,22 +2457,66 @@
     "destaque": false,
     "galeria": [
       {
+        "src": "fotos/projetos/uec/abertura.webp",
+        "legenda": "A abertura em 3D: o Parque do Sabiá se monta antes do site"
+      },
+      {
         "src": "fotos/projetos/uec/placar.webp",
         "legenda": "O placar de LED do Sabiá como vitrine do clube"
       },
       {
         "src": "fotos/projetos/uec/noticias.webp",
-        "legenda": "Notícias e o aniversário de 104 anos"
+        "legenda": "O que o clube publicou: notícias e o aniversário de 104 anos"
       },
       {
-        "src": "fotos/projetos/uec/clube.webp",
-        "legenda": "O que é do clube: patrimônio e espaços"
+        "src": "fotos/projetos/uec/socios.webp",
+        "legenda": "O clube é dos associados: categorias de sócio e como se vota"
+      },
+      {
+        "src": "fotos/projetos/uec/elenco.webp",
+        "legenda": "O elenco campeão da Série D, filtrado por posição"
+      },
+      {
+        "src": "fotos/projetos/uec/torcedor.webp",
+        "legenda": "Estúdio do torcedor: figurinha, moldura e frase no telão"
+      },
+      {
+        "src": "fotos/projetos/uec/historias.webp",
+        "legenda": "Histórias contadas por quem viveu o clube"
       },
       {
         "src": "fotos/projetos/uec/celular.webp",
-        "legenda": "No celular: abertura, placar e notícias"
+        "legenda": "No celular: abertura, elenco e estúdio do torcedor"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site do clube",
+        "itens": [
+          "Telão de LED em que a bola puxa o placar para dentro",
+          "Títulos: Taça CBF 1984 e Série D 2026 em painéis de LED, com a ficha das finais",
+          "Régua do tempo de 1922 a 2026 com as taças nos anos de título",
+          "Parque do Sabiá em números: inauguração, capacidade e recordes de público",
+          "Elenco com foto recortada, número, posição e idade",
+          "Filtro por setor e ficha de cada jogador",
+          "Botão Campo: o time posicionado no gramado",
+          "Agenda com próximos jogos, resultados e avisos",
+          "Notícias do clube",
+          "Prévia das últimas histórias do Minha História no Verdão"
+        ]
+      },
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Placar com prévia ao vivo em LED",
+          "Elenco com recorte automático do fundo das fotos, feito no navegador",
+          "Calendário de jogos",
+          "Avisos e notícias",
+          "Fotos guardadas no banco com limite de tamanho nas regras"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-11"
   },
   {
     "id": "socioverdao",
@@ -1268,7 +2551,83 @@
         "src": "fotos/projetos/socioverdao/contas.webp",
         "legenda": "As contas do clube abertas para o sócio, por período"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Pensado para o sócio mais velho",
+        "itens": [
+          "Letra em três tamanhos, com tudo crescendo junto",
+          "Toda tela tem um resumo em voz neural em português",
+          "Sabiá: assistente que responde escrevendo ou falando",
+          "Botões grandes, Voltar sempre escrito e 5 abas com nome",
+          "Tema claro, escuro ou igual ao celular",
+          "Gráficos com frase explicando, valor ao tocar e versão em tabela",
+          "Nenhum estado mostrado só por cor"
+        ]
+      },
+      {
+        "grupo": "Carteira e títulos",
+        "itens": [
+          "Mais de um título por pessoa, com troca rápida",
+          "Carteirinha que se monta na entrada",
+          "Passe com QR que muda a cada 30 segundos, em tela cheia na catraca",
+          "Apple Wallet e Carteira do Google",
+          "Prova de vida por selfie guiada de 5 segundos",
+          "Dependentes incluídos pela foto do documento, com leitura automática",
+          "Transferência do título com débitos, joia, assinaturas e histórico de donos"
+        ]
+      },
+      {
+        "grupo": "Mensalidade",
+        "itens": [
+          "Situação da mensalidade e 12 meses com recibo",
+          "Para onde vai cada real da mensalidade",
+          "Forma de pagamento e lembrete no WhatsApp",
+          "Cashback automático"
+        ]
+      },
+      {
+        "grupo": "Futebol",
+        "itens": [
+          "Próximo jogo com presença no setor do sócio, ingresso com QR e convidado",
+          "Dia de jogo: portão, estacionamento, ônibus, acessibilidade e escalação provável",
+          "Campanha do título jogo a jogo",
+          "Desempenho de cada jogador, forma nos últimos 5 jogos e nota dos sócios",
+          "Quanto cada setor do elenco custa e quanto entrega",
+          "Categorias de base com campanha, artilheiros, custo e inscrição em peneira"
+        ]
+      },
+      {
+        "grupo": "Contas e decisões",
+        "itens": [
+          "Contas do clube: entrou, saiu e sobrou, mês a mês",
+          "De onde vem e para onde vai o dinheiro, e a dívida histórica",
+          "Decisões da Diretoria e dos Conselhos com o que muda para o sócio",
+          "Obras com foto, andamento, dinheiro usado e etapas",
+          "Estatuto, regimento, portarias e atas com tira-dúvidas que cita o artigo"
+        ]
+      },
+      {
+        "grupo": "Participação",
+        "itens": [
+          "Assembleia com pauta explicada, voto confirmado pelo rosto e comprovante anônimo",
+          "Urna pública",
+          "Projetos dos sócios: com 5% de apoio a Diretoria tem que responder",
+          "Mural de comentários em cada projeto",
+          "Enquetes com resultado na hora",
+          "Ouvidoria com protocolo, prazo e andamento"
+        ]
+      },
+      {
+        "grupo": "Vila Olímpica",
+        "itens": [
+          "Reserva de quiosques, quadras e salão com dia, horário e Pix",
+          "Lista de convidados com QR",
+          "Cashback Verde"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-16"
   },
   {
     "id": "cotabar",
@@ -1303,7 +2662,46 @@
       "GitHub Actions"
     ],
     "repo": "https://github.com/Davicjc/cotabar",
-    "destaque": false
+    "destaque": false,
+    "funcoes": [
+      {
+        "grupo": "Na barra do Mint",
+        "itens": [
+          "Dois anéis no painel: janela longa por fora e curta por dentro",
+          "As duas porcentagens ao lado, com a letra do período",
+          "Menu com o detalhe de cada IA ao clicar"
+        ]
+      },
+      {
+        "grupo": "IAs que ele lê",
+        "itens": [
+          "Claude Code: sessão de 5 horas, semana, semana por modelo e uso extra do mês",
+          "Antigravity: 5 horas e semana por grupo de modelos",
+          "Codex: 5 horas e semana, ou créditos",
+          "GitHub Copilot: pedidos premium e chat do mês"
+        ]
+      },
+      {
+        "grupo": "Seguro por padrão",
+        "itens": [
+          "Nunca renova nem grava token",
+          "Usa a sessão que cada ferramenta já tem, sem login novo",
+          "O arquivo de saída só tem porcentagens, rótulos e horários",
+          "Uma IA com erro não derruba as outras",
+          "Erro de rede mantém o último valor",
+          "Só a biblioteca padrão do Python, sem dependências"
+        ]
+      },
+      {
+        "grupo": "Ajustes",
+        "itens": [
+          "Escolher quais IAs aparecem",
+          "Intervalo de atualização",
+          "Publicado na loja oficial de applets do Cinnamon"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-16"
   },
   {
     "id": "verso",
@@ -1357,7 +2755,49 @@
         "src": "fotos/projetos/verso/post.webp",
         "legenda": "O trecho escolhido vira imagem pronta para story ou post"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Tradução no Spotify",
+        "itens": [
+          "Tradução embaixo de cada linha ou no lugar do original",
+          "Herda a cor da linha que está tocando",
+          "Sincronia, rolagem e clique para pular continuam funcionando",
+          "Já abre traduzida: lê a letra que o Spotify baixa",
+          "Separa músicas com vários idiomas pela escrita",
+          "Pula as linhas que já estão no seu idioma",
+          "Romanização de coreano, japonês, chinês, russo, árabe, hindi, tailandês e outros",
+          "Cache local: refrão repetido aparece na hora"
+        ]
+      },
+      {
+        "grupo": "Motores de tradução",
+        "itens": [
+          "Google, IA local do Chrome, MyMemory, LibreTranslate e DeepL Free",
+          "Modo automático com reserva quando um falha",
+          "IA do Chrome traduz offline, no próprio computador"
+        ]
+      },
+      {
+        "grupo": "Post do trecho",
+        "itens": [
+          "Escolher a primeira e a última linha do trecho",
+          "Diálogo de post aberto dentro do Spotify",
+          "Imagem PNG ou copiar",
+          "Vídeo MP4 com a letra no ritmo e o som do trecho",
+          "Formatos Story, Feed e Quadrado"
+        ]
+      },
+      {
+        "grupo": "Extensão",
+        "itens": [
+          "Atalhos: liga e desliga, abaixo ou substituir, romanização e abrir o Verso",
+          "Português, inglês e espanhol",
+          "Nada sai do navegador além do texto a traduzir"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-13"
   },
   {
     "id": "banda",
@@ -1404,7 +2844,54 @@
         "src": "fotos/projetos/banda/configuracoes.webp",
         "legenda": "Configurações de alertas, limites e histórico"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Ao vivo",
+        "itens": [
+          "Atualiza a cada 2 segundos",
+          "Gráfico empilhado por aplicativo em janelas de 1, 5 e 15 minutos",
+          "Lista de apps com ícone do sistema e gráfico próprio",
+          "Taxa de download e upload na barra do Cinnamon"
+        ]
+      },
+      {
+        "grupo": "Quem é quem",
+        "itens": [
+          "Identifica apps do menu, pacotes Flatpak e jogos da Steam",
+          "Reconhece as nuvens montadas pelo rclone: Drive, OneDrive e iCloud",
+          "Fluxo app, serviço e empresa num diagrama Sankey interativo",
+          "Tabela com protocolo, porta, IP, DNS reverso e organização"
+        ]
+      },
+      {
+        "grupo": "Histórico",
+        "itens": [
+          "Consulta por 1 hora, 24 horas, 7 dias, 30 dias, 1 ano ou datas escolhidas",
+          "Navegação no tempo",
+          "30 dias por minuto e o resto consolidado por hora, cerca de 5 MB por ano"
+        ]
+      },
+      {
+        "grupo": "Leve e privado",
+        "itens": [
+          "Coletor em C com eBPF usando cerca de 5 MB de RAM",
+          "Interface sobe só quando você abre e fecha sozinha depois",
+          "Tudo local, sem telemetria",
+          "Servidor só na própria máquina, com checagem de origem"
+        ]
+      },
+      {
+        "grupo": "Ajustes",
+        "itens": [
+          "Mostrar em bytes ou em bits",
+          "Quanto tempo guardar por minuto e no total",
+          "Interfaces virtuais ignoradas na soma",
+          "Instalação com um comando e atualização"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "audicomtecnologia",
@@ -1435,7 +2922,43 @@
         "src": "fotos/projetos/audicomtecnologia/catalogo.webp",
         "legenda": "O catálogo de produtos, filtrado por marca, tipo e busca"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site institucional",
+        "itens": [
+          "Hero com palco giratório de equipamentos",
+          "Números de credibilidade: anos de mercado, empresas atendidas e fabricantes",
+          "Diferenciais, soluções, história e setores atendidos",
+          "Depoimentos de clientes",
+          "Esfera 3D girando com os logos dos clientes",
+          "Parceiros oficiais: Secullum, Topdata e Control iD",
+          "Contato em 4 etapas com revisão antes de enviar",
+          "Botão de WhatsApp e tema claro ou escuro"
+        ]
+      },
+      {
+        "grupo": "Catálogo",
+        "itens": [
+          "Produtos filtrados por categoria e fabricante",
+          "Busca por nome, categoria, fabricante ou descrição",
+          "Detalhe com especificações e produtos parecidos",
+          "Carrinho de orçamento salvo no navegador",
+          "Botão de interesse em cada produto, que vira contato"
+        ]
+      },
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Visão geral com produtos, contatos recebidos e avisos automáticos",
+          "Cadastro de produtos com imagem comprimida no navegador",
+          "Edita todo o texto, foto e link do site",
+          "Contatos com busca, origem, situação e exportação em CSV",
+          "Tema próprio e acesso só por login"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "audicomtelecom",
@@ -1473,7 +2996,21 @@
         "src": "fotos/projetos/audicomtelecom/celular.webp",
         "legenda": "O site no celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site",
+        "itens": [
+          "Serviços: link corporativo, lan to lan, internet rural e link temporário",
+          "Efeitos visuais feitos do zero: teia de fibra, esfera em WebGL, ondas e rastro no mouse",
+          "Português, inglês e espanhol",
+          "Dados estruturados para o Google",
+          "Área de cobertura em Uberlândia e no Triângulo Mineiro",
+          "Contato e WhatsApp"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "quizturma",
@@ -1512,7 +3049,42 @@
         "legenda": "O cartão de resultado que cada equipe recebe no fim"
       }
     ],
-    "nota_demo": "Telas com equipes e perguntas de exemplo."
+    "nota_demo": "Telas com equipes e perguntas de exemplo.",
+    "funcoes": [
+      {
+        "grupo": "Na aula",
+        "itens": [
+          "Professor abre a sala no computador e mostra o PIN",
+          "Alunos entram pelo celular com o PIN, em equipes com nome e avatar",
+          "Pergunta no ar com tempo",
+          "Placar das equipes",
+          "A resposta é gravada com a hora do servidor"
+        ]
+      },
+      {
+        "grupo": "Montar o quiz",
+        "itens": [
+          "Criar quiz à mão, com perguntas e alternativas",
+          "Montar a partir de um caderno em PDF com a IA",
+          "Cada semana ou capítulo do PDF vira um quiz separado",
+          "Texto extraído no navegador: o PDF não sai do computador",
+          "Tela de revisão para gravar, editar ou cancelar antes de salvar",
+          "Grau de certeza em cada resposta deduzida, com as menos certas primeiro",
+          "Questões com gráfico ficam de fora, com o motivo"
+        ]
+      },
+      {
+        "grupo": "Segurança",
+        "itens": [
+          "O gabarito nunca sai da área do professor",
+          "A sala recebe só a pergunta, sem a resposta certa",
+          "Quem corrige é o navegador do professor",
+          "Ser professor é estar na lista das regras, não só ter conta",
+          "Testes automáticos das regras"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "gestorapi",
@@ -1546,7 +3118,37 @@
         "legenda": "O painel no celular"
       }
     ],
-    "nota_demo": "Telas com clientes e chaves fictícios."
+    "nota_demo": "Telas com clientes e chaves fictícios.",
+    "funcoes": [
+      {
+        "grupo": "Credenciais",
+        "itens": [
+          "Cofre com as credenciais Firebase de cada cliente",
+          "Tipos: Firebase, campos chave e valor, chave liga e desliga e JSON livre",
+          "Token seguro de 20 caracteres para cada API",
+          "URL REST pronta para copiar",
+          "Visualizador de JSON com destaque, dados e resposta ao vivo"
+        ]
+      },
+      {
+        "grupo": "Controle",
+        "itens": [
+          "Bloquear acesso: suspende a API",
+          "Cortar na API: devolve 403 na hora",
+          "Lixeira",
+          "Bloqueios valem no servidor pelas regras do banco",
+          "Busca em tempo real e barra com online, bloqueadas, cortadas e lixeira"
+        ]
+      },
+      {
+        "grupo": "Servir",
+        "itens": [
+          "Worker na Cloudflare que entrega a configuração de cada cliente",
+          "Painel no GitHub Pages, sem servidor próprio"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "footer",
@@ -1585,7 +3187,38 @@
         "src": "fotos/projetos/footer/celular.webp",
         "legenda": "No celular, fechado e aberto"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "O selo",
+        "itens": [
+          "Selo by davicjc no canto inferior direito dos sites",
+          "Clique abre um cartão com o portfólio",
+          "Uma linha de script para colocar em qualquer site",
+          "Não cobre botões fixos do site"
+        ]
+      },
+      {
+        "grupo": "Versões",
+        "itens": [
+          "Footers de parceria gerados automaticamente com a mesma mudança",
+          "Novo parceiro com uma linha na lista",
+          "Arquivo legado atualizado para os sites antigos",
+          "Página com a lista de todos os footers e botão de copiar, atualizada a cada push",
+          "Página que explica o selo para quem o encontra no código"
+        ]
+      },
+      {
+        "grupo": "Contador",
+        "itens": [
+          "Cada carregamento grava o site de origem, o arquivo e a hora",
+          "Só o domínio, nada do visitante",
+          "Banco D1 na Cloudflare, consultado pelo console",
+          "Servido pela Cloudflare Pages"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-10"
   },
   {
     "id": "ddwilber",
@@ -1622,7 +3255,21 @@
         "src": "fotos/projetos/ddwilber/celular.webp",
         "legenda": "No celular: abertura, números e contato"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site",
+        "itens": [
+          "Página única com a trajetória comercial",
+          "Experiência em linha do tempo, da primeira vaga à liderança",
+          "Competências e resultados",
+          "Formulário de contato que vira mensagem no WhatsApp",
+          "Links diretos para o LinkedIn e contatos",
+          "Responsivo do celular ao desktop, sem backend"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "audicomreuniao",
@@ -1654,7 +3301,29 @@
         "legenda": "Espaço duas vezes abre as configurações: cada parte da tela liga e desliga"
       }
     ],
-    "nota_demo": "Data, cliente e Wi-Fi fictícios nas telas."
+    "nota_demo": "Data, cliente e Wi-Fi fictícios nas telas.",
+    "funcoes": [
+      {
+        "grupo": "Na TV da sala",
+        "itens": [
+          "Hora, data e temperatura atualizadas em tempo real",
+          "Nome do cliente editável com um clique, para dar boas-vindas",
+          "Indicador de sala disponível ou ocupada",
+          "Wi-Fi dos visitantes por QR code",
+          "Carrossel com os logos dos clientes",
+          "Fundo animado de fibra óptica desenhado em canvas"
+        ]
+      },
+      {
+        "grupo": "Ajustes",
+        "itens": [
+          "Menu de configurações salvo no navegador",
+          "Cursor some sozinho quando parado",
+          "Fica aberta o dia todo sem mexer"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "qrcodeaudicom",
@@ -1681,7 +3350,22 @@
         "src": "fotos/projetos/qrcodeaudicom/celular.webp",
         "legenda": "No celular, onde o QR Code abre: vendas, central, suporte e teste de velocidade"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Página do QR",
+        "itens": [
+          "Destino do QR code dos carros e impressos da Audicom",
+          "WhatsApp de vendas",
+          "Central do cliente",
+          "Suporte técnico",
+          "Site com planos e serviços",
+          "Teste de velocidade",
+          "Fundo animado de fibra óptica, o mesmo do site principal"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-25"
   },
   {
     "id": "confra",
@@ -1726,7 +3410,34 @@
         "legenda": "No celular, do convite à confirmação"
       }
     ],
-    "nota_demo": "Telas com evento e convidados fictícios."
+    "nota_demo": "Telas com evento e convidados fictícios.",
+    "funcoes": [
+      {
+        "grupo": "Convite",
+        "itens": [
+          "Funcionário coloca o nome e confirma presença",
+          "Adiciona dependentes até o limite do evento",
+          "Nome corrigido sozinho, com preposições em minúsculo",
+          "Aviso quando o nome já está na lista",
+          "Número de inscrição que anda de 1 em 1, sem repetir",
+          "Baixa o convite em imagem com o número",
+          "Rascunho e inscrições guardados no aparelho",
+          "Data, hora, local e mapa do evento"
+        ]
+      },
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Acesso só com senha",
+          "Lista de convidados com dependentes",
+          "Edita título, mensagem, data, hora, local e mapa",
+          "Limite de dependentes por pessoa",
+          "Abrir e fechar as inscrições",
+          "A lista só o painel lê"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-15"
   },
   {
     "id": "patricia",
@@ -1768,18 +3479,52 @@
         "src": "fotos/projetos/patricia/celular.webp",
         "legenda": "No celular: abertura, sobre e catálogo"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Site",
+        "itens": [
+          "Hero, sobre, propósito, serviços, depoimentos e contato",
+          "Catálogo: volume egípcio, brasileiro, glamour, híbrido e manutenção, com preços",
+          "WhatsApp e Instagram diretos",
+          "Botão flutuante de WhatsApp"
+        ]
+      },
+      {
+        "grupo": "Agendamento online",
+        "itens": [
+          "4 passos: serviço, dia, horário e dados",
+          "Calendário de segunda a sábado, respeitando dias bloqueados",
+          "Horários ocupados aparecem riscados em tempo real",
+          "Nome com maiúsculas certas e WhatsApp com máscara",
+          "Proteção contra duas clientes no mesmo horário"
+        ]
+      },
+      {
+        "grupo": "Painel",
+        "itens": [
+          "Resumo com agendamentos do mês, da semana e receita estimada",
+          "Tabela com filtros por nome, situação, serviço e período",
+          "Mudar situação: confirmado, concluído, cancelado ou pendente",
+          "Editar, excluir e criar agendamento feito por telefone",
+          "Calendário com quantos agendamentos tem cada dia",
+          "Bloquear dias ou períodos inteiros, com motivo",
+          "Dias bloqueados somem do site sozinhos"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   },
   {
     "id": "redepessoal",
     "titulo": "Rede pessoal",
-    "tagline": "O servidor e a rede que eu montei e mantenho em casa",
+    "tagline": "O servidor, a rede e os sistemas que eu criei para a minha casa",
     "categoria": "pessoal",
     "situacao": "no_ar",
     "ano": "2026",
     "imagem": "fotos/projetos/redepessoal.webp",
-    "descricao": "Um mini PC com Proxmox virou o servidor da casa. Nele rodam, em containers separados, o monitoramento com Prometheus e Grafana, os servidores de Minecraft e Terraria com painéis próprios, uma central de backups, um NAS criptografado, um DNS com bloqueio de anúncios e a Skyhazy, uma IA que conhece a casa e responde sobre ela. Na frente de tudo fica um MikroTik com VPN WireGuard, rede de visitas isolada e alertas no Telegram.",
-    "papel": "Tudo: hardware, rede, containers, páginas e automações.",
+    "descricao": "Um mini PC com Proxmox virou o servidor da casa, e em cima dele eu fui criando os sistemas que faltavam: uma central para abrir tudo, uma IA que conhece a casa, uma memória que todas as minhas IAs compartilham, um cofre para as chaves de API, backups que eu confiro e servidores de jogo com painel. Na frente de tudo fica um MikroTik com VPN, rede de visitas isolada e DNS próprio. Abaixo, cada sistema e o que ele faz.",
+    "papel": "Tudo: o hardware, a rede, os containers, o código de cada sistema, as telas e as automações. É o meu laboratório: o que eu aprendo aqui volta para o trabalho.",
     "stack": [
       "Proxmox",
       "Linux",
@@ -1792,33 +3537,223 @@
       "FastAPI"
     ],
     "destaque": false,
-    "linha": [
+    "sistemas": [
       {
         "src": "fotos/projetos/redepessoal/hub.webp",
-        "titulo": "Ninho, a central da casa",
-        "texto": "A página inicial do servidor: cada serviço num cartão com a tela ao vivo e uma busca no topo. Só abre em casa ou pela VPN."
+        "chapeu": "a central",
+        "titulo": "Ninho",
+        "texto": "A porta de entrada do servidor. Cada serviço da casa vira um cartão com a tela ao vivo, com uma busca no topo e uma barra que mostra o estado da casa em qualquer página.",
+        "itens": [
+          "Um cartão por serviço, com prévia ao vivo",
+          "Barra fixa com CPU, memória, alertas e quem está jogando",
+          "Só abre em casa, pela VPN ou por um túnel com login"
+        ],
+        "stack": [
+          "nginx",
+          "HTML, CSS e JS",
+          "Cloudflare Tunnel"
+        ]
       },
       {
         "src": "fotos/projetos/redepessoal/rede.webp",
-        "titulo": "A rede, da fibra ao container",
-        "texto": "O MikroTik na frente, o mini PC com Proxmox e 13 containers, cada um com o seu endereço e o atalho para entrar nele."
+        "chapeu": "a rede",
+        "titulo": "Da fibra ao container",
+        "texto": "Um MikroTik na frente cuida da internet, da VPN e da rede de visitas. Atrás dele, o mini PC com Proxmox divide o trabalho em containers: cada sistema no seu, com endereço e função próprios.",
+        "itens": [
+          "VPN WireGuard que liga sozinha no meu notebook quando saio de casa",
+          "Rede de visitas separada, sem acesso ao resto",
+          "DNS próprio que bloqueia anúncios e rastreadores na casa inteira",
+          "Endereço dinâmico com nome fixo, para achar a casa de qualquer lugar"
+        ],
+        "stack": [
+          "MikroTik RouterOS",
+          "WireGuard",
+          "Proxmox",
+          "AdGuard Home"
+        ]
       },
       {
         "src": "fotos/projetos/redepessoal/dispositivos.webp",
+        "chapeu": "o monitoramento",
         "titulo": "Tudo o que está ligado",
-        "texto": "O estado de cada aparelho da casa, do PC ao Xbox e às lâmpadas, atualizado a cada minuto, com o histórico do que aconteceu na rede."
+        "texto": "O estado de cada aparelho da casa, do PC ao Xbox e às lâmpadas, atualizado a cada minuto. Por baixo, Prometheus e Grafana medem o servidor inteiro e me avisam quando algo sai do normal.",
+        "itens": [
+          "Histórico do que entrou e saiu da rede",
+          "9 alertas que chegam no Telegram e avisam também quando resolve",
+          "Resumo da noite todo dia às 8h: servidor, backups e alertas"
+        ],
+        "stack": [
+          "Prometheus",
+          "Grafana",
+          "Python",
+          "Telegram"
+        ]
+      },
+      {
+        "src": "fotos/projetos/redepessoal/skyhazy.webp",
+        "chapeu": "a IA da casa",
+        "titulo": "Skyhazy",
+        "texto": "Um assistente que eu escrevi do zero para conversar sobre a casa e os projetos. Ele consulta o servidor, o monitoramento, o GitHub e a memória antes de responder, sempre só lendo: quem mexe sou eu.",
+        "itens": [
+          "Modo voz: eu chamo \"Sky\", ele responde e dá para interromper no meio da frase",
+          "O 3D muda de cor com o estado dele: verde tudo bem, vermelho quando algo quebra",
+          "Se a IA principal falha, passa para a reserva; sem internet, usa um modelo local no próprio servidor"
+        ],
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Three.js",
+          "Ollama"
+        ]
+      },
+      {
+        "src": "fotos/projetos/redepessoal/memoria.webp",
+        "chapeu": "a memória",
+        "titulo": "Uma memória para todas as IAs",
+        "texto": "Claude, Gemini e o Skyhazy leem e escrevem na mesma memória: projetos, decisões, pendências e o registro de cada mudança. Qualquer IA que eu abro já sabe onde a gente parou.",
+        "itens": [
+          "Registro diário do que mudou em cada projeto",
+          "Pendências por projeto, riscadas só com o meu ok",
+          "O Skyhazy propõe o que guardar e eu aprovo com um clique",
+          "Refino automático a cada 3 dias, feito pela própria IA da casa"
+        ],
+        "stack": [
+          "ai-memory",
+          "MCP",
+          "Python"
+        ]
+      },
+      {
+        "src": "fotos/projetos/redepessoal/conexoes.webp",
+        "chapeu": "as chaves",
+        "titulo": "Central de Conexões",
+        "texto": "Toda chave de API e todo token da casa moram aqui, e não no código. Cada sistema recebe só o acesso de que precisa, e trocar uma chave é colar a nova e apertar testar.",
+        "itens": [
+          "Testa cada conexão sozinha, a cada hora",
+          "Ordem das IAs com reservas e a IA local como última opção",
+          "Cada sistema consumidor com token próprio e permissões mínimas"
+        ],
+        "stack": [
+          "Python",
+          "systemd",
+          "Telegram"
+        ]
       },
       {
         "src": "fotos/projetos/redepessoal/backups.webp",
+        "chapeu": "os backups",
         "titulo": "Backups que eu confiro",
-        "texto": "Todos os repositórios do GitHub copiados toda madrugada, cópias semanais guardadas à parte e o histórico de cada execução."
+        "texto": "Todos os repositórios do GitHub copiados toda madrugada, os containers salvos pelo Proxmox e cópias semanais guardadas à parte, com o histórico de cada execução numa página só.",
+        "itens": [
+          "GitHub inteiro copiado toda madrugada",
+          "Cópia semanal separada da diária",
+          "NAS da casa criptografado",
+          "Métrica de cada backup no Grafana: se um falhar, eu fico sabendo"
+        ],
+        "stack": [
+          "Proxmox",
+          "Bash",
+          "systemd"
+        ]
       },
       {
         "src": "fotos/projetos/redepessoal/minecraft.webp",
+        "chapeu": "os jogos",
         "titulo": "Servidores de jogo com painel",
-        "texto": "Minecraft Bedrock e Terraria em containers próprios, com painel para liberar amigos, ver quem tentou entrar e controlar o mundo."
+        "texto": "Minecraft Bedrock e Terraria rodando em containers próprios, cada um com um painel para liberar amigos, ver quem tentou entrar e cuidar do mundo sem abrir terminal.",
+        "itens": [
+          "Lista de amigos liberados, editada pelo painel",
+          "Registro de quem tentou entrar",
+          "Jogadores online aparecem na barra da casa e no Skyhazy"
+        ],
+        "stack": [
+          "Minecraft Bedrock",
+          "Terraria",
+          "Python"
+        ]
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Ninho",
+        "itens": [
+          "Um cartão por serviço com a tela ao vivo",
+          "Busca no topo",
+          "Barra fixa com CPU, memória, alertas e quem está jogando",
+          "Só abre em casa, pela VPN ou por túnel com login"
+        ]
+      },
+      {
+        "grupo": "Rede",
+        "itens": [
+          "MikroTik na frente com internet, VPN e rede de visitas",
+          "VPN WireGuard que liga sozinha no notebook fora de casa",
+          "Rede de visitas isolada do resto",
+          "DNS próprio bloqueando anúncios e rastreadores",
+          "Endereço dinâmico com nome fixo",
+          "Proxmox com um container por sistema"
+        ]
+      },
+      {
+        "grupo": "Monitoramento",
+        "itens": [
+          "Estado de cada aparelho da casa a cada minuto",
+          "Histórico do que entrou e saiu da rede",
+          "Prometheus e Grafana medindo o servidor",
+          "9 alertas no Telegram, com aviso quando resolve",
+          "Resumo da noite todo dia às 8h"
+        ]
+      },
+      {
+        "grupo": "Skyhazy",
+        "itens": [
+          "Conversa sobre a casa e os projetos, só lendo",
+          "Consulta servidor, monitoramento, GitHub e memória antes de responder",
+          "Modo voz: chama Sky e dá para interromper",
+          "3D que muda de cor com o estado da casa",
+          "IA reserva e modelo local quando a internet cai"
+        ]
+      },
+      {
+        "grupo": "Memória das IAs",
+        "itens": [
+          "Claude, Gemini e Skyhazy na mesma memória",
+          "Registro diário do que mudou em cada projeto",
+          "Pendências por projeto, riscadas só com o meu ok",
+          "Sugestões do que guardar aprovadas com um clique",
+          "Refino automático a cada 3 dias"
+        ]
+      },
+      {
+        "grupo": "Central de Conexões",
+        "itens": [
+          "Todas as chaves e tokens fora do código",
+          "Teste de cada conexão a cada hora",
+          "Ordem das IAs com reservas",
+          "Cada sistema com token próprio e permissão mínima"
+        ]
+      },
+      {
+        "grupo": "Backups",
+        "itens": [
+          "GitHub inteiro copiado toda madrugada",
+          "Containers salvos pelo Proxmox",
+          "Cópia semanal separada da diária",
+          "NAS criptografado",
+          "Histórico de cada execução e métrica no Grafana"
+        ]
+      },
+      {
+        "grupo": "Jogos",
+        "itens": [
+          "Minecraft Bedrock e Terraria em containers próprios",
+          "Painel para liberar amigos",
+          "Registro de quem tentou entrar",
+          "Jogadores online na barra da casa e no Skyhazy"
+        ]
+      }
+    ],
+    "atualizado": "2026-12-16"
   },
   {
     "id": "fitia",
@@ -1864,7 +3799,37 @@
         "legenda": "A biblioteca de exercícios, com filtro por casa e academia"
       }
     ],
-    "nota_demo": "Nas telas de treino, a câmera recebe uma simulação: um voluntário desenhado fazendo polichinelo. A contagem e a nota são do sistema de verdade."
+    "nota_demo": "Nas telas de treino, a câmera recebe uma simulação: um voluntário desenhado fazendo polichinelo. A contagem e a nota são do sistema de verdade.",
+    "funcoes": [
+      {
+        "grupo": "Câmera",
+        "itens": [
+          "Encontra 33 pontos do corpo e desenha o esqueleto por cima do vídeo",
+          "Mede os ângulos de joelho, quadril e cotovelo",
+          "Reconhece qual exercício você está fazendo",
+          "Conta as repetições sozinho pela ida e volta do movimento",
+          "Nota da forma de 0 a 100%, com dicas em português"
+        ]
+      },
+      {
+        "grupo": "Exercícios",
+        "itens": [
+          "Gravar um movimento novo para ele passar a reconhecer",
+          "Boneco 3D que demonstra cada exercício",
+          "O boneco também reproduz a sua gravação"
+        ]
+      },
+      {
+        "grupo": "Treino",
+        "itens": [
+          "Pontuação e nível, de iniciante a avançado",
+          "Conquistas",
+          "Relatório no fim do treino",
+          "Histórico salvo na nuvem, com cópia no navegador quando está offline"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-10"
   },
   {
     "id": "cronologia",
@@ -1897,6 +3862,28 @@
         "src": "fotos/projetos/cronologia/celular.webp",
         "legenda": "No celular"
       }
-    ]
+    ],
+    "funcoes": [
+      {
+        "grupo": "Guia",
+        "itens": [
+          "Ordem para assistir tudo, de 1997 até hoje",
+          "Todas as temporadas do anime",
+          "Todos os filmes no ponto certo da história",
+          "Especiais e OVAs",
+          "Navegação rápida por temporada ou filme"
+        ]
+      },
+      {
+        "grupo": "Site",
+        "itens": [
+          "Tema escuro com partículas que reagem ao mouse",
+          "Responsivo no celular, tablet e computador",
+          "Prévia bonita ao compartilhar no WhatsApp e nas redes",
+          "Dados estruturados para o Google"
+        ]
+      }
+    ],
+    "atualizado": "2026-11-05"
   }
 ]

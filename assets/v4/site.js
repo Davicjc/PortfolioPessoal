@@ -27,3 +27,11 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 } else {
   surgem.forEach((el) => el.classList.add('visto'));
 }
+
+// "O que faz": abrir/fechar todas as áreas de uma vez
+document.querySelectorAll('.fn-todas').forEach((b) => {
+  const grupos = [...document.querySelectorAll('.fn-grupo')];
+  const rotulo = () => { const todas = grupos.every((g) => g.open); b.textContent = todas ? 'Fechar todas' : 'Abrir todas'; b.setAttribute('aria-pressed', String(todas)); };
+  b.addEventListener('click', () => { const abrir = !grupos.every((g) => g.open); grupos.forEach((g) => { g.open = abrir; }); rotulo(); });
+  grupos.forEach((g) => g.addEventListener('toggle', rotulo));
+});

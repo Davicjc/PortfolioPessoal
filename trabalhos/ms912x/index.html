@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f6f1e7">
+<title>Driver MS912x para Linux · Trabalhos de Davi Castro</title>
+<meta name="description" content="Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop. Fork do driver de kernel (DRM/KMS) que corrige esses problemas. A tela é enviada por um worker separado, só com o que mudou, a leitura do monitor acontece em segundo plano e a troca de resoluç">
+<link rel="canonical" href="https://davicjc.com/trabalhos/ms912x/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Davi Castro">
+<meta property="og:title" content="Driver MS912x para Linux · Trabalhos de Davi Castro">
+<meta property="og:description" content="Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop. Fork do driver de kernel (DRM/KMS) que corrige esses problemas. A tela é enviada por um worker separado, só com o que mudou, a leitura do monitor acontece em segundo plano e a troca de resoluç">
+<meta property="og:url" content="https://davicjc.com/trabalhos/ms912x/">
+<meta property="og:image" content="https://davicjc.com/fotos/projetos/ms912x.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Davi Castro">
+<meta name="generator" content="davicjc v4.0.0">
+<link rel="icon" href="../../brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Driver MS912x para Linux: Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop","description":"Fork do driver de kernel (DRM/KMS) que corrige esses problemas. A tela é enviada por um worker separado, só com o que mudou, a leitura do monitor acontece em segundo plano e a troca de resolução roda inteira, sem ser interrompida. O driver é instalado pelo DKMS e se recompila sozinho quando o kernel atualiza, já preparado para o Linux 7.2.","image":"https://davicjc.com/fotos/projetos/ms912x.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="caixa">
+    <a class="marca" href="../../" aria-label="Davi Castro, página inicial"><svg viewBox="12 6.5 79.5 87" aria-hidden="true"><path d="M30 39V22H48A28 28 0 0 1 48 78H30V61" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><circle cx="30" cy="50" r="7" fill="#1E7B48"/></svg><span>Davi Castro</span></a>
+    <nav aria-label="Principal">
+      <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
+      <ul class="menu" id="menu"><li><a href="../../">Sobre mim</a></li><li><a href="../../trabalhos/" aria-current="page">Trabalhos</a></li><li><a href="../../contratar/">Contratar</a></li><li class="cafe-link"><a href="../../cafe/">Café</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+
+<div class="estreita">
+  <nav class="migalhas" aria-label="Você está em"><a href="../">Trabalhos</a> / Open source</nav>
+  <header class="materia-topo">
+    <p class="chapeu">contribuição · open source · 2026</p>
+    <h1>Driver MS912x para Linux</h1>
+    <p class="linha-fina">Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop</p>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 3 nov 2026</span></div>
+  </header>
+</div>
+<figure class="capa-materia"><img src="../../fotos/projetos/ms912x.webp" srcset="../../fotos/projetos/ms912x-800.webp 800w, ../../fotos/projetos/ms912x.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Driver MS912x para Linux" width="1200" height="750"></figure>
+<article class="estreita materia">
+  <h2>O projeto</h2><p class="abre">Fork do driver de kernel (DRM/KMS) que corrige esses problemas. A tela é enviada por um worker separado, só com o que mudou, a leitura do monitor acontece em segundo plano e a troca de resolução roda inteira, sem ser interrompida. O driver é instalado pelo DKMS e se recompila sozinho quando o kernel atualiza, já preparado para o Linux 7.2.</p>
+  <h2>Por que eu entrei</h2><p>Os adaptadores USB para VGA ou HDMI com chip MacroSilicon não têm driver oficial para Linux. O driver aberto, feito por engenharia reversa, funcionava, mas travava o mouse e todas as telas enquanto o monitor USB atualizava e voltava com a imagem quebrada ao reconectar o cabo.</p>
+  <p class="destaque-frase">Leitura de cada quadro caiu de ~30 ms para ~1 ms, e o Xorg parado saiu de ~80% para ~15% de CPU.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">11 funções em 2 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>O que o driver faz</h3><span>3</span></summary><ul><li>Liga monitor pelo adaptador de vídeo USB MacroSilicon no Linux</li><li>Saída VGA e HDMI, com escolha de resolução</li><li>Instala pelo DKMS e se recompila quando o kernel atualiza</li></ul></details><details class="fn-grupo"><summary><h3>O que eu mudei no fork</h3><span>8</span></summary><ul><li>Fim do travamento do mouse e de todas as telas durante a atualização</li><li>Fim do congelamento de 1,5 s a cada detecção de monitor</li><li>EDID lido em segundo plano, 4 bytes por vez</li><li>Leitura otimizada da memória de vídeo: Xorg de 80% para perto de zero parado</li><li>Compatível com o kernel 7.2 e mais novos</li><li>Instalador e desinstalador novos, só pelo DKMS, limpando versões antigas</li><li>Troca de resolução sem imagem preta ao recolocar o cabo</li><li>Espera o monitor ser detectado para não voltar como HDMI e perder o arranjo das telas</li></ul></details></div>
+  <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Ler a memória de vídeo do jeito certo</h3><p>Com outra placa desenhando a tela, a imagem fica em memória write-combined. Trocar o memcpy comum por drm_memcpy_from_wc() derrubou o tempo de leitura de cada quadro.</p></li><li><h3>Esperar o monitor antes de decidir a porta</h3><p>Logo depois de ligado, o chip informa HDMI até detectar o monitor. O driver espera até 5 segundos antes de ler o tipo de porta, então o monitor VGA não volta como HDMI e o arranjo das telas não se perde.</p></li></ol>
+  <h2>De quem é o quê</h2><p>O driver original é do rhgndf, feito por engenharia reversa, e duas correções partiram de PRs abertos por d093w1z e brainrom. No meu fork eu achei as causas dos travamentos, programei e testei as correções, refiz o instalador pelo DKMS e escrevi a documentação em português e inglês.</p>
+  <aside class="ficha">
+      <dl>
+        <dt>projeto de</dt><dd>rhgndf, autor do driver original</dd>
+        <dt>tipo</dt><dd>Open source</dd>
+        <dt>último update</dt><dd>3 nov 2026</dd>
+        <dt>quando</dt><dd>2026</dd>
+        <dt>feito com</dt><dd><ul class="pilha"><li>C</li><li>Kernel Linux</li><li>DRM/KMS</li><li>DKMS</li><li>USB</li></ul></dd>
+      </dl>
+      <div class="botoes"><a class="botao verde" href="https://github.com/Davicjc/MacroSilicon-USBDisplay_Adapters-MS912" target="_blank" rel="noopener">Meu fork ↗</a><a class="botao leve" href="https://github.com/rhgndf/ms912x" target="_blank" rel="noopener">Projeto original ↗</a></div>
+    </aside>
+</article>
+
+
+<section class="galeria-materia" aria-label="Mais telas">
+      <h2>Mais telas</h2>
+      <figure><img src="../../fotos/projetos/ms912x/correcoes.webp" srcset="../../fotos/projetos/ms912x/correcoes-800.webp 800w, ../../fotos/projetos/ms912x/correcoes.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Cada problema do driver original, a causa e o que o fork faz" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Cada problema do driver original, a causa e o que o fork faz</figcaption></figure><figure><img src="../../fotos/projetos/ms912x/repositorio.webp" srcset="../../fotos/projetos/ms912x/repositorio-800.webp 800w, ../../fotos/projetos/ms912x/repositorio.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="O repositório, com instalador pelo DKMS e README em português e inglês" width="1200" height="750" loading="lazy" decoding="async"><figcaption>O repositório, com instalador pelo DKMS e README em português e inglês</figcaption></figure>
+    </section>
+<div class="estreita">
+  <nav class="vizinhos" aria-label="Outros trabalhos">
+    <a href="../claudeagy/"><span>← anterior</span><b>claude-agy</b></a>
+    <a class="prox" href="../speedtest/"><span>próximo →</span><b>Teste de Velocidade Audicom</b></a>
+  </nav>
+</div>
+</main>
+<footer class="contato" id="contato">
+  <div class="caixa">
+    <h2>Bora conversar?</h2>
+    <p class="sub">Seja para um projeto ou só para trocar uma ideia, me chama por onde for mais fácil.</p>
+    <nav class="canais" aria-label="Contato"><a href="mailto:contato@davicjc.com"><span>E-mail</span><b>contato@davicjc.com</b></a><a href="https://github.com/Davicjc" rel="me noopener" target="_blank"><span>GitHub</span><b>Davicjc</b></a><a href="https://linkedin.com/in/davicjc" rel="me noopener" target="_blank"><span>LinkedIn</span><b>in/davicjc</b></a></nav>
+    <div class="rodape">
+      <span>© 2026 Davi Castro Jorge da Costa · Uberlândia, MG</span>
+      <span><a href="../../Curriculo/">Currículo</a> · <a href="../../brand/">Manual da marca</a> · <a href="https://orcid.org/0009-0005-8485-455X" rel="me noopener" target="_blank">ORCID</a></span>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
+
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
+<script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
+</body>
+</html>

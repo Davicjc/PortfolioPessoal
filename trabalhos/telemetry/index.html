@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Telemetry Portal: Painel web em Python que monitora OSPF e BFD em MikroTik e avisa no Telegram","description":"No MikroTik, um vizinho OSPF que cai simplesmente some da tabela: não existe estado down para consultar. O portal mantém um registro dos vizinhos já vistos e infere a queda pela ausência, com proteção contra falso-positivo quando o PE inteiro fica inacessível. Detecta sozinho se o RouterOS é v6 ou v7, já que o BFD fica em caminhos diferentes da API.","image":"https://davicjc.com/fotos/projetos/telemetry.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,14 +48,15 @@
     <p class="chapeu">open source · 2026</p>
     <h1>Telemetry Portal</h1>
     <p class="linha-fina">Painel web em Python que monitora OSPF e BFD em MikroTik e avisa no Telegram</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao dev">Em desenvolvimento</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao">atualizado em 5 nov 2026</span></div>
   </header>
 </div>
-<figure class="capa-materia"><img src="../../fotos/projetos/telemetry.webp" srcset="../../fotos/projetos/telemetry-800.webp 800w, ../../fotos/projetos/telemetry.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Telemetry Portal" width="1200" height="750"><figcaption>Telas com dados fictícios, geradas rodando o sistema em modo de demonstração.</figcaption></figure>
+<figure class="capa-materia"><img src="../../fotos/projetos/telemetry.webp" srcset="../../fotos/projetos/telemetry-800.webp 800w, ../../fotos/projetos/telemetry.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Telemetry Portal" width="1200" height="750"><figcaption>Telas com roteadores, vizinhos e sondas fictícios.</figcaption></figure>
 <article class="estreita materia">
   <h2>Para que serve</h2><p class="abre">No MikroTik, um vizinho OSPF que cai simplesmente some da tabela: não existe estado down para consultar. O portal mantém um registro dos vizinhos já vistos e infere a queda pela ausência, com proteção contra falso-positivo quando o PE inteiro fica inacessível. Detecta sozinho se o RouterOS é v6 ou v7, já que o BFD fica em caminhos diferentes da API.</p>
   <h2>O problema</h2><p>No RouterOS, um vizinho OSPF que cai simplesmente some da tabela — não existe um estado “down” para consultar. Ferramentas genéricas não percebem uma ausência, então a queda de um enlace entre PEs só aparecia quando alguém olhava o roteador por acaso.</p>
   <p class="destaque-frase">A queda e o retorno de cada vizinho chegam ao Telegram uma única vez por transição, a partir de um coletor em segundo plano, sem depender de alguém olhando o painel.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">23 funções em 5 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Painel</h3><span>5</span></summary><ul><li>Status ao vivo separado por PE, atualizado a cada 10 s</li><li>Cards, disponibilidade em porcentagem, alarmes e tabelas</li><li>Tempo em cada estado: desde quando o vizinho está online ou offline</li><li>Histórico de quedas e retornos</li><li>Não depende de Grafana</li></ul></details><details class="fn-grupo"><summary><h3>Roteadores</h3><span>6</span></summary><ul><li>Cadastro dos PEs MikroTik</li><li>Vizinhos OSPF e BFD lidos pela API do RouterOS</li><li>Queda detectada pela ausência: vizinho que some vira OFFLINE</li><li>Descobre sozinho se o RouterOS é v6 ou v7</li><li>Nome amigável no lugar do IP do vizinho</li><li>Ignorar tira do painel; esquecer remove de vez</li></ul></details><details class="fn-grupo"><summary><h3>Alertas</h3><span>4</span></summary><ul><li>Aviso no Telegram quando um vizinho cai e quando volta</li><li>Mensagem com horário e quanto tempo ficou fora</li><li>Um aviso por mudança, sem repetir</li><li>Teste de envio e passo a passo para criar o bot</li></ul></details><details class="fn-grupo"><summary><h3>Sondas de experiência</h3><span>4</span></summary><ul><li>Recebe métricas de uma RB na casa do cliente: PPPoE, latência, perda e jitter</li><li>Token de envio por sonda</li><li>Status ao vivo e gráficos de linha</li><li>Passo a passo de configuração da RB</li></ul></details><details class="fn-grupo"><summary><h3>Sistema</h3><span>4</span></summary><ul><li>Login com vários usuários, criar, remover e trocar senha</li><li>Log de auditoria somente leitura</li><li>Endpoint Prometheus e painel pronto para Grafana</li><li>Instala numa VM com um comando, como serviço do sistema</li></ul></details></div>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Inferir a queda pela ausência</h3><p>O portal guarda todo vizinho já visto e marca OFFLINE quando ele desaparece — com proteção contra falso positivo quando o PE inteiro fica inacessível.</p></li><li><h3>Descobrir a versão sozinho</h3><p>O BFD fica em caminhos diferentes da API no RouterOS v6 e no v7. O portal descobre a versão e consulta o caminho certo, sem nenhuma configuração.</p></li><li><h3>Avisar uma vez por transição</h3><p>Um coletor em segundo plano roda a cada 30 s e manda no Telegram uma mensagem na queda e outra no retorno, com horário e duração — nunca uma por consulta.</p></li><li><h3>Medir a experiência do cliente</h3><p>Sondas — uma RB750Gr3, por exemplo — mandam PPPoE, latência, perda, DNS e jitter por HTTP. Tudo sai em /metrics para o Prometheus e num dashboard pronto do Grafana.</p></li></ol>
   <h2>Em números</h2><div class="numeros"><div><b>30 s</b><span>ciclo de coleta em segundo plano</span></div><div><b>v6 + v7</b><span>RouterOS detectado sozinho</span></div><div><b>1</b><span>alerta por queda, 1 por retorno</span></div><div><b>1 comando</b><span>para instalar numa VM (systemd)</span></div></div>
   <h2>O que eu fiz</h2><p>Autor solo: backend Flask, front-end Jinja/Chart.js, empacotamento systemd e deploy em produção</p>
@@ -63,16 +64,18 @@
       <dl>
         <dt>para</dt><dd>Audicom Telecom</dd>
         <dt>tipo</dt><dd>Open source</dd>
-        <dt>situação</dt><dd><span class="situacao dev">Em desenvolvimento</span></dd>
+        <dt>último update</dt><dd>5 nov 2026</dd>
         <dt>quando</dt><dd>ago 2026 — hoje</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Python</li><li>Flask</li><li>SQLite</li><li>RouterOS API</li><li>Telegram Bot API</li><li>Prometheus</li><li>Grafana</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao leve" href="https://github.com/Davicjc/telemetry-portal" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
-      <figure><img src="../../fotos/projetos/telemetry/painel.webp" srcset="../../fotos/projetos/telemetry/painel-800.webp 800w, ../../fotos/projetos/telemetry/painel.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Painel de status: o vizinho que sumiu aparece como OFFLINE" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Painel de status: o vizinho que sumiu aparece como OFFLINE</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/sonda.webp" srcset="../../fotos/projetos/telemetry/sonda-800.webp 800w, ../../fotos/projetos/telemetry/sonda.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Sondas: latência, perda e jitter vistos do lado do cliente" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Sondas: latência, perda e jitter vistos do lado do cliente</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/auditoria.webp" srcset="../../fotos/projetos/telemetry/auditoria-800.webp 800w, ../../fotos/projetos/telemetry/auditoria.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Log de auditoria somente leitura" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Log de auditoria somente leitura</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/roteadores.webp" srcset="../../fotos/projetos/telemetry/roteadores-800.webp 800w, ../../fotos/projetos/telemetry/roteadores.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Saúde da rede por roteador" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Saúde da rede por roteador</figcaption></figure>
+      <figure><img src="../../fotos/projetos/telemetry/painel.webp" srcset="../../fotos/projetos/telemetry/painel-800.webp 800w, ../../fotos/projetos/telemetry/painel.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Painel de status: o vizinho que sumiu aparece como OFFLINE" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Painel de status: o vizinho que sumiu aparece como OFFLINE</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/sonda.webp" srcset="../../fotos/projetos/telemetry/sonda-800.webp 800w, ../../fotos/projetos/telemetry/sonda.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Sondas: latência, perda e jitter vistos do lado do cliente" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Sondas: latência, perda e jitter vistos do lado do cliente</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/auditoria.webp" srcset="../../fotos/projetos/telemetry/auditoria-800.webp 800w, ../../fotos/projetos/telemetry/auditoria.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Log de auditoria somente leitura" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Log de auditoria somente leitura</figcaption></figure><figure><img src="../../fotos/projetos/telemetry/roteadores.webp" srcset="../../fotos/projetos/telemetry/roteadores-800.webp 800w, ../../fotos/projetos/telemetry/roteadores.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Vizinhos OSPF e sessões BFD de cada roteador" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Vizinhos OSPF e sessões BFD de cada roteador</figcaption></figure>
     </section>
 <div class="estreita">
   <nav class="vizinhos" aria-label="Outros trabalhos">
@@ -92,8 +95,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>

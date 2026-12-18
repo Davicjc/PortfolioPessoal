@@ -25,7 +25,7 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/v4/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/v4/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/v4/v4.css?v=2f937a2c">
+<link rel="stylesheet" href="../../assets/v4/v4.css?v=04f32d39">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Teste de Velocidade Audicom: O teste de velocidade do próprio provedor, medido na rota real do cliente","description":"Começou como uma instância do LibreSpeed com a marca da Audicom, que segue no ar. A versão 2 é uma reescrita do zero: motor de medição próprio, perda de pacotes por UDP de verdade, contas, histórico com mapa e um painel de administração ao vivo — tudo num único processo Node.js numa VM, sem serviços de terceiros.","image":"https://davicjc.com/fotos/projetos/speedtest.webp","author":{"@type":"Person","name":"Davi Castro","url":"https://davicjc.com/"},"inLanguage":"pt-BR"}</script>
 </head>
@@ -48,7 +48,7 @@
     <p class="chapeu">na empresa · 2026</p>
     <h1>Teste de Velocidade Audicom</h1>
     <p class="linha-fina">O teste de velocidade do próprio provedor, medido na rota real do cliente</p>
-    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>2 min de leitura</span><span class="situacao dev">Em desenvolvimento</span></div>
+    <div class="assina"><span class="autor"><img src="../../fotos/me/davi-360.webp" alt="" width="28" height="28">por Davi Castro</span><span>4 min de leitura</span><span class="situacao">atualizado em 7 dez 2026</span></div>
   </header>
 </div>
 <figure class="capa-materia"><img src="../../fotos/projetos/speedtest.webp" srcset="../../fotos/projetos/speedtest-800.webp 800w, ../../fotos/projetos/speedtest.webp 1200w" sizes="(max-width: 1080px) 100vw, 1040px" alt="Tela do Teste de Velocidade Audicom" width="1200" height="750"><figcaption>Telas da documentação do projeto, com conta de demonstração.</figcaption></figure>
@@ -56,6 +56,7 @@
   <h2>Para que serve</h2><p class="abre">Começou como uma instância do LibreSpeed com a marca da Audicom, que segue no ar. A versão 2 é uma reescrita do zero: motor de medição próprio, perda de pacotes por UDP de verdade, contas, histórico com mapa e um painel de administração ao vivo — tudo num único processo Node.js numa VM, sem serviços de terceiros.</p>
   <h2>O problema</h2><p>Quando um cliente reclama de lentidão, o suporte pede um teste em sites públicos, que medem o caminho até o servidor de outra empresa e não a rede do provedor. O resultado vira discussão: o cliente mostra um número, o técnico desconfia dele. Faltava uma medição que o provedor controlasse de ponta a ponta e que o próprio cliente pudesse mandar pelo WhatsApp.</p>
   <p class="destaque-frase">O suporte passa a discutir um número que o provedor mede e confere — e o cliente recebe um relatório em linguagem simples (“dá para 4K, jogos, home office?”) com protocolo, pronto para o WhatsApp.</p>
+  <h2>O que faz</h2><div class="fn-topo"><p class="fn-resumo">44 funções em 6 áreas.</p><button class="fn-todas" type="button" aria-pressed="false">Abrir todas</button></div><div class="funcoes"><details class="fn-grupo" open><summary><h3>Teste</h3><span>9</span></summary><ul><li>Download, upload, ping e jitter medidos até o servidor do provedor</li><li>Perda de pacotes de verdade, por UDP via WebRTC</li><li>Ping com a linha cheia para medir o atraso sob carga</li><li>Velocímetro com escala que acompanha a conexão, até 10 Gbps</li><li>Resultado em linguagem simples: dá para 4K, jogos e home office?</li><li>Comparação com o plano contratado</li><li>Copiar ou enviar o relatório completo no WhatsApp</li><li>Sem conta: até 6 testes por dia em cada aparelho</li><li>Convite para instalar como app, com o passo a passo de cada navegador</li></ul></details><details class="fn-grupo"><summary><h3>Diagnóstico completo</h3><span>5</span></summary><ul><li>IPv4 e IPv6, tipo de NAT, NAT duplo e CGNAT</li><li>Tempo até apps e streaming: YouTube, Netflix, Globoplay, Prime Video, Disney+, HBO Max, Spotify e Twitch</li><li>TV ao vivo: Claro TV+, SKY+, Watch Brasil, Zapping, Pluto TV e Samsung TV Plus</li><li>Bancos e PIX</li><li>Relógio do aparelho</li></ul></details><details class="fn-grupo"><summary><h3>Conta do cliente</h3><span>8</span></summary><ul><li>Cadastro com captcha próprio ou Cloudflare Turnstile</li><li>Recuperar a senha por código no WhatsApp já cadastrado</li><li>Proteções: código de 10 minutos, 5 tentativas, uso único e limites por IP e conta</li><li>Manter conectado, confirmação de e-mail e senha por e-mail</li><li>Teste feito sem conta vai para a conta ao entrar</li><li>Histórico, gráfico, mapa dos testes e melhor horário</li><li>Aparelhos conectados e troca de senha</li><li>Baixar e excluir os próprios dados (LGPD)</li></ul></details><details class="fn-grupo"><summary><h3>Área técnica</h3><span>6</span></summary><ul><li>Todas as medidas, sem filtro</li><li>Dados do atendimento guardados com o teste: cliente, plano e observação</li><li>MTU e MSS, com aviso de MSS maior que o caminho</li><li>Rota salto a salto até o cliente</li><li>Busca nos testes de todos os clientes</li><li>Enviar o teste com até 6 fotos para os grupos de WhatsApp liberados</li></ul></details><details class="fn-grupo"><summary><h3>Administração</h3><span>7</span></summary><ul><li>Visão geral e quem está no site testando agora</li><li>Todos os testes com busca e planilha</li><li>Auditoria de cada ação</li><li>Usuários: editar dados, definir senha, papéis, desativar e link de nova senha</li><li>WhatsApp conectado por QR code, com destinos escolhidos</li><li>Integração com o HubSoft só para leitura</li><li>Marca do provedor: nome, cores e logo</li></ul></details><details class="fn-grupo"><summary><h3>Segurança e instalação</h3><span>9</span></summary><ul><li>Senhas com scrypt e sessão em cookie protegido</li><li>Proteção contra CSRF e bloqueio de tentativas de login</li><li>Política de conteúdo por página, sem script inline, e HSTS</li><li>Primeiro administrador só pelo terminal</li><li>Política de privacidade e consentimento de cookies</li><li>42 testes automáticos de medição, segurança e integração</li><li>Instala numa VM com um comando, em cerca de 1 minuto</li><li>Um processo só e um banco em arquivo, com cópia de segurança</li><li>Nenhum serviço de terceiros obrigatório</li></ul></details></div>
   <h2>Como eu fiz</h2><ol class="decisoes"><li><h3>Quem conta o upload é o servidor</h3><p>O navegador superestima o envio, então o upload é contado do lado do servidor. Um resultado que não bate com o que o servidor recebeu sai marcado como “não conferido”.</p></li><li><h3>Perda de pacote de verdade</h3><p>200 pacotes UDP por WebRTC, sem retransmissão — o mesmo tipo de tráfego de chamada e de jogo. Ping e jitter saem de 30 amostras num Web Worker (jitter pela RFC 3550), e a latência também é medida com a linha cheia, para pegar bufferbloat.</p></li><li><h3>Uma VM, um comando</h3><p>Um processo Node.js serve o site, mede e guarda contas e testes em SQLite. Numa VM Debian crua, a instalação leva cerca de um minuto e termina rodando os 24 testes automáticos.</p></li><li><h3>Segurança de produto, não de demonstração</h3><p>Senhas com scrypt, sessão em cookie HttpOnly e SameSite com prefixo __Host-, proteção contra CSRF, bloqueio de tentativas, captcha próprio de uso único, CSP por página sem script inline, auditoria de toda ação de administrador e exportação e exclusão de dados pela LGPD.</p></li></ol>
   <h2>Em números</h2><div class="numeros"><div><b>938,7 / 468,8</b><span>Mbps medidos numa linha de 940/470</span></div><div><b>24</b><span>testes automáticos de medição e segurança</span></div><div><b>≈ 1 min</b><span>da VM crua ao site no ar</span></div><div><b>0</b><span>serviços de terceiros</span></div></div>
   <h2>O que eu fiz</h2><p>Autor único: motor de medição, servidor, segurança, painéis e instalador.</p>
@@ -63,20 +64,22 @@
       <dl>
         <dt>para</dt><dd>Audicom Telecom</dd>
         <dt>tipo</dt><dd>Na empresa</dd>
-        <dt>situação</dt><dd><span class="situacao dev">Em desenvolvimento</span></dd>
+        <dt>último update</dt><dd>7 dez 2026</dd>
         <dt>quando</dt><dd>fev 2026 — hoje</dd>
         <dt>feito com</dt><dd><ul class="pilha"><li>Node.js</li><li>WebRTC</li><li>WebSocket</li><li>Web Workers</li><li>SQLite</li><li>scrypt</li><li>LibreSpeed (v1)</li></ul></dd>
       </dl>
       <div class="botoes"><a class="botao verde" href="https://velocidadeteste.audicomtelecom.com.br/" target="_blank" rel="noopener">Ver no ar ↗</a><a class="botao leve" href="https://github.com/Davicjc/Speed-CJC" target="_blank" rel="noopener">Código no GitHub ↗</a></div>
     </aside>
 </article>
+
+
 <section class="galeria-materia" aria-label="Mais telas">
       <h2>Mais telas</h2>
       <figure><img src="../../fotos/projetos/speedtest/resultado.webp" srcset="../../fotos/projetos/speedtest/resultado-800.webp 800w, ../../fotos/projetos/speedtest/resultado.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Resultado em linguagem simples" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Resultado em linguagem simples</figcaption></figure><figure><img src="../../fotos/projetos/speedtest/medindo.webp" srcset="../../fotos/projetos/speedtest/medindo-800.webp 800w, ../../fotos/projetos/speedtest/medindo.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Medição em andamento" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Medição em andamento</figcaption></figure><figure><img src="../../fotos/projetos/speedtest/painel.webp" srcset="../../fotos/projetos/speedtest/painel-800.webp 800w, ../../fotos/projetos/speedtest/painel.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Meu painel: histórico e mapa" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Meu painel: histórico e mapa</figcaption></figure><figure><img src="../../fotos/projetos/speedtest/admin.webp" srcset="../../fotos/projetos/speedtest/admin-800.webp 800w, ../../fotos/projetos/speedtest/admin.webp 1200w" sizes="(max-width: 640px) 100vw, 520px" alt="Administração ao vivo" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Administração ao vivo</figcaption></figure>
     </section>
 <div class="estreita">
   <nav class="vizinhos" aria-label="Outros trabalhos">
-    <a href="../toquepad/"><span>← anterior</span><b>ToquePad Linux</b></a>
+    <a href="../ms912x/"><span>← anterior</span><b>Driver MS912x para Linux</b></a>
     <a class="prox" href="../popmanager/"><span>próximo →</span><b>PopManager</b></a>
   </nav>
 </div>
@@ -92,8 +95,9 @@
     </div>
   </div>
 </footer>
-<script type="module" src="../../assets/v4/site.js?v=e41c9019"></script>
+<script type="module" src="../../assets/v4/site.js?v=c4279a74"></script>
 
+<script type="module" src="../../assets/v4/skyhazy.js?v=6c0bb493" data-raiz="../../" data-motor="../../assets/v4/pergunte.js?v=a5c4d747" data-dados="../../assets/v4/pergunte.json?v=20811f65"></script>
 <script src="https://footer.davicjc.com/projetos/footer-davi/footer_davicjc.js"></script>
 </body>
 </html>
