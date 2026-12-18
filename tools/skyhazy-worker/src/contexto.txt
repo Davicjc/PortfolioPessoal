@@ -30,44 +30,44 @@ Certificados: 24 (13 Microsoft, 3 Sicoob, 2 Algar Telecom, 3 Alura, 1 Hacker Ran
 - Identidade visual: Para a sua marca ter a mesma cara em todo lugar. Logo e versões para fundo claro e escuro; Manual da marca com cores e fontes; Papel timbrado, cartão e modelos de documento; Tabelas e apresentações com a sua marca.
 Como funciona: A gente conversa > Você recebe a proposta > Eu faço e mostro no caminho > Fica no ar e eu continuo junto. Valor e prazo saem numa proposta por escrito. Manutenção mensal opcional, paga por Pix. Pedido pela página /contratar/.
 # Projetos (36, mais 2 contribuições)
-- NexusAtlas [na empresa, No ar, 2026, para Audicom Telecom]: O SaaS de ordens de serviço em campo que a operação da Audicom usa todos os dias. Stack: JavaScript, Firebase Auth, Firestore, WebRTC, Leaflet.
-- Audicom Hub [na empresa, No ar, 2026, para Audicom Telecom]: Portal interno com 10 módulos — chamados, rondas, frota e estoque — e permissão aplicada no banco. Stack: JavaScript, Firebase Auth, Firestore, Firestore Rules, Chart.js.
-- Giro [na empresa, No ar, 2026, para Audicom Telecom]: Gestão das catracas dos clientes da Audicom, da etiqueta QR ao relatório. Stack: JavaScript, Firebase, Firestore Rules, jsPDF, Cloudflare Pages.
-- Rainbow Pub [cliente, No ar, 2026, para Rainbow Pub]: A jukebox em que o bar inteiro escolhe a música pelo celular, com mais de 400 pedidos por semana. Stack: JavaScript, Spotify Web API, Cloudflare Workers, Cloudflare D1, Cloudflare Turnstile.
-- CARDS 2U [cliente, Em desenvolvimento, 2026, para CARDS 2U]: Identidade visual completa e site para uma fabricante de cartões comanda. Stack: Identidade visual, SVG, HTML5, CSS, JavaScript.
-- CJC Tune [open source, No ar, 2026]: Equalizador e efeitos para todo o som do Linux, com cara de app de Mac. Stack: Rust, Tauri 2, React, PipeWire, PulseAudio.
-- FXSound for Linux [contribuição, open source, No ar, 2026, para Rahul Biswas (Raul909), autor e mantenedor]: Minha contribuição no equalizador de código aberto do Rahul Biswas: ideias que viraram a versão 1.3.0 e o arquivo de configuração da 1.4.0. Stack: Rust, Tauri, JavaScript, React, PipeWire.
-- ToquePad Linux [open source, No ar, 2026]: O celular vira um controle de Xbox 360 sem fio no Linux, direto do navegador. Stack: Python, aiohttp, evdev, uinput, WebSocket.
-- claude-agy [open source, No ar, 2026]: Plugin que põe o Claude Code e o Gemini para trabalhar como uma equipe. Stack: Bash, Claude Code, Gemini, Git, GitHub Actions.
-- Driver MS912x para Linux [contribuição, open source, No ar, 2026, para rhgndf, autor do driver original]: Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop. Stack: C, Kernel Linux, DRM/KMS, DKMS, USB.
-- Teste de Velocidade Audicom [na empresa, Em desenvolvimento, 2026, para Audicom Telecom]: O teste de velocidade do próprio provedor, medido na rota real do cliente. Stack: Node.js, WebRTC, WebSocket, Web Workers, SQLite.
-- PopManager [na empresa, Em desenvolvimento, 2026, para Audicom Telecom]: API em FastAPI e painel web para inventário e monitoramento dos pontos de presença. Stack: Python, FastAPI, SQLAlchemy, asyncio, PostgreSQL.
-- Telemetry Portal [open source, Em desenvolvimento, 2026, para Audicom Telecom]: Painel web em Python que monitora OSPF e BFD em MikroTik e avisa no Telegram. Stack: Python, Flask, SQLite, RouterOS API, Telegram Bot API.
-- ROAs Monitor Status [open source, No ar, 2026, para Audicom Telecom]: Daemon em Bash que vigia a validade RPKI dos prefixos e alerta no Telegram. Stack: Bash, RPKI, Telegram Bot API, Routinator, RIPEstat API.
-- Ecolyra [open source, Em desenvolvimento, 2026]: Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela. Stack: Python, Tkinter, Shazam, yt-dlp, FFmpeg.
-- Face Safety [faculdade, Projeto da faculdade, 2023, para Universidade de Uberaba]: Controle de acesso por reconhecimento facial, projeto da faculdade em 2023. Stack: Python, OpenCV, YuNet, SFace (ONNX), NumPy.
-- Instituto Elora [cliente, No ar, 2026, para Instituto Elora]: Site, área do cliente com chat e painel para clínica de estética. Stack: JavaScript, HTML5, CSS3, Firebase.
-- Valoria CRM [cliente, No ar, 2026, para Alpa Solutions]: ERP de operações de campo white-label: do orçamento à nota fiscal. Stack: JavaScript, Tailwind CSS, Firebase, Chart.js, PDF.
-- Cooperbant [cliente, Em desenvolvimento, 2026, para Cooperbant]: Novo site e painel de conteúdo de uma cooperativa de crédito. Stack: JavaScript, HTML5, CSS3, Firebase, Cloudflare Pages.
-- Minha História no Verdão [cliente, Em desenvolvimento, 2026, para Uberlândia Esporte Clube]: O jornal de histórias do Uberlândia Esporte Clube, com abertura em 3D. Stack: JavaScript, three.js, Firebase Auth, Firestore, Cloudflare Pages Functions.
-- Uberlândia Esporte Clube [cliente, Em desenvolvimento, 2026, para Uberlândia Esporte Clube]: A página inicial do clube, falando a língua do placar de LED do Parque do Sabiá. Stack: JavaScript, MediaPipe, Firebase, HTML5, CSS3.
-- Sócio Verdão [cliente, Em desenvolvimento, 2026, para Uberlândia Esporte Clube]: Proposta de portal do sócio: carteira digital, contas abertas e voto. Stack: JavaScript, HTML5, CSS3, PWA.
-- CotaBar [open source, No ar, 2026]: Applet do Linux Mint que mostra quanto resta dos limites do Claude Code, Codex, Antigravity e Copilot. Stack: Python, JavaScript, Cinnamon (GJS), GitHub Actions.
-- Verso [open source, No ar, 2026]: Extensão do Chrome que traduz as letras do Spotify Web em sincronia e transforma trechos em post. Stack: JavaScript, Chrome Manifest V3, MediaRecorder, tabCapture, Canvas.
-- Banda [open source, No ar, 2026]: Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde. Stack: C, eBPF (libbpf), Python, SQLite, JavaScript.
-- Audicom Tecnologia [na empresa, No ar, 2025, para Audicom Tecnologia]: Site, catálogo e painel de controle de acesso e ponto eletrônico. Stack: JavaScript, HTML5, CSS3, Firebase.
-- Site Audicom Telecom [na empresa, No ar, 2025, para Audicom Telecom]: Site institucional de internet fibra da Audicom Telecom, em três idiomas. Stack: HTML5, CSS3, JavaScript.
-- Quiz da Turma [cliente, No ar, 2026, para Prof. Rodrigo Bastos]: Quiz ao vivo: professor no computador, alunos no celular com PIN. Stack: JavaScript, HTML5, Firebase, Firestore Rules.
-- Gestor de API [produto, No ar, 2026]: Cofre de credenciais Firebase de vários clientes, servidas por uma API na Cloudflare. Stack: JavaScript, Firebase, Cloudflare Workers, Firestore Rules.
-- Footer davicjc [produto, No ar, 2026]: O selo de assinatura dos sites que eu faço. Stack: JavaScript, HTML5, CSS3, Cloudflare Pages.
-- Portfólio Dennis Wilber [cliente, No ar, 2025, para Dennis Wilber]: Portfólio one-page para um líder de vendas da Xiaomi Brasil. Stack: HTML5, CSS3, JavaScript, GitHub Pages, Google Analytics.
-- Painel da Sala de Reunião [na empresa, No ar, 2026, para Audicom Telecom]: Tela de recepção da sala de reunião da Audicom Telecom. Stack: HTML5, CSS3, JavaScript.
-- Página dos QR Codes Audicom [na empresa, No ar, 2026, para Audicom Telecom]: Destino dos QR Codes aplicados nos carros e materiais da Audicom. Stack: HTML5, CSS3, JavaScript.
-- Confra Audicom [na empresa, No ar, 2026, para Audicom Telecom]: Convite digital da confraternização, com dependentes e convite numerado. Stack: JavaScript, Firebase, Firestore Rules, Cloudflare Workers.
-- Patricia Moura Lash Design [cliente, Parado, 2026, para Patricia Moura]: Agendamento online em tempo real para um estúdio de cílios. Stack: JavaScript, Firebase Firestore, Firebase Auth, HTML5, CSS3.
-- Rede pessoal [pessoal, No ar, 2026]: O servidor e a rede que eu montei e mantenho em casa. Stack: Proxmox, Linux, MikroTik RouterOS, WireGuard, Prometheus.
-- FitAI [pessoal, No ar, 2026]: A câmera do computador vira personal trainer: reconhece o exercício e conta as repetições. Stack: JavaScript, MediaPipe, Three.js, Firebase.
-- Cronologia Pokémon [pessoal, No ar, 2026]: Guia da ordem para assistir o anime Pokémon: temporadas, filmes e especiais. Stack: HTML5, CSS, JavaScript.
+- NexusAtlas [na empresa, 2026, para Audicom Telecom]: O sistema onde a Audicom abre, agenda, acompanha e fecha cada ordem de serviço em campo. Stack: JavaScript, Firebase Auth, Firestore, WebRTC, Leaflet.
+- Audicom Hub [na empresa, 2026, para Audicom Telecom]: O portal interno da Audicom: chamados, frota, compras e base técnica, cada pessoa vendo só o que pode. Stack: JavaScript, Firebase Auth, Firestore, Firestore Rules, Chart.js.
+- Giro [na empresa, 2026, para Audicom Telecom]: Cada catraca dos clientes da Audicom com etiqueta, ficha e histórico próprios. Stack: JavaScript, Firebase, Firestore Rules, jsPDF, Cloudflare Pages.
+- Rainbow Pub [cliente, 2026, para Rainbow Pub]: A jukebox em que o bar inteiro escolhe a música pelo celular, com mais de 400 pedidos por semana. Stack: JavaScript, Spotify Web API, Cloudflare Workers, Cloudflare D1, Cloudflare Turnstile.
+- CARDS 2U [cliente, 2026, para CARDS 2U]: Identidade visual completa e site para uma fabricante de cartões comanda. Stack: Identidade visual, SVG, HTML5, CSS, JavaScript.
+- CJC Tune [open source, 2026]: Equalizador e efeitos para todo o som do Linux, com cara de app de Mac. Stack: Rust, Tauri 2, React, PipeWire, PulseAudio.
+- FXSound for Linux [contribuição, open source, 2026, para Rahul Biswas (Raul909), autor e mantenedor]: Minha contribuição no equalizador de código aberto do Rahul Biswas: ideias que viraram a versão 1.3.0 e o arquivo de configuração da 1.4.0. Stack: Rust, Tauri, JavaScript, React, PipeWire.
+- ToquePad Linux [open source, 2026]: O celular vira um controle de Xbox 360 sem fio no Linux, direto do navegador. Stack: Python, aiohttp, evdev, uinput, WebSocket.
+- claude-agy [open source, 2026]: Plugin que põe o Claude Code e o Gemini para trabalhar como uma equipe. Stack: Bash, Claude Code, Gemini, Git, GitHub Actions.
+- Driver MS912x para Linux [contribuição, open source, 2026, para rhgndf, autor do driver original]: Minha contribuição no driver aberto de adaptadores USB de vídeo: monitor USB no Linux sem travar o desktop. Stack: C, Kernel Linux, DRM/KMS, DKMS, USB.
+- Teste de Velocidade Audicom [na empresa, 2026, para Audicom Telecom]: O teste de velocidade do próprio provedor, medido na rota real do cliente. Stack: Node.js, WebRTC, WebSocket, Web Workers, SQLite.
+- PopManager [na empresa, 2026, para Audicom Telecom]: API em FastAPI e painel web para inventário e monitoramento dos pontos de presença. Stack: Python, FastAPI, SQLAlchemy, asyncio, PostgreSQL.
+- Telemetry Portal [open source, 2026, para Audicom Telecom]: Painel web em Python que monitora OSPF e BFD em MikroTik e avisa no Telegram. Stack: Python, Flask, SQLite, RouterOS API, Telegram Bot API.
+- ROAs Monitor Status [open source, 2026, para Audicom Telecom]: Daemon em Bash que vigia a validade RPKI dos prefixos e alerta no Telegram. Stack: Bash, RPKI, Telegram Bot API, Routinator, RIPEstat API.
+- Ecolyra [open source, 2026]: Letras traduzidas em tempo real que escutam a música, por cima de qualquer janela. Stack: Python, Tkinter, Shazam, yt-dlp, FFmpeg.
+- Face Safety [faculdade, 2023, para Universidade de Uberaba]: Controle de acesso por reconhecimento facial, projeto da faculdade em 2023. Stack: Python, OpenCV, YuNet, SFace (ONNX), NumPy.
+- Instituto Elora [cliente, 2026, para Instituto Elora]: Site, área do cliente com chat e painel para clínica de estética. Stack: JavaScript, HTML5, CSS3, Firebase.
+- Valoria CRM [cliente, 2026, para Alpa Solutions]: ERP de operações de campo white-label: do orçamento à nota fiscal. Stack: JavaScript, Tailwind CSS, Firebase, Chart.js, PDF.
+- Cooperbant [cliente, 2026, para Cooperbant]: Novo site e painel de conteúdo de uma cooperativa de crédito. Stack: JavaScript, HTML5, CSS3, Firebase, Cloudflare Pages.
+- Minha História no Verdão [cliente, 2026, para Uberlândia Esporte Clube]: O jornal de histórias do Uberlândia Esporte Clube, com abertura em 3D. Stack: JavaScript, three.js, Firebase Auth, Firestore, Cloudflare Pages Functions.
+- Uberlândia Esporte Clube [cliente, 2026, para Uberlândia Esporte Clube]: A página inicial do clube, falando a língua do placar de LED do Parque do Sabiá. Stack: JavaScript, MediaPipe, Firebase, HTML5, CSS3.
+- Sócio Verdão [cliente, 2026, para Uberlândia Esporte Clube]: Proposta de portal do sócio: carteira digital, contas abertas e voto. Stack: JavaScript, HTML5, CSS3, PWA.
+- CotaBar [open source, 2026]: Applet do Linux Mint que mostra quanto resta dos limites do Claude Code, Codex, Antigravity e Copilot. Stack: Python, JavaScript, Cinnamon (GJS), GitHub Actions.
+- Verso [open source, 2026]: Extensão do Chrome que traduz as letras do Spotify Web em sincronia e transforma trechos em post. Stack: JavaScript, Chrome Manifest V3, MediaRecorder, tabCapture, Canvas.
+- Banda [open source, 2026]: Monitor de rede por aplicativo para Linux: quanto cada programa baixa e envia, e para onde. Stack: C, eBPF (libbpf), Python, SQLite, JavaScript.
+- Audicom Tecnologia [na empresa, 2025, para Audicom Tecnologia]: Site, catálogo e painel de controle de acesso e ponto eletrônico. Stack: JavaScript, HTML5, CSS3, Firebase.
+- Site Audicom Telecom [na empresa, 2025, para Audicom Telecom]: Site institucional de internet fibra da Audicom Telecom, em três idiomas. Stack: HTML5, CSS3, JavaScript.
+- Quiz da Turma [cliente, 2026, para Prof. Rodrigo Bastos]: Quiz ao vivo: professor no computador, alunos no celular com PIN. Stack: JavaScript, HTML5, Firebase, Firestore Rules.
+- Gestor de API [produto, 2026]: Cofre de credenciais Firebase de vários clientes, servidas por uma API na Cloudflare. Stack: JavaScript, Firebase, Cloudflare Workers, Firestore Rules.
+- Footer davicjc [produto, 2026]: O selo de assinatura dos sites que eu faço. Stack: JavaScript, HTML5, CSS3, Cloudflare Pages.
+- Portfólio Dennis Wilber [cliente, 2025, para Dennis Wilber]: Portfólio one-page para um líder de vendas da Xiaomi Brasil. Stack: HTML5, CSS3, JavaScript, GitHub Pages, Google Analytics.
+- Painel da Sala de Reunião [na empresa, 2026, para Audicom Telecom]: Tela de recepção da sala de reunião da Audicom Telecom. Stack: HTML5, CSS3, JavaScript.
+- Página dos QR Codes Audicom [na empresa, 2026, para Audicom Telecom]: Destino dos QR Codes aplicados nos carros e materiais da Audicom. Stack: HTML5, CSS3, JavaScript.
+- Confra Audicom [na empresa, 2026, para Audicom Telecom]: Convite digital da confraternização, com dependentes e convite numerado. Stack: JavaScript, Firebase, Firestore Rules, Cloudflare Workers.
+- Patricia Moura Lash Design [cliente, 2026, para Patricia Moura]: Agendamento online em tempo real para um estúdio de cílios. Stack: JavaScript, Firebase Firestore, Firebase Auth, HTML5, CSS3.
+- Rede pessoal [pessoal, 2026]: O servidor, a rede e os sistemas que eu criei para a minha casa. Stack: Proxmox, Linux, MikroTik RouterOS, WireGuard, Prometheus.
+- FitAI [pessoal, 2026]: A câmera do computador vira personal trainer: reconhece o exercício e conta as repetições. Stack: JavaScript, MediaPipe, Three.js, Firebase.
+- Cronologia Pokémon [pessoal, 2026]: Guia da ordem para assistir o anime Pokémon: temporadas, filmes e especiais. Stack: HTML5, CSS, JavaScript.
 # Depoimentos
 - Reginaldo Junior (Gerente de Redes de TI · Audicom Telecom): "Davi demonstra comprometimento, foco e postura profissional exemplar, enfrenta novos desafios com coragem e rapidez de aprendizado, sempre buscando soluções eficientes e seguras para NOC, HelpDesk e CGR."
 - Geisa Paula (Coordenadora de Relacionamento · Algar Telecom): "Davi demonstra alto nível de comprometimento, competência e proatividade, entregando todas as demandas com qualidade e excelência."
